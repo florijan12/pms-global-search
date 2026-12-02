@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One search across FDA MAUDE, FDA recalls, MHRA alerts and Health Canada medical device recalls.">
+<title>PMS Global Search</title>
+<style>
+/*
+VOICE: clinical, calm, exact - a vigilance officer's worksheet
+IDEA: a regulatory signal ledger: every row a dated entry with its authority's stamp
+PICTURE: source strip with live counts + MAUDE trend bars, then the ledger
+COLOUR and TYPE: white ground, ink #13212f, teal #0f766e accent, one colour chip per authority; system sans
+LAYOUT: search band on top, sources strip, trend + ledger below, filters inline
+*/
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1720);--panel:light-dark(#f4f6f8,#16212c);--ink:light-dark(#13212f,#e6edf3);
+ --mute:light-dark(#5b6b7a,#94a3b3);--line:light-dark(#dde3e9,#263442);--acc:light-dark(#0f766e,#2dd4bf);
+ --fda:#1d4ed8;--fda2:#6366f1;--fda3:#0891b2;--mhra:#7c3aed;--canada:#dc2626;--eudamed:#ca8a04;--link:#475569}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+header{padding:22px max(4vw,16px) 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{margin:0 0 4px;font-size:26px;line-height:1.1;font-weight:650}
+.sub{color:var(--mute);margin:0 0 14px;font-size:14px}
+form{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button{cursor:pointer}
+.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;padding:8px 22px;width:auto}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin:0;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 8px;min-height:36px;cursor:pointer}
+.chk input{width:auto;min-height:0;margin:0}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+main{padding:18px max(4vw,16px) 40px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);cursor:pointer;text-align:left;min-height:0}
+.card.off{opacity:.45}
+.card .n{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.card .l{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.card .s{font-size:12px;color:var(--mute);margin-top:2px}
+.card.err .s{color:#b91c1c}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-bottom:16px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.box h2{font-size:15px;margin:0 0 8px;font-weight:650}
+.bars .r{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.bars .b{height:14px;background:var(--fda);border-radius:3px;min-width:1px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.links a{display:inline-block;margin:0 10px 6px 0;font-size:14px}
+.notes{font-size:13px;color:var(--mute);margin:0;padding-left:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.tools input{max-width:320px}
+.tools button{width:auto}
+.count{color:var(--mute);font-size:14px;margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line);padding:8px 8px;white-space:nowrap;cursor:pointer;user-select:none}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap}
+.sev{font-size:12px;border-radius:4px;padding:1px 6px;background:var(--panel);white-space:nowrap}
+.sev.death,.sev.c1{background:#fee2e2;color:#991b1b}
+.sev.inj,.sev.c2{background:#ffedd5;color:#9a3412}
+.t{font-weight:600}
+.f{color:var(--mute);font-size:13px}
+.sum{font-size:13.5px;margin-top:3px}
+details{margin-top:4px;font-size:13px}
+details dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:6px 0 0}
+details dt{color:var(--mute)}details dd{margin:0;overflow-wrap:anywhere}
+.more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.more button{width:auto;font-size:14px;min-height:38px}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+.scroll{overflow-x:auto}
+footer{color:var(--mute);font-size:12.5px;padding:0 max(4vw,16px) 30px}
+@media(max-width:900px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.go{grid-column:1/-1;width:100%}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}}
+
+.set{margin-top:10px;font-size:13px;color:var(--mute)}
+.set summary{cursor:pointer}
+.set .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.set input{max-width:360px}
+.set button{width:auto}
+</style>
+</head>
+<body>
+<header>
+ <h1>PMS Global Search</h1>
+ <p class="sub">One search across FDA, MHRA and Health Canada medical device post-market data, with direct links to EUDAMED, ANVISA and EU national authorities.</p>
+ <form id="f" autocomplete="off">
+  <div><label for="q">Device, brand, generic name or manufacturer</label><input id="q" placeholder="e.g. HemoSphere, insulin pump, Medtronic" required></div>
+  <div><label for="scope">Search in</label><select id="scope">
+   <option value="any">Any field</option><option value="device">Device / product name</option>
+   <option value="manufacturer">Manufacturer / firm</option><option value="code">FDA product code (e.g. DQK)</option></select></div>
+  <div><label for="from">From</label><input id="from" type="date"></div>
+  <div><label for="to">To</label><input id="to" type="date"></div>
+  <button class="go" type="submit">Search</button>
+ </form>
+ <div class="srcs" id="srcs"></div>
+ <details class="set"><summary>openFDA API key (optional)</summary>
+  <div class="row"><input id="key" placeholder="Paste a free key from open.fda.gov" aria-label="openFDA API key"><button type="button" id="savekey">Save in this browser</button><span id="keymsg"></span></div>
+  <div>Without a key openFDA allows about 1,000 requests a day per network address. The key stays in this browser only.</div>
+ </details>
+</header>
+<main>
+ <div class="strip" id="strip"></div>
+ <div class="grid2" id="insight" hidden>
+  <div class="box"><h2>MAUDE reports per year (all matches)</h2><div class="bars" id="years"></div><div class="pills" id="types" style="margin-top:10px"></div></div>
+  <div class="box"><h2>Also check (no open search API)</h2><div class="links" id="links"></div><ul class="notes" id="notes"></ul></div>
+ </div>
+ <div class="tools" id="tools" hidden>
+  <input id="flt" placeholder="Filter these results (text)" aria-label="Filter results">
+  <select id="sev" aria-label="Severity filter" style="width:auto"><option value="">All severities</option><option value="death">Deaths</option><option value="injury">Injuries</option><option value="class i">Recall Class I / Type I</option></select>
+  <button id="csv" type="button">Export CSV</button>
+  <span class="count" id="count"></span>
+ </div>
+ <div class="scroll"><table class="stack" id="tbl" hidden>
+  <thead><tr><th data-k="date">Date &#8595;</th><th data-k="src">Source</th><th data-k="severity">Type / severity</th><th data-k="title">Device / notice</th><th data-k="id">Reference</th></tr></thead>
+  <tbody id="rows"></tbody></table></div>
+ <div class="empty" id="empty">Type a device, brand or manufacturer and press Search. Results from every source appear in one list, newest first.</div>
+ <div class="more" id="more"></div>
+</main>
+<footer>FDA and MHRA data are fetched live from openFDA and the GOV.UK search API in your browser. Health Canada data is a copy of its open data feed, refreshed daily. Reports are unverified and do not establish causation; always confirm on the linked source page. Not affiliated with any regulator. <a href="https://github.com/florijan12/pms-global-search">Source on GitHub</a>.</footer>
+<script>
+{
+const SRC = {
+ fda_event:{n:"FDA MAUDE events",c:"var(--fda)",r:"US"},
+ fda_recall:{n:"FDA recalls (RES)",c:"var(--fda2)",r:"US"},
+ fda_enf:{n:"FDA enforcement",c:"var(--fda3)",r:"US"},
+ mhra:{n:"MHRA alerts / FSNs",c:"var(--mhra)",r:"UK"},
+ canada:{n:"Health Canada",c:"var(--canada)",r:"CA"}
+};
+const PAGE = 100;
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const clip = (s,n) => { s = String(s||"").replace(/\s+/g," ").trim(); return s.length <= n ? s : s.slice(0,n-1).trimEnd() + "…"; };
+const ymd = s => { const m = String(s||"").match(/^(\d{4})-?(\d{2})-?(\d{2})/); return m ? `${m[1]}-${m[2]}-${m[3]}` : ""; };
+const cleanTerm = t => String(t||"").replace(/["\\\[\]{}()^~*?:\/]/g," ").replace(/\s+/g," ").trim();
+const inRange = (d,a,b) => !d ? !(a||b) : !((a && d < a) || (b && d > b));
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+
+class SrcErr extends Error {}
+
+async function getJSON(url){
+ const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 45000);
+ try {
+  const r = await fetch(url, {signal:ctl.signal});
+  if (r.status === 404) return {__404:true};
+  if (r.status === 429) throw new SrcErr("Rate limit reached. Wait a minute, or add a free openFDA API key (top of page).");
+  if (!r.ok) throw new SrcErr(`HTTP ${r.status} from source`);
+  return await r.json();
+ } catch(e) {
+  if (e instanceof SrcErr) throw e;
+  throw new SrcErr(e.name === "AbortError" ? "The source took too long to answer." : "Could not reach the source (network or browser blocked it).");
+ } finally { clearTimeout(t); }
+}
+
+// ---------------------------------------------------------------- openFDA
+const FDA = {
+ event:{any:["device.brand_name","device.generic_name","device.manufacturer_d_name"],device:["device.brand_name","device.generic_name"],manufacturer:["device.manufacturer_d_name"],code:["device.device_report_product_code"],date:"date_received",compact:true,sort:"date_received:desc"},
+ recall:{any:["product_description","recalling_firm","openfda.device_name"],device:["product_description","openfda.device_name"],manufacturer:["recalling_firm"],code:["product_code"],date:"event_date_initiated",compact:false,sort:"event_date_initiated:desc"},
+ enforcement:{any:["product_description","recalling_firm"],device:["product_description"],manufacturer:["recalling_firm"],code:[],date:"report_date",compact:true,sort:"report_date:desc"}
+};
+function fdaExpr(kind, term, scope, from, to){
+ const cfg = FDA[kind]; const fields = cfg[scope] || cfg.any;
+ if (!fields.length) throw new SrcErr("Product-code search is not available for FDA enforcement reports.");
+ const t = cleanTerm(term); if (!t) throw new SrcErr("Empty search term.");
+ const val = scope === "code" ? t.toUpperCase() : `"${t}"`;
+ let e = "(" + fields.map(f => `${f}:${val}`).join(" ") + ")";
+ if (from || to){
+  let a = from || "1990-01-01", b = to || new Date().toISOString().slice(0,10);
+  if (cfg.compact){ a = a.replace(/-/g,""); b = b.replace(/-/g,""); }
+  e += ` AND ${cfg.date}:[${a} TO ${b}]`;
+ }
+ return e;
+}
+function fdaUrl(kind, search, o){
+ const p = new URLSearchParams({search});
+ if (o.count) p.set("count", o.count); else { p.set("limit", PAGE); p.set("skip", o.skip||0); p.set("sort", FDA[kind].sort); }
+ const key = store.get("pms_fda_key"); if (key) p.set("api_key", key);
+ return `https://api.fda.gov/device/${kind}.json?` + p.toString();
+}
+const publicUrl = u => u.replace(/([?&]api_key=)[^&]*/, "$1***");
+async function fdaFetch(kind, q, scope, from, to, page){
+ const url = fdaUrl(kind, fdaExpr(kind, q, scope, from, to), {skip: page*PAGE});
+ const d = await getJSON(url);
+ if (d.__404) return {total:0, items:[], query_url:publicUrl(url)};
+ const total = d.meta?.results?.total || 0, upd = d.meta?.last_updated || "";
+ const map = {event:mapEvent, recall:mapRecall, enforcement:mapEnf}[kind];
+ let note = upd ? `openFDA data last updated ${upd}.` : "";
+ if (total > 25000) note += " openFDA pages through the first 25,000 matches only; narrow the dates for older reports.";
+ return {total, items:(d.results||[]).map(map), query_url:publicUrl(url), note};
+}
+function mapEvent(r){
+ const d = (r.device||[{}])[0] || {}, texts = r.mdr_text || [];
+ const pick = re => (texts.find(t => re.test(t.text_type_code||"")) || {}).text || "";
+ const desc = pick(/event/i) || (texts[0]||{}).text || "";
+ const pat = [...new Set((r.patient||[]).flatMap(p => p.patient_problems||[]))].sort();
+ const key = r.mdr_report_key||"", pc = d.device_report_product_code||"";
+ return {src:"fda_event", date:ymd(r.date_received), kind:"Adverse event (MDR)", severity:r.event_type||"",
+  title:d.brand_name||d.generic_name||"(no brand name)", product:d.generic_name||"", firm:d.manufacturer_d_name||"", code:pc,
+  id:r.report_number||"", summary:clip(desc,900),
+  extra:{"Event date":ymd(r.date_of_event),"Device problems":(r.product_problems||[]).join("; "),"Patient problems":pat.join("; "),
+   "Model":d.model_number||"","Lot":d.lot_number||"","Reporter country":r.reporter_country_code||"","510(k)/PMA":r.pma_pmn_number||"",
+   "Manufacturer narrative":clip(pick(/manufacturer/i),900)},
+  url: key ? `https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=${encodeURIComponent(key)}&pc=${encodeURIComponent(pc)}` : ""};
+}
+const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
+function mapRecall(r){
+ const of = r.openfda || {};
+ return {src:"fda_recall", date:ymd(r.event_date_initiated||r.event_date_posted), kind:"Recall (RES)", severity:r.recall_status||"",
+  title:clip(r.product_description,180), product:arr(of.device_name).join(", "), firm:r.recalling_firm||"", code:r.product_code||"",
+  id:r.product_res_number||"", summary:clip(r.reason_for_recall,900),
+  extra:{"Root cause":r.root_cause_description||"","Action":clip(r.action,600),"Quantity":r.product_quantity||"",
+   "Distribution":clip(r.distribution_pattern,300),"Device class":arr(of.device_class).join(", "),"Date terminated":ymd(r.event_date_terminated),
+   "Full description":clip(r.product_description,1200)},
+  url: r.cfres_id ? `https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=${encodeURIComponent(r.cfres_id)}` : ""};
+}
+function mapEnf(r){
+ return {src:"fda_enf", date:ymd(r.report_date||r.recall_initiation_date), kind:"Enforcement report", severity:r.classification||"",
+  title:clip(r.product_description,180), product:"", firm:r.recalling_firm||"", code:"", id:r.recall_number||"", summary:clip(r.reason_for_recall,900),
+  extra:{"Status":r.status||"","Recall initiated":ymd(r.recall_initiation_date),"Voluntary / mandated":r.voluntary_mandated||"",
+   "Quantity":r.product_quantity||"","Distribution":clip(r.distribution_pattern,300),"Codes / lots":clip(r.code_info,400),"Firm country":r.country||""},
+  url:"https://www.accessdata.fda.gov/scripts/ires/index.cfm"};
+}
+async function fdaStats(q, scope, from, to){
+ const s = fdaExpr("event", q, scope, from, to), out = {years:{}, types:{}};
+ const [y, t] = await Promise.all([getJSON(fdaUrl("event", s, {count:"date_received"})), getJSON(fdaUrl("event", s, {count:"event_type.exact"}))]);
+ (y.results||[]).forEach(r => { const k = String(r.time||"").slice(0,4); if (/^\d{4}$/.test(k)) out.years[k] = (out.years[k]||0) + (r.count||0); });
+ (t.results||[]).forEach(r => out.types[r.term||"?"] = r.count||0);
+ return out;
+}
+
+// ---------------------------------------------------------------- MHRA (GOV.UK search API)
+const MHRA_MED = new Set(["medicines-recall-notification","company-led-drugs","drug-alert","medicines-defect-information","medicines-notification"]);
+const MHRA_LBL = {"field-safety-notices":"Field Safety Notice list","device-safety-information":"Device Safety Information","medical-device-alert":"Medical Device Alert","national-patient-safety-alert":"National Patient Safety Alert","mhra-safety-round-up":"MHRA safety roundup"};
+async function mhraFetch(q, scope, from, to, page){
+ const t = cleanTerm(q); if (!t) throw new SrcErr("Empty search term.");
+ const p = new URLSearchParams({q:t, filter_format:"medical_safety_alert", count:PAGE, start:page*PAGE, order:"-public_timestamp",
+  fields:"title,description,link,public_timestamp,alert_type,issued_date,medical_specialism"});
+ const url = "https://www.gov.uk/api/search.json?" + p.toString();
+ const d = await getJSON(url); let skipped = 0; const items = [];
+ for (const r of d.results||[]){
+  const types = arr(r.alert_type);
+  if (types.length && types.every(x => MHRA_MED.has(x))) { skipped++; continue; }
+  const date = ymd(r.issued_date || r.public_timestamp);
+  if (!inRange(date, from, to)) continue;
+  const link = r.link || "";
+  items.push({src:"mhra", date, kind: types.map(x => MHRA_LBL[x] || x.replace(/-/g," ")).join(", ") || "Alert", severity:"",
+   title:r.title||"", product:"", firm:"", code:"", id:link.split("/").pop(), summary:clip(r.description,600),
+   extra:{"Specialisms":arr(r.medical_specialism).join(", ").slice(0,300)}, url: link.startsWith("/") ? "https://www.gov.uk" + link : link});
+ }
+ let note = "Full-text match. MHRA publishes FSNs as weekly lists, so a hit means the term appears in that week's list; open it to find the manufacturer's notice.";
+ if (skipped) note += ` ${skipped} medicines-only alert(s) hidden.`;
+ return {total:d.total||items.length, items, query_url:url, note};
+}
+
+// ---------------------------------------------------------------- Health Canada (daily snapshot in this repo)
+let canadaP = null;
+const loadCanada = () => canadaP || (canadaP = fetch("data/canada_devices.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new SrcErr("Health Canada snapshot not published yet; the daily update has not run."); return r.json(); }).catch(e => { canadaP = null; throw e instanceof SrcErr ? e : new SrcErr("Could not load the Health Canada snapshot."); }));
+async function canadaFetch(q, scope, from, to, page){
+ const t = cleanTerm(q).toLowerCase(); if (!t) throw new SrcErr("Empty search term.");
+ const data = await loadCanada(), rows = data.rows || [], toks = t.split(" ");
+ let hits = scope === "code" ? [] : rows.filter(r => { const h = [r.title,r.product,r.issue,r.category].join(" ").toLowerCase(); return toks.every(k => h.includes(k)) && inRange(r.date, from, to); });
+ hits.sort((a,b) => (b.date||"").localeCompare(a.date||""));
+ const items = hits.slice(page*PAGE, (page+1)*PAGE).map(r => ({src:"canada", date:r.date, kind:"Recall / safety alert", severity:r.cls||"",
+  title:r.title||"", product:r.product||"", firm:"", code:"", id:"NID " + r.nid, summary:clip([r.issue, r.todo].filter(Boolean).join(" "), 900),
+  extra:{"Category":r.category||"","Archived":r.archived ? "yes" : "no"}, url:r.url||""}));
+ let note = `Searched ${rows.length.toLocaleString()} Health Canada medical-device notices (open data copy, last changed ${data.fetched||"?"}; checked daily). Notices name products, not always manufacturers. Date = last updated.`;
+ if (scope === "code") note = "Health Canada notices carry no FDA product codes. " + note;
+ return {total:hits.length, items, query_url:data.source||"", note};
+}
+
+const FETCH = {
+ fda_event:(...a) => fdaFetch("event", ...a), fda_recall:(...a) => fdaFetch("recall", ...a), fda_enf:(...a) => fdaFetch("enforcement", ...a),
+ mhra:mhraFetch, canada:canadaFetch
+};
+
+// ---------------------------------------------------------------- UI
+let state = {q:"",scope:"any",from:"",to:"",items:[],src:{},sort:{k:"date",d:-1},hide:new Set(),run:0};
+const sel = new Set(Object.keys(SRC));
+try { const s = JSON.parse(store.get("pms_sel")||"null"); if (Array.isArray(s) && s.length) { sel.clear(); s.forEach(x => SRC[x] && sel.add(x)); } } catch(e) {}
+
+$("srcs").innerHTML = Object.entries(SRC).map(([k,v]) =>
+ `<label class="chk"><input type="checkbox" data-s="${k}" ${sel.has(k)?"checked":""}><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</label>`).join("") +
+ `<span class="chk" title="Public vigilance data is not available yet; a device-search link is shown"><span class="dot" style="background:var(--eudamed)"></span>EUDAMED (link)</span>` +
+ `<span class="chk" title="ANVISA has no open search API; a prefilled link is shown"><span class="dot" style="background:#16a34a"></span>ANVISA (link)</span>`;
+$("srcs").addEventListener("change", e => {
+ const s = e.target.dataset.s; if (!s) return;
+ e.target.checked ? sel.add(s) : sel.delete(s); store.set("pms_sel", JSON.stringify([...sel]));
+});
+$("key").value = store.get("pms_fda_key") || "";
+$("savekey").addEventListener("click", () => { store.set("pms_fda_key", $("key").value.trim()); $("keymsg").textContent = $("key").value.trim() ? "Saved." : "Key removed."; });
+
+$("f").addEventListener("submit", e => { e.preventDefault(); search(); });
+
+async function search(){
+ state.q = $("q").value.trim(); if (!state.q) return;
+ state.scope = $("scope").value; state.from = $("from").value; state.to = $("to").value;
+ state.items = []; state.src = {}; state.hide = new Set(); const run = ++state.run;
+ $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("insight").hidden = false;
+ [...sel].forEach(s => state.src[s] = {loading:true, page:0, got:0});
+ renderStrip(); render(); renderLinks();
+ store.set("pms_last", JSON.stringify({q:state.q,scope:state.scope,from:state.from,to:state.to}));
+ if (location.hash.slice(1) !== "") history.replaceState(null, "", location.pathname);
+ if (sel.has("fda_event")) stats(run); else { $("years").innerHTML = '<div class="f">MAUDE not selected.</div>'; $("types").innerHTML = ""; }
+ await Promise.all([...sel].map(s => load(s, 0, run)));
+}
+
+async function load(s, page, run){
+ state.src[s] = Object.assign(state.src[s]||{}, {loading:true});
+ renderStrip(); renderMore();
+ let res;
+ try { res = await FETCH[s](state.q, state.scope, state.from, state.to, page); }
+ catch(e){ res = {error: e instanceof SrcErr ? e.message : "Unexpected error: " + e.message, items:[], total:0}; }
+ if (run !== state.run) return;
+ const st = state.src[s];
+ st.loading = false; st.error = res.error || ""; st.total = res.total || 0; st.note = res.note || ""; st.url = res.query_url || "";
+ st.page = page; st.got = (st.got||0) + (res.items||[]).length;
+ state.items.push(...(res.items||[]));
+ renderStrip(); render(); renderMore(); renderLinks();
+}
+
+async function stats(run){
+ $("years").innerHTML = '<span class="spin"></span>'; $("types").innerHTML = "";
+ let d; try { d = await fdaStats(state.q, state.scope, state.from, state.to); } catch(e){ d = {error: e.message || "unavailable"}; }
+ if (run !== state.run) return;
+ if (d.error){ $("years").innerHTML = `<div class="f">${esc(d.error)}</div>`; return; }
+ const ys = Object.entries(d.years).sort((a,b) => a[0].localeCompare(b[0])).slice(-12);
+ const mx = Math.max(1, ...ys.map(y => y[1]));
+ $("years").innerHTML = ys.length ? ys.map(([y,n]) => `<div class="r"><span>${esc(y)}</span><div class="b" style="width:${(n/mx*100).toFixed(1)}%"></div><span class="v">${n.toLocaleString()}</span></div>`).join("") : '<div class="f">No MAUDE reports match.</div>';
+ $("types").innerHTML = Object.entries(d.types).sort((a,b) => b[1]-a[1]).map(([t,n]) => `<span class="pill">${esc(t)}: ${n.toLocaleString()}</span>`).join("");
+}
+
+function renderStrip(){
+ $("strip").innerHTML = Object.keys(SRC).filter(s => state.src[s]).map(s => {
+  const st = state.src[s], v = SRC[s];
+  const n = st.loading && !st.got ? '<span class="spin"></span>' : (st.error ? "!" : (st.total||0).toLocaleString());
+  const sub = st.error ? esc(st.error) : st.loading ? "searching…" : `${(st.got||0).toLocaleString()} loaded · ${v.r}`;
+  return `<button type="button" class="card ${st.error?"err":""} ${state.hide.has(s)?"off":""}" data-s="${s}" title="Click to show or hide this source"><div class="l"><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</div><div class="n">${n}</div><div class="s">${sub}</div></button>`;
+ }).join("");
+}
+$("strip").addEventListener("click", e => { const b = e.target.closest(".card"); if (!b) return; const s = b.dataset.s; state.hide.has(s) ? state.hide.delete(s) : state.hide.add(s); renderStrip(); render(); });
+
+function sevClass(s){ s = (s||"").toLowerCase(); if (s === "death") return "death"; if (s === "injury") return "inj"; if (/(class|type) i$/.test(s)) return "c1"; if (/(class|type) ii$/.test(s)) return "c2"; return ""; }
+
+function visible(){
+ const f = $("flt").value.trim().toLowerCase(), sv = $("sev").value;
+ let it = state.items.filter(x => !state.hide.has(x.src));
+ if (sv === "death") it = it.filter(x => (x.severity||"").toLowerCase() === "death");
+ else if (sv === "injury") it = it.filter(x => (x.severity||"").toLowerCase() === "injury");
+ else if (sv === "class i") it = it.filter(x => /(class|type) i$/i.test(x.severity||""));
+ if (f) it = it.filter(x => [x.title,x.product,x.firm,x.summary,x.id,x.kind,x.severity,x.code].join(" ").toLowerCase().includes(f));
+ const {k,d} = state.sort;
+ return it.sort((a,b) => { const A = a[k]||"", B = b[k]||""; return A < B ? -d : A > B ? d : 0; });
+}
+
+function render(){
+ const it = visible();
+ $("count").textContent = `${it.length.toLocaleString()} shown of ${state.items.length.toLocaleString()} loaded`;
+ if (!it.length){ $("rows").innerHTML = `<tr><td colspan="5" class="empty">${Object.values(state.src).some(s => s.loading) ? "Searching…" : "No results for this search and these filters."}</td></tr>`; return; }
+ $("rows").innerHTML = it.slice(0, 1500).map(x => {
+  const v = SRC[x.src], ex = Object.entries(x.extra||{}).filter(([,val]) => val);
+  return `<tr>
+   <td class="d" data-l="Date">${esc(x.date||"—")}</td>
+   <td data-l="Source"><span class="tag"><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</span><div class="f">${esc(x.kind)}</div></td>
+   <td data-l="Severity">${x.severity ? `<span class="sev ${sevClass(x.severity)}">${esc(x.severity)}</span>` : ""}</td>
+   <td data-l="Device"><div class="t">${esc(x.title)}</div>
+    ${x.firm||x.product||x.code ? `<div class="f">${esc([x.firm,x.product,x.code?("Product code "+x.code):""].filter(Boolean).join(" · "))}</div>` : ""}
+    ${x.summary ? `<div class="sum">${esc(x.summary)}</div>` : ""}
+    ${ex.length ? `<details><summary>More detail</summary><dl>${ex.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></details>` : ""}</td>
+   <td data-l="Reference">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.id||"Open")}</a>` : esc(x.id)}</td></tr>`;
+ }).join("") + (it.length > 1500 ? `<tr><td colspan="5" class="f">Showing the first 1,500 rows; use the filter or Export CSV for all.</td></tr>` : "");
+}
+$("flt").addEventListener("input", render); $("sev").addEventListener("change", render);
+document.querySelector("#tbl thead").addEventListener("click", e => {
+ const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k;
+ state.sort = {k, d: state.sort.k === k ? -state.sort.d : (k === "date" ? -1 : 1)};
+ document.querySelectorAll("#tbl th").forEach(h => h.textContent = h.textContent.replace(/ ?[↑↓]$/,""));
+ th.textContent += state.sort.d < 0 ? " ↓" : " ↑"; render();
+});
+
+function renderMore(){
+ $("more").innerHTML = Object.keys(state.src).map(s => {
+  const st = state.src[s];
+  if (st.error || !st.total || (st.got||0) >= st.total) return "";
+  if (s.startsWith("fda") && (st.got||0) >= 25000) return "";
+  return `<button type="button" data-s="${s}" ${st.loading?"disabled":""}>Load more ${esc(SRC[s].n)} (${(st.got||0).toLocaleString()} of ${st.total.toLocaleString()})</button>`;
+ }).join("");
+}
+$("more").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const s = b.dataset.s; load(s, (state.src[s].page||0) + 1, state.run); });
+
+function renderLinks(){
+ const q = encodeURIComponent(state.q);
+ const dd = site => `https://duckduckgo.com/?q=${encodeURIComponent("site:" + site + " " + state.q)}`;
+ const L = [
+  ["EUDAMED device search (EU)", "https://ec.europa.eu/tools/eudamed/#/screen/search-device"],
+  ["ANVISA tecnovigilância alerts (BR)", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeProduto=${q}`],
+  ["ANVISA alerts by technical name", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeTecnico=${q}`],
+  ["BfArM FSCAs (DE)", dd("bfarm.de")], ["ANSM (FR)", dd("ansm.sante.fr")], ["JAZMP (SI)", dd("jazmp.si")],
+  ["HPRA (IE)", dd("hpra.ie")], ["Swissmedic FSCAs (CH)", dd("swissmedic.ch")], ["TGA recalls / DAEN (AU)", dd("tga.gov.au")],
+  ["FDA MAUDE web search", "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/search.cfm"]
+ ];
+ $("links").innerHTML = L.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("");
+ const notes = Object.keys(state.src).map(s => state.src[s].note ? `<li><b>${esc(SRC[s].n)}:</b> ${esc(state.src[s].note)}${state.src[s].url ? ` <a href="${esc(state.src[s].url)}" target="_blank" rel="noopener">query</a>` : ""}</li>` : "").join("");
+ $("notes").innerHTML = `<li><b>EUDAMED:</b> vigilance data (incidents, FSCAs, FSNs) is not public yet; the European Commission says the vigilance module will not be mandatory before 2028. Use the device search to confirm registration, risk class and manufacturer.</li><li><b>ANVISA:</b> the form opens prefilled; press <i>Consultar</i> and complete the security check.</li>` + notes;
+}
+
+$("csv").addEventListener("click", () => {
+ const it = visible(), cols = ["date","src","kind","severity","title","product","firm","code","id","summary","url"];
+ const cell = v => '"' + String(v==null?"":v).replace(/"/g,'""') + '"';
+ const lines = [cols.concat(["details"]).join(",")].concat(it.map(x => cols.map(c => cell(c === "src" ? SRC[x.src].n : x[c])).concat([cell(Object.entries(x.extra||{}).filter(e => e[1]).map(e => e[0] + ": " + e[1]).join(" | "))]).join(",")));
+ const blob = new Blob(["﻿" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
+ const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+ a.download = `pms_${state.q.replace(/[^\w-]+/g,"_").slice(0,40)}_${new Date().toISOString().slice(0,10)}.csv`;
+ document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+});
+
+try { const l = JSON.parse(store.get("pms_last")||"null"); if (l) { $("q").value = l.q||""; $("scope").value = l.scope||"any"; $("from").value = l.from||""; $("to").value = l.to||""; } } catch(e) {}
+$("q").focus();
+}
+</script>
+</body>
+</html>
