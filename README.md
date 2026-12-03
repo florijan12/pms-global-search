@@ -18,6 +18,18 @@ One search box for medical device post-market surveillance (PMS) data from sever
 | BfArM DiGA directory (DE) | Link to diga.bfarm.de | The DiGA-API (FHIR) is open only to applicants approved under § 21(2)/(3) DiGAV, using a personal token |
 | BfArM, ANSM, JAZMP, HPRA, Swissmedic, TGA | Site-search links | No open APIs |
 
+### Search syntax
+
+| You type | Meaning |
+|---|---|
+| `pump catheter` | Both words must match |
+| `"battery depletion"` | Exact phrase |
+| `pump OR catheter` | Either word |
+| `-insulin` | Exclude results that contain the word |
+| `batter*` | Word starts with `batter` (battery, batteries…) |
+
+"Search in" options: **Device and company names**, **Full text incl. narratives** (also searches MAUDE event and manufacturer narratives, FDA recall reasons and root causes, and enforcement-report code/lot/UDI information), **Manufacturer / firm**, or **FDA product code**. Matches are highlighted in the results. Exclusions are applied to the loaded results, so a source's total count still includes excluded reports. MHRA (GOV.UK) ranks by relevance, so OR and wildcards are only approximate there.
+
 You can search by device/brand, by manufacturer or by FDA product code, and narrow by date range. The results come back in one list, newest first, and you can filter them by text or severity and export them to CSV. A chart shows MAUDE reports per year with the event types counted for the whole match set.
 
 ## How it works

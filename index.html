@@ -80,6 +80,8 @@ footer{color:var(--mute);font-size:12.5px;padding:0 max(4vw,16px) 30px}
 @media(max-width:900px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.go{grid-column:1/-1;width:100%}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}}
 
+.help{margin:8px 0 0;font-size:13px;color:var(--mute)}.help code{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padding:0 1px}
 .set{margin-top:10px;font-size:13px;color:var(--mute)}
 .set summary{cursor:pointer}
 .set .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
@@ -92,14 +94,15 @@ footer{color:var(--mute);font-size:12.5px;padding:0 max(4vw,16px) 30px}
  <h1>PMS Global Search</h1>
  <p class="sub">One search across FDA, MHRA and Health Canada medical device post-market data, with direct links to EUDAMED, ANVISA and EU national authorities.</p>
  <form id="f" autocomplete="off">
-  <div><label for="q">Device, brand, generic name or manufacturer</label><input id="q" placeholder="e.g. HemoSphere, insulin pump, Medtronic" required></div>
+  <div><label for="q">Search terms</label><input id="q" placeholder='e.g. HemoSphere, "battery depletion", pump OR catheter -insulin' required aria-describedby="qhelp"></div>
   <div><label for="scope">Search in</label><select id="scope">
-   <option value="any">Any field</option><option value="device">Device / product name</option>
+   <option value="any">Device and company names</option><option value="text">Full text incl. narratives</option><option value="device">Device / product name</option>
    <option value="manufacturer">Manufacturer / firm</option><option value="code">FDA product code (e.g. DQK)</option></select></div>
   <div><label for="from">From</label><input id="from" type="date"></div>
   <div><label for="to">To</label><input id="to" type="date"></div>
   <button class="go" type="submit">Search</button>
  </form>
+ <p class="help" id="qhelp">Words must all match. <code>"exact phrase"</code> · <code>pump OR catheter</code> · <code>-exclude</code> · <code>batter*</code> for word starts. Choose <b>Full text</b> to search inside MAUDE event narratives and recall reasons.</p>
  <div class="srcs" id="srcs"></div>
  <details class="set"><summary>openFDA API key (optional)</summary>
   <div class="row"><input id="key" placeholder="Paste a free key from open.fda.gov" aria-label="openFDA API key"><button type="button" id="savekey">Save in this browser</button><span id="keymsg"></span></div>
@@ -139,7 +142,44 @@ const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<"
 const $ = id => document.getElementById(id);
 const clip = (s,n) => { s = String(s||"").replace(/\s+/g," ").trim(); return s.length <= n ? s : s.slice(0,n-1).trimEnd() + "…"; };
 const ymd = s => { const m = String(s||"").match(/^(\d{4})-?(\d{2})-?(\d{2})/); return m ? `${m[1]}-${m[2]}-${m[3]}` : ""; };
-const cleanTerm = t => String(t||"").replace(/["\\\[\]{}()^~*?:\/]/g," ").replace(/\s+/g," ").trim();
+const cleanTerm = t => String(t||"").replace(/["\\\[\]{}()^~*?:\/<>&+!|=]/g," ").replace(/\s+/g," ").trim();
+// Query syntax: words are ANDed, "exact phrase", a OR b, -exclude, word* (prefix)
+function parseQuery(input){
+ const groups = [], neg = []; let joinNext = false, m;
+ const re = /(-?)"([^"]*)"?|(\S+)/g;
+ while ((m = re.exec(String(input||"")))){
+  let isNeg = !!m[1], phrase = m[2] !== undefined, raw = phrase ? m[2] : m[3];
+  if (!phrase){
+   if (raw === "OR" || raw === "|"){ joinNext = groups.length > 0; continue; }
+   if (raw === "AND" || raw === "&&") continue;
+   if (raw.length > 1 && raw[0] === "-"){ isNeg = true; raw = raw.slice(1); }
+  }
+  let prefix = !phrase && /\*$/.test(raw);
+  const text = cleanTerm(raw).toLowerCase(); if (!text) continue;
+  phrase = phrase || /[\s\-]/.test(text);
+  if (phrase || text.length < 3) prefix = false;
+  const t = {text, phrase, prefix};
+  if (isNeg){ neg.push(t); joinNext = false; continue; }
+  if (joinNext && groups.length) groups[groups.length-1].push(t); else groups.push([t]);
+  joinNext = false;
+ }
+ return {groups, neg};
+}
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const termSrc = t => "(?<![\\p{L}\\p{N}])" + t.text.split(" ").map(reEsc).join("[\\s\\-]+") + (t.prefix ? "[\\p{L}\\p{N}\\-]*" : "(?![\\p{L}\\p{N}])");
+const termRx = t => t.rx || (t.rx = new RegExp(termSrc(t), "iu"));
+const matchQuery = (text, q) => q.groups.every(g => g.some(t => termRx(t).test(text))) && !q.neg.some(t => termRx(t).test(text));
+let HL = null; // highlight regex for the current search
+function hl(s){
+ s = String(s==null?"":s); if (!HL || !s) return esc(s);
+ return s.split(HL).map((part,i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
+}
+function snip(text, n){
+ text = String(text||""); if (!HL) return clip(text, n);
+ const m = new RegExp(HL.source, "iu").exec(text);
+ if (!m || m.index < n - 200) return clip(text, n);
+ return "\u2026" + clip(text.slice(Math.max(0, m.index - 250)), n - 1);
+}
 const inRange = (d,a,b) => !d ? !(a||b) : !((a && d < a) || (b && d > b));
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
 
@@ -161,16 +201,16 @@ async function getJSON(url){
 
 // ---------------------------------------------------------------- openFDA
 const FDA = {
- event:{any:["device.brand_name","device.generic_name","device.manufacturer_d_name"],device:["device.brand_name","device.generic_name"],manufacturer:["device.manufacturer_d_name"],code:["device.device_report_product_code"],date:"date_received",compact:true,sort:"date_received:desc"},
- recall:{any:["product_description","recalling_firm","openfda.device_name"],device:["product_description","openfda.device_name"],manufacturer:["recalling_firm"],code:["product_code"],date:"event_date_initiated",compact:false,sort:"event_date_initiated:desc"},
- enforcement:{any:["product_description","recalling_firm"],device:["product_description"],manufacturer:["recalling_firm"],code:[],date:"report_date",compact:true,sort:"report_date:desc"}
+ event:{text:["device.brand_name","device.generic_name","device.manufacturer_d_name","mdr_text.text"],any:["device.brand_name","device.generic_name","device.manufacturer_d_name"],device:["device.brand_name","device.generic_name"],manufacturer:["device.manufacturer_d_name"],code:["device.device_report_product_code"],date:"date_received",compact:true,sort:"date_received:desc"},
+ recall:{text:["product_description","recalling_firm","openfda.device_name","reason_for_recall","root_cause_description"],any:["product_description","recalling_firm","openfda.device_name"],device:["product_description","openfda.device_name"],manufacturer:["recalling_firm"],code:["product_code"],date:"event_date_initiated",compact:false,sort:"event_date_initiated:desc"},
+ enforcement:{text:["product_description","recalling_firm","reason_for_recall","code_info"],any:["product_description","recalling_firm"],device:["product_description"],manufacturer:["recalling_firm"],code:[],date:"report_date",compact:true,sort:"report_date:desc"}
 };
 function fdaExpr(kind, term, scope, from, to){
  const cfg = FDA[kind]; const fields = cfg[scope] || cfg.any;
  if (!fields.length) throw new SrcErr("Product-code search is not available for FDA enforcement reports.");
- const t = cleanTerm(term); if (!t) throw new SrcErr("Empty search term.");
- const val = scope === "code" ? t.toUpperCase() : `"${t}"`;
- let e = "(" + fields.map(f => `${f}:${val}`).join(" ") + ")";
+ const q = parseQuery(term); if (!q.groups.length) throw new SrcErr("Add at least one search term.");
+ const one = (f, t) => scope === "code" ? `${f}:${t.text.replace(/\s+/g,"").toUpperCase()}` : t.phrase ? `${f}:"${t.text}"` : `${f}:${t.text}${t.prefix ? "*" : ""}`;
+ let e = q.groups.map(g => "(" + g.flatMap(t => fields.map(f => one(f, t))).join(" ") + ")").join(" AND ");
  if (from || to){
   let a = from || "1990-01-01", b = to || new Date().toISOString().slice(0,10);
   if (cfg.compact){ a = a.replace(/-/g,""); b = b.replace(/-/g,""); }
@@ -198,15 +238,17 @@ async function fdaFetch(kind, q, scope, from, to, page){
 function mapEvent(r){
  const d = (r.device||[{}])[0] || {}, texts = r.mdr_text || [];
  const pick = re => (texts.find(t => re.test(t.text_type_code||"")) || {}).text || "";
- const desc = pick(/event/i) || (texts[0]||{}).text || "";
+ const desc = pick(/event/i) || (texts[0]||{}).text || "", mfr = pick(/manufacturer/i);
+ const inDesc = !HL || new RegExp(HL.source, "iu").test(desc), inMfr = HL && mfr && new RegExp(HL.source, "iu").test(mfr);
  const pat = [...new Set((r.patient||[]).flatMap(p => p.patient_problems||[]))].sort();
  const key = r.mdr_report_key||"", pc = d.device_report_product_code||"";
  return {src:"fda_event", date:ymd(r.date_received), kind:"Adverse event (MDR)", severity:r.event_type||"",
   title:d.brand_name||d.generic_name||"(no brand name)", product:d.generic_name||"", firm:d.manufacturer_d_name||"", code:pc,
-  id:r.report_number||"", summary:clip(desc,900),
+  id:r.report_number||"", summary: !inDesc && inMfr ? "Manufacturer narrative: " + snip(mfr,900) : snip(desc,900),
+  fulltext: texts.map(t => t.text||"").join(" "),
   extra:{"Event date":ymd(r.date_of_event),"Device problems":(r.product_problems||[]).join("; "),"Patient problems":pat.join("; "),
    "Model":d.model_number||"","Lot":d.lot_number||"","Reporter country":r.reporter_country_code||"","510(k)/PMA":r.pma_pmn_number||"",
-   "Manufacturer narrative":clip(pick(/manufacturer/i),900)},
+   "Manufacturer narrative":snip(mfr,900)},
   url: key ? `https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=${encodeURIComponent(key)}&pc=${encodeURIComponent(pc)}` : ""};
 }
 const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
@@ -214,7 +256,7 @@ function mapRecall(r){
  const of = r.openfda || {};
  return {src:"fda_recall", date:ymd(r.event_date_initiated||r.event_date_posted), kind:"Recall (RES)", severity:r.recall_status||"",
   title:clip(r.product_description,180), product:arr(of.device_name).join(", "), firm:r.recalling_firm||"", code:r.product_code||"",
-  id:r.product_res_number||"", summary:clip(r.reason_for_recall,900),
+  id:r.product_res_number||"", summary:snip(r.reason_for_recall,900), fulltext:[r.product_description,r.reason_for_recall,r.root_cause_description,r.action].join(" "),
   extra:{"Root cause":r.root_cause_description||"","Action":clip(r.action,600),"Quantity":r.product_quantity||"",
    "Distribution":clip(r.distribution_pattern,300),"Device class":arr(of.device_class).join(", "),"Date terminated":ymd(r.event_date_terminated),
    "Full description":clip(r.product_description,1200)},
@@ -222,7 +264,7 @@ function mapRecall(r){
 }
 function mapEnf(r){
  return {src:"fda_enf", date:ymd(r.report_date||r.recall_initiation_date), kind:"Enforcement report", severity:r.classification||"",
-  title:clip(r.product_description,180), product:"", firm:r.recalling_firm||"", code:"", id:r.recall_number||"", summary:clip(r.reason_for_recall,900),
+  title:clip(r.product_description,180), product:"", firm:r.recalling_firm||"", code:"", id:r.recall_number||"", summary:snip(r.reason_for_recall,900), fulltext:[r.product_description,r.reason_for_recall,r.code_info].join(" "),
   extra:{"Status":r.status||"","Recall initiated":ymd(r.recall_initiation_date),"Voluntary / mandated":r.voluntary_mandated||"",
    "Quantity":r.product_quantity||"","Distribution":clip(r.distribution_pattern,300),"Codes / lots":clip(r.code_info,400),"Firm country":r.country||""},
   url:"https://www.accessdata.fda.gov/scripts/ires/index.cfm"};
@@ -239,7 +281,8 @@ async function fdaStats(q, scope, from, to){
 const MHRA_MED = new Set(["medicines-recall-notification","company-led-drugs","drug-alert","medicines-defect-information","medicines-notification"]);
 const MHRA_LBL = {"field-safety-notices":"Field Safety Notice list","device-safety-information":"Device Safety Information","medical-device-alert":"Medical Device Alert","national-patient-safety-alert":"National Patient Safety Alert","mhra-safety-round-up":"MHRA safety roundup"};
 async function mhraFetch(q, scope, from, to, page){
- const t = cleanTerm(q); if (!t) throw new SrcErr("Empty search term.");
+ const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
+ const t = pq.groups.flat().map(x => x.phrase ? `"${x.text}"` : x.text).join(" ");
  const p = new URLSearchParams({q:t, filter_format:"medical_safety_alert", count:PAGE, start:page*PAGE, order:"-public_timestamp",
   fields:"title,description,link,public_timestamp,alert_type,issued_date,medical_specialism"});
  const url = "https://www.gov.uk/api/search.json?" + p.toString();
@@ -254,7 +297,7 @@ async function mhraFetch(q, scope, from, to, page){
    title:r.title||"", product:"", firm:"", code:"", id:link.split("/").pop(), summary:clip(r.description,600),
    extra:{"Specialisms":arr(r.medical_specialism).join(", ").slice(0,300)}, url: link.startsWith("/") ? "https://www.gov.uk" + link : link});
  }
- let note = "Full-text match. MHRA publishes FSNs as weekly lists, so a hit means the term appears in that week's list; open it to find the manufacturer's notice.";
+ let note = "GOV.UK ranks MHRA alerts by relevance, so OR and wildcards are approximate here. MHRA publishes FSNs as weekly lists, so a hit means the term appears in that week's list; open it to find the manufacturer's notice.";
  if (skipped) note += ` ${skipped} medicines-only alert(s) hidden.`;
  return {total:d.total||items.length, items, query_url:url, note};
 }
@@ -263,12 +306,12 @@ async function mhraFetch(q, scope, from, to, page){
 let canadaP = null;
 const loadCanada = () => canadaP || (canadaP = fetch("data/canada_devices.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new SrcErr("Health Canada snapshot not published yet; the daily update has not run."); return r.json(); }).catch(e => { canadaP = null; throw e instanceof SrcErr ? e : new SrcErr("Could not load the Health Canada snapshot."); }));
 async function canadaFetch(q, scope, from, to, page){
- const t = cleanTerm(q).toLowerCase(); if (!t) throw new SrcErr("Empty search term.");
- const data = await loadCanada(), rows = data.rows || [], toks = t.split(" ");
- let hits = scope === "code" ? [] : rows.filter(r => { const h = [r.title,r.product,r.issue,r.category].join(" ").toLowerCase(); return toks.every(k => h.includes(k)) && inRange(r.date, from, to); });
+ const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
+ const data = await loadCanada(), rows = data.rows || [];
+ let hits = scope === "code" ? [] : rows.filter(r => inRange(r.date, from, to) && matchQuery([r.title,r.product,r.issue,r.category,r.todo].join(" "), pq));
  hits.sort((a,b) => (b.date||"").localeCompare(a.date||""));
  const items = hits.slice(page*PAGE, (page+1)*PAGE).map(r => ({src:"canada", date:r.date, kind:"Recall / safety alert", severity:r.cls||"",
-  title:r.title||"", product:r.product||"", firm:"", code:"", id:"NID " + r.nid, summary:clip([r.issue, r.todo].filter(Boolean).join(" "), 900),
+  title:r.title||"", product:r.product||"", firm:"", code:"", id:"NID " + r.nid, summary:snip([r.issue, r.todo].filter(Boolean).join(" "), 900),
   extra:{"Category":r.category||"","Archived":r.archived ? "yes" : "no"}, url:r.url||""}));
  let note = `Searched ${rows.length.toLocaleString()} Health Canada medical-device notices (open data copy, last changed ${data.fetched||"?"}; checked daily). Notices name products, not always manufacturers. Date = last updated.`;
  if (scope === "code") note = "Health Canada notices carry no FDA product codes. " + note;
@@ -301,6 +344,10 @@ $("f").addEventListener("submit", e => { e.preventDefault(); search(); });
 async function search(){
  state.q = $("q").value.trim(); if (!state.q) return;
  state.scope = $("scope").value; state.from = $("from").value; state.to = $("to").value;
+ state.pq = parseQuery(state.q);
+ if (!state.pq.groups.length){ $("empty").hidden = false; $("empty").textContent = "Add at least one word or phrase to search for. Exclusions (-word) only narrow a search."; return; }
+ const terms = state.pq.groups.flat();
+ HL = state.scope === "code" ? null : new RegExp("(" + terms.map(termSrc).join("|") + ")", "giu");
  state.items = []; state.src = {}; state.hide = new Set(); const run = ++state.run;
  $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("insight").hidden = false;
  [...sel].forEach(s => state.src[s] = {loading:true, page:0, got:0});
@@ -319,6 +366,11 @@ async function load(s, page, run){
  catch(e){ res = {error: e instanceof SrcErr ? e.message : "Unexpected error: " + e.message, items:[], total:0}; }
  if (run !== state.run) return;
  const st = state.src[s];
+ if (state.pq.neg.length && res.items && res.items.length){
+  const before = res.items.length;
+  res.items = res.items.filter(x => !state.pq.neg.some(t => termRx(t).test([x.title,x.product,x.firm,x.summary,x.fulltext,...Object.values(x.extra||{})].join(" "))));
+  st.excluded = (st.excluded||0) + before - res.items.length;
+ }
  st.loading = false; st.error = res.error || ""; st.total = res.total || 0; st.note = res.note || ""; st.url = res.query_url || "";
  st.page = page; st.got = (st.got||0) + (res.items||[]).length;
  state.items.push(...(res.items||[]));
@@ -340,7 +392,7 @@ function renderStrip(){
  $("strip").innerHTML = Object.keys(SRC).filter(s => state.src[s]).map(s => {
   const st = state.src[s], v = SRC[s];
   const n = st.loading && !st.got ? '<span class="spin"></span>' : (st.error ? "!" : (st.total||0).toLocaleString());
-  const sub = st.error ? esc(st.error) : st.loading ? "searching…" : `${(st.got||0).toLocaleString()} loaded · ${v.r}`;
+  const sub = st.error ? esc(st.error) : st.loading ? "searching…" : `${(st.got||0).toLocaleString()} loaded${st.excluded ? ` · ${st.excluded} excluded` : ""} · ${v.r}`;
   return `<button type="button" class="card ${st.error?"err":""} ${state.hide.has(s)?"off":""}" data-s="${s}" title="Click to show or hide this source"><div class="l"><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</div><div class="n">${n}</div><div class="s">${sub}</div></button>`;
  }).join("");
 }
@@ -369,10 +421,10 @@ function render(){
    <td class="d" data-l="Date">${esc(x.date||"—")}</td>
    <td data-l="Source"><span class="tag"><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</span><div class="f">${esc(x.kind)}</div></td>
    <td data-l="Severity">${x.severity ? `<span class="sev ${sevClass(x.severity)}">${esc(x.severity)}</span>` : ""}</td>
-   <td data-l="Device"><div class="t">${esc(x.title)}</div>
-    ${x.firm||x.product||x.code ? `<div class="f">${esc([x.firm,x.product,x.code?("Product code "+x.code):""].filter(Boolean).join(" · "))}</div>` : ""}
-    ${x.summary ? `<div class="sum">${esc(x.summary)}</div>` : ""}
-    ${ex.length ? `<details><summary>More detail</summary><dl>${ex.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></details>` : ""}</td>
+   <td data-l="Device"><div class="t">${hl(x.title)}</div>
+    ${x.firm||x.product||x.code ? `<div class="f">${hl([x.firm,x.product,x.code?("Product code "+x.code):""].filter(Boolean).join(" · "))}</div>` : ""}
+    ${x.summary ? `<div class="sum">${hl(x.summary)}</div>` : ""}
+    ${ex.length ? `<details><summary>More detail</summary><dl>${ex.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${hl(b)}</dd>`).join("")}</dl></details>` : ""}</td>
    <td data-l="Reference">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.id||"Open")}</a>` : esc(x.id)}</td></tr>`;
  }).join("") + (it.length > 1500 ? `<tr><td colspan="5" class="f">Showing the first 1,500 rows; use the filter or Export CSV for all.</td></tr>` : "");
 }
