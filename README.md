@@ -15,6 +15,7 @@ One search box for medical device post-market surveillance (PMS) data from sever
 | Health Canada | Recalls & safety alerts for medical devices | Copy of the open data feed in `data/canada_devices.json`, refreshed daily by GitHub Actions |
 | EUDAMED (EU) | Link to the device search | The public vigilance data isn't released yet, and the Commission says it won't be mandatory before 2028 |
 | ANVISA (BR) | Link to the tecnovigilância alert search, prefilled | No open API; the site needs a security check |
+| BfArM DiGA directory (DE) | Link to diga.bfarm.de | The DiGA-API (FHIR) is open only to applicants approved under § 21(2)/(3) DiGAV, using a personal token |
 | BfArM, ANSM, JAZMP, HPRA, Swissmedic, TGA | Site-search links | No open APIs |
 
 You can search by device/brand, by manufacturer or by FDA product code, and narrow by date range. The results come back in one list, newest first, and you can filter them by text or severity and export them to CSV. A chart shows MAUDE reports per year with the event types counted for the whole match set.

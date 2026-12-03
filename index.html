@@ -399,6 +399,7 @@ function renderLinks(){
  const dd = site => `https://duckduckgo.com/?q=${encodeURIComponent("site:" + site + " " + state.q)}`;
  const L = [
   ["EUDAMED device search (EU)", "https://ec.europa.eu/tools/eudamed/#/screen/search-device"],
+  ["BfArM DiGA directory (DE)", "https://diga.bfarm.de/de/verzeichnis"],
   ["ANVISA tecnovigilância alerts (BR)", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeProduto=${q}`],
   ["ANVISA alerts by technical name", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeTecnico=${q}`],
   ["BfArM FSCAs (DE)", dd("bfarm.de")], ["ANSM (FR)", dd("ansm.sante.fr")], ["JAZMP (SI)", dd("jazmp.si")],
@@ -407,7 +408,7 @@ function renderLinks(){
  ];
  $("links").innerHTML = L.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("");
  const notes = Object.keys(state.src).map(s => state.src[s].note ? `<li><b>${esc(SRC[s].n)}:</b> ${esc(state.src[s].note)}${state.src[s].url ? ` <a href="${esc(state.src[s].url)}" target="_blank" rel="noopener">query</a>` : ""}</li>` : "").join("");
- $("notes").innerHTML = `<li><b>EUDAMED:</b> vigilance data (incidents, FSCAs, FSNs) is not public yet; the European Commission says the vigilance module will not be mandatory before 2028. Use the device search to confirm registration, risk class and manufacturer.</li><li><b>ANVISA:</b> the form opens prefilled; press <i>Consultar</i> and complete the security check.</li>` + notes;
+ $("notes").innerHTML = `<li><b>EUDAMED:</b> vigilance data (incidents, FSCAs, FSNs) is not public yet; the European Commission says the vigilance module will not be mandatory before 2028. Use the device search to confirm registration, risk class and manufacturer.</li><li><b>BfArM DiGA directory:</b> lists German digital health apps (status, risk class, manufacturer); the DiGA-API needs an approved BfArM application, so it is a link here.</li><li><b>ANVISA:</b> the form opens prefilled; press <i>Consultar</i> and complete the security check.</li>` + notes;
 }
 
 $("csv").addEventListener("click", () => {
