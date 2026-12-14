@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="One search across FDA MAUDE, FDA recalls, MHRA alerts and Health Canada medical device recalls.">
 <title>PMS Global Search</title>
+<link rel="alternate" type="application/rss+xml" title="PMS Global Search: all new safety notices" href="feeds/all.xml">
 <style>
 /*
 VOICE: clinical, calm, exact - a vigilance officer's worksheet
@@ -112,7 +113,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
  </form>
  <p class="help" id="qhelp">Words must all match. <code>"exact phrase"</code> · <code>pump OR catheter</code> · <code>-exclude</code> · <code>batter*</code> for word starts. Choose <b>Full text</b> to search inside MAUDE event narratives and recall reasons.</p>
  <div class="srcs" id="srcs"></div>
- <p class="help"><a href="#validation">Data validation: check this tool against the source databases</a> · <span id="buildinfo">build loading…</span></p>
+ <p class="help"><a href="#feeds">RSS feeds and watchlists</a> · <a href="#validation">Data validation: check this tool against the source databases</a> · <span id="buildinfo">build loading…</span></p>
  <details class="set"><summary>openFDA API key (optional)</summary>
   <div class="row"><input id="key" placeholder="Paste a free key from open.fda.gov" aria-label="openFDA API key"><button type="button" id="savekey">Save in this browser</button><span id="keymsg"></span></div>
   <div>Without a key openFDA allows about 1,000 requests a day per network address. The key stays in this browser only.</div>
@@ -136,6 +137,18 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
   <tbody id="rows"></tbody></table></div>
  <div class="empty" id="empty">Type a device, brand or manufacturer and press Search. Results from every source appear in one list, newest first.</div>
  <div class="more" id="more"></div>
+
+ <section id="feeds" class="val">
+  <h2>RSS feeds and watchlists</h2>
+  <p class="lead">Subscribe to get new notices without opening this page. Feeds are rebuilt every morning after the data refresh. Watchlist feeds cover the last 365 days and include FDA recalls, enforcement reports and MAUDE reports of deaths and injuries; source feeds hold each source's newest 100 notices.</p>
+  <p class="f" id="feedsum">Loading the feed list…</p>
+  <h3>Watchlists</h3>
+  <div class="scroll"><table class="stack" id="watchtbl"><thead><tr><th>Watchlist</th><th>Search</th><th>Notices</th><th>Newest</th><th>Feed</th></tr></thead><tbody></tbody></table></div>
+  <p class="f">Add or change watchlists in <a href="https://github.com/florijan12/pms-global-search/edit/main/watchlist.json" target="_blank" rel="noopener">watchlist.json on GitHub</a>: a name, a search in this page's syntax, and a field (any, text, device or manufacturer). New feeds appear the next morning.</p>
+  <h3>All sources and single sources</h3>
+  <div class="scroll"><table class="stack" id="feedtbl"><thead><tr><th>Feed</th><th>Notices</th><th>Newest</th><th>Feed</th></tr></thead><tbody></tbody></table></div>
+  <p class="f">To subscribe, copy a feed address into a feed reader (for example Feedly or Inoreader) or into classic Outlook's RSS Subscriptions folder. BfArM, EUDAMED and ANVISA aren't in the feeds, because they have no daily copy.</p>
+ </section>
 
  <section id="validation" class="val">
   <h2>Data validation</h2>
@@ -618,6 +631,20 @@ $("csv").addEventListener("click", () => {
  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
  a.download = `pms_${state.q.replace(/[^\w-]+/g,"_").slice(0,40)}_${new Date().toISOString().slice(0,10)}.csv`;
  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+});
+
+// ---------------------------------------------------------------- RSS feeds
+fetch("feeds/index.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(ix => {
+ if (!ix){ $("feedsum").textContent = "The feeds haven't been built yet; they are built after each daily data refresh."; return; }
+ $("feedsum").innerHTML = `Feeds built ${esc(ix.built)}.` + (ix.errors && ix.errors.length ? ` <span class="bad">Some live sources didn't answer: ${esc(ix.errors.join("; "))}</span>` : "");
+ const btns = f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">open</a> · <button type="button" class="copyfeed" data-u="${esc(f.url)}" style="width:auto;min-height:32px;font-size:13px;padding:2px 10px">Copy address</button>`;
+ $("watchtbl").querySelector("tbody").innerHTML = ix.feeds.filter(f => f.watch).map(f => `<tr><td data-l="Watchlist">${esc(f.title.replace("PMS watchlist: ",""))}</td><td data-l="Search"><a href="?${new URLSearchParams(Object.assign({q:f.query}, f.scope !== "any" ? {scope:f.scope} : {})).toString()}">${esc(f.query)}</a>${f.scope !== "any" ? ` <span class="f">(${esc(f.scope)})</span>` : ""}</td><td data-l="Notices">${f.items}</td><td data-l="Newest">${esc(f.newest||"—")}</td><td data-l="Feed">${btns(f)}</td></tr>`).join("") || '<tr><td colspan="5" class="f">No watchlists yet.</td></tr>';
+ $("feedtbl").querySelector("tbody").innerHTML = ix.feeds.filter(f => !f.watch).map(f => `<tr><td data-l="Feed">${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(f.title.replace("PMS Global Search: ","")))}</td><td data-l="Notices">${f.items}</td><td data-l="Newest">${esc(f.newest||"—")}</td><td data-l="Feed">${btns(f)}</td></tr>`).join("");
+});
+document.addEventListener("click", async e => {
+ const b = e.target.closest(".copyfeed"); if (!b) return;
+ try { await navigator.clipboard.writeText(b.dataset.u); b.textContent = "Copied"; } catch(err) { b.textContent = "Copy failed"; }
+ setTimeout(() => b.textContent = "Copy address", 2000);
 });
 
 // ---------------------------------------------------------------- data validation

@@ -88,6 +88,17 @@ def reconciliation():
     return not bad and age <= 2, "run %s (%d days ago); %s" % (v["run_at"], age, ("differences: " + "; ".join(bad[:6])) if bad else "copies match the sources")
 
 
+def feeds():
+    path = os.path.join(HERE, "..", "feeds", "index.json")
+    if not os.path.exists(path):
+        return False, "feeds not built"
+    with open(path, encoding="utf-8") as f:
+        ix = json.load(f)
+    age = (datetime.now(timezone.utc) - datetime.strptime(ix["built"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)).days
+    return age <= 2 and not ix.get("errors"), "%d feeds built %s (%d days ago)%s" % (
+        len(ix["feeds"]), ix["built"], age, ("; errors: " + "; ".join(ix["errors"])) if ix.get("errors") else "")
+
+
 def site():
     status, body = get(SITE)
     ok = status == 200 and b"PMS Global Search" in body
@@ -106,6 +117,7 @@ CHECKS = [
     ("Swissmedic snapshot in repo", lambda: snapshot("swissmedic.json", 10)),
     ("EUDAMED device API (PC app)", eudamed),
     ("Reconciliation of copies vs sources", reconciliation),
+    ("RSS feeds", feeds),
     ("Website (GitHub Pages)", site),
 ]
 

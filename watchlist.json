@@ -1,0 +1,8 @@
+{
+  "_help": "Each watchlist gets its own RSS feed at feeds/watch-<slug>.xml, rebuilt daily. 'query' uses the page's search syntax: words must all match, \"exact phrase\", a OR b, -exclude, word* for word starts. 'scope' is any (device and company names), text (also MAUDE narratives and recall reasons), device, or manufacturer. These three entries are examples; edit them on GitHub.",
+  "watchlists": [
+    {"name": "HemoSphere", "query": "HemoSphere", "scope": "any"},
+    {"name": "Insulin pumps", "query": "\"insulin pump\" OR \"insulin pumps\"", "scope": "any"},
+    {"name": "Medtronic (manufacturer)", "query": "Medtronic", "scope": "manufacturer"}
+  ]
+}

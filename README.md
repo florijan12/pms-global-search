@@ -45,6 +45,16 @@ You can search by device/brand, by manufacturer or by FDA product code, and narr
 
 Download this repo (Code → Download ZIP), unzip it, and double-click `run_pms_local.bat` (Windows) or run `python local/pms_local.py`. It needs Python 3.8+ and no extra packages. It opens the same page at http://127.0.0.1:8765, relays EUDAMED device searches (EUDAMED blocks calls from websites) and BfArM field safety notice searches (BfArM refuses cloud servers), and refreshes the data copies in `data/` when they are more than a day old.
 
+## RSS feeds and watchlists
+
+`scripts/build_feeds.py` runs every morning after the data refresh and publishes RSS 2.0 feeds in `feeds/`:
+
+- `feeds/all.xml`: new notices from every source in the last 30 days (FDA recalls and enforcement reports, MHRA alerts and FSNs, Health Canada, ANSM, Swissmedic).
+- One feed per source, each with its newest 100 notices, for example `feeds/swissmedic.xml`.
+- One feed per entry in [`watchlist.json`](watchlist.json), named `feeds/watch-<name>.xml`. A feed holds notices from the last 365 days that match the entry's search (the page's syntax), plus FDA MAUDE reports of deaths and injuries. Edit `watchlist.json` on GitHub to add or change a watchlist; saving it rebuilds the feeds.
+
+The page lists every feed with a Copy address button. BfArM, EUDAMED and ANVISA have no daily copy, so they aren't in the feeds.
+
 ## Data validation
 
 The page's **Data validation** section (link at the top) shows how to confirm the tool shows the same data as the sources:
