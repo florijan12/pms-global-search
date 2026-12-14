@@ -65,6 +65,20 @@ The page's **Data validation** section (link at the top) shows how to confirm th
 
 FDA and MHRA alerts are searched live: each source note links to the exact query sent, and each result links to its record.
 
+## Relay server (optional, puts EUDAMED and BfArM on the website)
+
+`relay/worker.js` is a small Cloudflare Worker that lets the public website search EUDAMED devices and BfArM field safety notices, which a web page can't call directly. It answers only those two searches, only for this site's addresses, only GET requests, and caches answers for an hour. It is not an open proxy. BfArM may refuse Cloudflare as it refuses GitHub; the page then shows BfArM's refusal and keeps the BfArM link.
+
+One-time setup (free Cloudflare plan):
+
+1. Create a Cloudflare account at cloudflare.com and open **Workers & Pages** once, so it assigns your `workers.dev` subdomain.
+2. Create an API token: **My Profile → API Tokens → Create Token**, use the **Edit Cloudflare Workers** template, limit it to your account, and copy the token.
+3. Copy your **Account ID** from the Cloudflare dashboard (shown in the Workers & Pages overview).
+4. In this GitHub repo: **Settings → Secrets and variables → Actions → New repository secret**. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+5. **Actions → Deploy relay server (Cloudflare Worker) → Run workflow.** It deploys the worker, records its address in `relay.json`, and rebuilds the site. EUDAMED and BfArM then appear as sources on the website.
+
+The daily health check tests the relay once `relay.json` exists.
+
 ## Monitoring
 
 `.github/workflows/health.yml` runs `scripts/health_check.py` daily at 05:47 UTC. It runs a known search against every source and opens a GitHub issue labelled `source-health` when one fails, adding a comment each day it still fails and closing the issue once all checks pass.

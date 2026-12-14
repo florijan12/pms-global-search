@@ -1,0 +1,57 @@
+name: Deploy relay server (Cloudflare Worker)
+
+on:
+  push:
+    branches: [main]
+    paths: ["relay/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the Cloudflare secrets are set
+        id: secrets
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are not set yet; see README, 'Relay server'."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy the worker
+        id: deploy
+        if: steps.secrets.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: relay
+          command: deploy
+
+      - name: Record the relay address and rebuild the site
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          OUT: ${{ steps.deploy.outputs.command-output }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(printf '%s' "$OUT" | grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' | head -1)
+          if [ -z "$url" ]; then echo "Could not find the worker address in the deploy output"; exit 1; fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$url/api/health")
+          echo "Relay $url answers $code"
+          printf '{"url":"%s","deployed":"%s"}\n' "$url" "$(date -u '+%Y-%m-%d %H:%M UTC')" > relay.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add relay.json
+          git diff --cached --quiet || { git commit -m "Record relay server address"; git push; }
+          gh workflow run pages.yml --ref main

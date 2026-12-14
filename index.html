@@ -190,7 +190,12 @@ const SRC = {
 };
 // Running through the PC app (local/pms_local.py) adds sources that need a relay, such as EUDAMED
 const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
-if (LOCAL){ SRC.eudamed = {n:"EUDAMED devices",c:"var(--eudamed)",r:"EU"}; SRC.bfarm = {n:"BfArM (Germany)",c:"#a16207",r:"DE"}; }
+// The website uses the relay server when one is deployed (its address is filled in at build time from relay.json)
+const RELAY_CFG = "__RELAY_URL__";
+const RELAY = /^https:\/\//.test(RELAY_CFG) ? RELAY_CFG.replace(/\/+$/, "") : "";
+const HAS_RELAY = LOCAL || !!RELAY;
+const API = LOCAL ? "" : RELAY;
+if (HAS_RELAY){ SRC.eudamed = {n:"EUDAMED devices",c:"var(--eudamed)",r:"EU"}; SRC.bfarm = {n:"BfArM (Germany)",c:"#a16207",r:"DE"}; }
 const PAGE = 100;
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
@@ -245,7 +250,7 @@ async function getJSON(url){
   const r = await fetch(url, {signal:ctl.signal});
   if (r.status === 404) return {__404:true};
   if (r.status === 429) throw new SrcErr("Rate limit reached. Wait a minute, or add a free openFDA API key (top of page).");
-  if (!r.ok) throw new SrcErr(`HTTP ${r.status} from source`);
+  if (!r.ok){ let msg = ""; try { msg = (await r.json()).error || ""; } catch(e) {} throw new SrcErr(msg || `HTTP ${r.status} from source`); }
   return await r.json();
  } catch(e) {
   if (e instanceof SrcErr) throw e;
@@ -400,7 +405,7 @@ async function eudamedFetch(q, scope, from, to, page){
  const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
  if (scope === "manufacturer" || scope === "code") return {total:0, items:[], note:"EUDAMED's public device search works on trade name only; choose 'Device and company names' or 'Device / product name'."};
  const alts = pq.groups[0].slice(0, 5).map(t => t.text), first = alts.join(" / ");
- const got = await Promise.all(alts.map(a => getJSON("/api/eudamed?" + new URLSearchParams({tradeName:a, page, pageSize:PAGE}).toString())));
+ const got = await Promise.all(alts.map(a => getJSON(API + "/api/eudamed?" + new URLSearchParams({tradeName:a, page, pageSize:PAGE}).toString())));
  const bad = got.find(x => x.__404 || x.error); if (bad) throw new SrcErr(bad.error || "The EUDAMED relay did not answer.");
  const seen = new Set(), d = {totalElements: got.reduce((n, x) => n + (x.totalElements||0), 0), content: got.flatMap(x => x.content||[]).filter(r => { const k = r.uuid || r.primaryDi; if (seen.has(k)) return false; seen.add(k); return true; })};
  const rest = {groups: pq.groups.slice(1), neg: []};
@@ -441,7 +446,7 @@ async function bfarmFetch(q, scope, from, to, page){
  const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
  if (scope === "code") return {total:0, items:[], note:"BfArM notices carry no FDA product codes."};
  const words = pq.groups.map(g => g[0].phrase ? `"${g[0].text}"` : g[0].text).join(" ");
- const d = await getJSON("/api/bfarm?" + new URLSearchParams({q:words, page}).toString());
+ const d = await getJSON(API + "/api/bfarm?" + new URLSearchParams({q:words, page}).toString());
  if (d.__404 || d.error) throw new SrcErr(d.error || "The BfArM relay did not answer.");
  const hay = r => scope === "manufacturer" ? (r.manufacturer || r.title) : scope === "device" ? [r.device, r.title, r.group].join(" ") : [r.title, r.device, r.manufacturer, r.group, r.ref].join(" ");
  const items = (d.rows||[]).filter(r => inRange(r.date, from, to) && matchQuery(hay(r), pq)).map(r => ({src:"bfarm", date:r.date, kind:r.type || "Customer information", severity:"",
@@ -462,7 +467,7 @@ try { const s = JSON.parse(store.get("pms_sel")||"null"); if (Array.isArray(s) &
 
 $("srcs").innerHTML = Object.entries(SRC).map(([k,v]) =>
  `<label class="chk"><input type="checkbox" data-s="${k}" ${sel.has(k)?"checked":""}><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</label>`).join("") +
- (LOCAL ? "" : `<span class="chk" title="Live EUDAMED search needs the PC app; a device-search link is shown"><span class="dot" style="background:var(--eudamed)"></span>EUDAMED (link)</span>`) +
+ (HAS_RELAY ? "" : `<span class="chk" title="Live EUDAMED search needs the relay server or the PC app; a device-search link is shown"><span class="dot" style="background:var(--eudamed)"></span>EUDAMED (link)</span>`) +
  `<span class="chk" title="ANVISA has no open search API; a prefilled link is shown"><span class="dot" style="background:#16a34a"></span>ANVISA (link)</span>`;
 $("srcs").addEventListener("change", e => {
  const s = e.target.dataset.s; if (!s) return;
@@ -587,7 +592,7 @@ function renderLinks(){
   ["BfArM DiGA directory (DE)", "https://diga.bfarm.de/de/verzeichnis"],
   ["ANVISA tecnovigilância alerts (BR)", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeProduto=${q}`],
   ["ANVISA alerts by technical name", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeTecnico=${q}`],
-  ...(LOCAL ? [] : [["BfArM field safety notices (DE), this search", bfarmUrl(pq0())]]),
+  ["BfArM field safety notices (DE), this search on bfarm.de", bfarmUrl(pq0())],
   ["Italy: Ministero della Salute safety notices", "https://www.salute.gov.it/new/it/avvisi-di-sicurezza/"],
   ["AEMPS (ES) device safety notes", "https://www.aemps.gob.es/comunicacion/notas-de-seguridad/notas-informativas-de-seguridad-de-productos-sanitarios/"],
   ["JAZMP (SI)", dd("jazmp.si")], ["HPRA (IE)", dd("hpra.ie")], ["TGA recalls / DAEN (AU)", dd("tga.gov.au")],
@@ -595,7 +600,7 @@ function renderLinks(){
  ];
  $("links").innerHTML = L.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("");
  const notes = Object.keys(state.src).map(s => state.src[s].note ? `<li><b>${esc(SRC[s].n)}:</b> ${esc(state.src[s].note)}${state.src[s].url ? ` <a href="${esc(state.src[s].url)}" target="_blank" rel="noopener">query</a>` : ""}</li>` : "").join("");
- $("notes").innerHTML = `<li><b>EUDAMED:</b> vigilance data (incidents, FSCAs, FSNs) is not public yet; the European Commission says the vigilance module will not be mandatory before 2028. Use the device search to confirm registration, risk class and manufacturer.</li><li><b>BfArM DiGA directory:</b> lists German digital health apps (status, risk class, manufacturer); the DiGA-API needs an approved BfArM application, so it is a link here.</li>${LOCAL ? "" : "<li><b>BfArM (Germany):</b> its 17,000 notices since 2004 can't be copied by the website because BfArM refuses cloud servers; the link runs this search on BfArM, and the PC version searches it live.</li>"}<li><b>ANVISA:</b> the form opens prefilled; press <i>Consultar</i> and complete the security check.</li>` + notes;
+ $("notes").innerHTML = `<li><b>EUDAMED:</b> vigilance data (incidents, FSCAs, FSNs) is not public yet; the European Commission says the vigilance module will not be mandatory before 2028. Use the device search to confirm registration, risk class and manufacturer.</li><li><b>BfArM DiGA directory:</b> lists German digital health apps (status, risk class, manufacturer); the DiGA-API needs an approved BfArM application, so it is a link here.</li>${HAS_RELAY ? "" : "<li><b>BfArM (Germany):</b> its 17,000 notices since 2004 can't be copied by the website because BfArM refuses cloud servers; the link runs this search on BfArM, and the PC version searches it live.</li>"}<li><b>ANVISA:</b> the form opens prefilled; press <i>Consultar</i> and complete the security check.</li>` + notes;
 }
 
 function searchParams(){

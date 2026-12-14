@@ -71,6 +71,10 @@ jobs:
         run: |
           printf '{"commit":"%s","built_at":"%s","run":"%s/%s/actions/runs/%s"}\n' "${GITHUB_SHA::12}" "$(date -u '+%Y-%m-%d %H:%M UTC')" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > version.json
           cat version.json
+          if [ -f relay.json ]; then
+            url=$(python -c "import json;print(json.load(open('relay.json')).get('url',''))")
+            case "$url" in https://*) sed -i "s#__RELAY_URL__#${url}#" index.html; echo "Relay: $url";; esac
+          fi
 
       - uses: actions/configure-pages@v5
         if: always()

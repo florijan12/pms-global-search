@@ -99,6 +99,17 @@ def feeds():
         len(ix["feeds"]), ix["built"], age, ("; errors: " + "; ".join(ix["errors"])) if ix.get("errors") else "")
 
 
+def relay():
+    path = os.path.join(HERE, "..", "relay.json")
+    if not os.path.exists(path):
+        return True, "not deployed yet (optional)"
+    with open(path, encoding="utf-8") as f:
+        url = json.load(f).get("url", "")
+    status, body = get(url.rstrip("/") + "/api/eudamed?tradeName=implantation&pageSize=1")
+    d = json.loads(body)
+    return status == 200 and d.get("totalElements", 0) > 0, "%s: EUDAMED through the relay, %s devices match 'implantation'" % (url, d.get("totalElements"))
+
+
 def site():
     status, body = get(SITE)
     ok = status == 200 and b"PMS Global Search" in body
@@ -118,6 +129,7 @@ CHECKS = [
     ("EUDAMED device API (PC app)", eudamed),
     ("Reconciliation of copies vs sources", reconciliation),
     ("RSS feeds", feeds),
+    ("Relay server (Cloudflare Worker)", relay),
     ("Website (GitHub Pages)", site),
 ]
 
