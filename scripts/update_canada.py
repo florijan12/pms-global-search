@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timezone
 
@@ -21,9 +22,17 @@ def ymd(s):
 
 
 def main():
-    req = urllib.request.Request(SOURCE, headers={"User-Agent": "pms-global-search/1.0 (+github.com/florijan12/pms-global-search)"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        rows = json.loads(r.read().decode("utf-8-sig"))
+    rows = None
+    for i in range(3):  # the 16 MB feed is sometimes cut off mid-transfer
+        try:
+            req = urllib.request.Request(SOURCE, headers={"User-Agent": "pms-global-search/1.0 (+github.com/florijan12/pms-global-search)"})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                rows = json.loads(r.read().decode("utf-8-sig"))
+            break
+        except Exception:
+            if i == 2:
+                raise
+            time.sleep(10 * (i + 1))
     if isinstance(rows, dict):
         rows = next((v for v in rows.values() if isinstance(v, list)), [])
     out = []

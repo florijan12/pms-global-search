@@ -8,6 +8,7 @@ Standard library only.
 import json
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -18,10 +19,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 
 
-def get(url, timeout=60):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, text/html"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.status, r.read()
+def get(url, timeout=60, tries=3):
+    """GET with retries: large downloads are sometimes cut off mid-transfer."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, text/html"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.status, r.read()
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(10 * (i + 1))
 
 
 def fda(kind, search):
