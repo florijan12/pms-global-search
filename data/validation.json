@@ -1,0 +1,328 @@
+{
+ "run_at": "2026-12-14 09:55 UTC",
+ "commit": "013538aee7d7",
+ "sample_size": 5,
+ "failed": 0,
+ "checks": [
+  {
+   "source": "Health Canada",
+   "check": "completeness",
+   "expected": 9102,
+   "actual": 9102,
+   "status": "pass",
+   "detail": "medical-device notices in the live open data file vs the copy"
+  },
+  {
+   "source": "Health Canada",
+   "check": "currency",
+   "expected": 0,
+   "actual": 0,
+   "status": "pass",
+   "detail": "of the 20 most recently updated live notices, missing from the copy: none"
+  },
+  {
+   "source": "Health Canada",
+   "check": "accuracy",
+   "expected": "0 differences",
+   "actual": "0 differences",
+   "status": "pass",
+   "detail": "every record's title, recall class, last-updated date and link compared with the live file"
+  },
+  {
+   "source": "MHRA FSN notices",
+   "check": "completeness",
+   "expected": 629,
+   "actual": 629,
+   "status": "pass",
+   "detail": "weekly FSN lists on GOV.UK vs lists in the copy (8192 notices split out of them)"
+  },
+  {
+   "source": "ANSM (France)",
+   "check": "currency",
+   "expected": "19 device notice(s) on page 1",
+   "actual": "0 missing, 0 different",
+   "status": "pass",
+   "detail": "newest ANSM page vs the copy"
+  },
+  {
+   "source": "Swissmedic",
+   "check": "completeness",
+   "expected": 11203,
+   "actual": 11203,
+   "status": "pass",
+   "detail": "publications reported by the Swissmedic list vs records in the copy"
+  },
+  {
+   "source": "Swissmedic",
+   "check": "currency",
+   "expected": "10 on page 1",
+   "actual": "0 missing, 0 different",
+   "status": "pass",
+   "detail": "newest Swissmedic page vs the copy"
+  },
+  {
+   "source": "FDA openFDA",
+   "check": "live query",
+   "expected": "> 0",
+   "actual": 401,
+   "status": "pass",
+   "detail": "searched live by the page; reference query device.brand_name:\"hemosphere\", openFDA data updated 2026-12-09"
+  },
+  {
+   "source": "MHRA alerts",
+   "check": "live query",
+   "expected": "> 0",
+   "actual": 1480,
+   "status": "pass",
+   "detail": "searched live by the page through the GOV.UK search API"
+  }
+ ],
+ "samples": [
+  {
+   "source": "Health Canada",
+   "ref": "57966",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/signia-power-handle-2017-12-13",
+   "copy": {
+    "title": "  Signia Power Handle (2017-12-13) ",
+    "recall class": "Type II",
+    "last updated": "2018-01-08"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "59865",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/anatomic-radial-head-system-90mm-x-60mm-stem-2019-10-04",
+   "copy": {
+    "title": "  ANATOMIC RADIAL HEAD SYSTEM - 9.0mm x 6.0mm Stem (2019-10-04) ",
+    "recall class": "Type III",
+    "last updated": "2019-11-01"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "48226",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/ct100-contact-tonometer",
+   "copy": {
+    "title": "  CT100 Contact Tonometer ",
+    "recall class": "Type III",
+    "last updated": "2013-01-07"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "60743",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/victory-series-low-profile-bracket-apc-plus-adhesive-2018-01-25",
+   "copy": {
+    "title": "  Victory Series Low Profile Bracket with APC PLUS Adhesive (2018-01-25) ",
+    "recall class": "Type II",
+    "last updated": "2018-03-19"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "78424",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/bk-medical-ultrasound-systems",
+   "copy": {
+    "title": "BK Medical Ultrasound Systems",
+    "recall class": "Type II",
+    "last updated": "2025-10-30"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "MHRA FSN notices",
+   "ref": "2020/003/027/291/001",
+   "url": "https://mhra-gov.filecamp.com/s/HzI6qio0zlC7UIaa/d",
+   "copy": {
+    "manufacturer": "Roche Diagnostics GmbH",
+    "device": "Accu-Chek® Aviva test strips",
+    "MHRA reference": "2020/003/027/291/001"
+   },
+   "status": "pass",
+   "detail": "manufacturer, device and reference found in the GOV.UK list"
+  },
+  {
+   "source": "MHRA FSN notices",
+   "ref": "27909470",
+   "url": "https://mhra-gov.filecamp.com/s/d/9wOgUKLpUnkboTon",
+   "copy": {
+    "manufacturer": "VOCO",
+    "device": "Ionolux",
+    "MHRA reference": "27909470"
+   },
+   "status": "pass",
+   "detail": "manufacturer, device and reference found in the GOV.UK list"
+  },
+  {
+   "source": "MHRA FSN notices",
+   "ref": "2017/012/019/291/016",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-18-to-22-december-2017",
+   "copy": {
+    "manufacturer": "Boston Scientific",
+    "device": "ACCOLADE, ALTRUA 2, ESSENTIO, PROPONENT, VALITUDE, VISIONIST",
+    "MHRA reference": "2017/012/019/291/016"
+   },
+   "status": "pass",
+   "detail": "manufacturer, device and reference found in the GOV.UK list"
+  },
+  {
+   "source": "MHRA FSN notices",
+   "ref": "34555457 2025/001/027/601/067",
+   "url": "https://mhra-gov.filecamp.com/s/d/OClqjv9HA1LfBYCk",
+   "copy": {
+    "manufacturer": "Leica Biosystems",
+    "device": "Leica CM1950, Cryostat Device",
+    "MHRA reference": "34555457 2025/001/027/601/067"
+   },
+   "status": "pass",
+   "detail": "manufacturer, device and reference found in the GOV.UK list"
+  },
+  {
+   "source": "MHRA FSN notices",
+   "ref": "2021/003/011/487/008",
+   "url": "https://mhra-gov.filecamp.com/s/sR8R16OZSRtzEaJx/d",
+   "copy": {
+    "manufacturer": "Roche Diagnostics",
+    "device": "Elecsys CA 19-9",
+    "MHRA reference": "2021/003/011/487/008"
+   },
+   "status": "pass",
+   "detail": "manufacturer, device and reference found in the GOV.UK list"
+  },
+  {
+   "source": "ANSM (France)",
+   "ref": "/informations-de-securite/filtre-pour-cec-pre-bypass-filter-maquet-cardiopulmonary-ag",
+   "url": "https://ansm.sante.fr/informations-de-securite/filtre-pour-cec-pre-bypass-filter-maquet-cardiopulmonary-ag",
+   "copy": {
+    "title": "Filtre pour CEC - Pre-Bypass Filter - Maquet Cardiopulmonary AG",
+    "date": "2019-03-08",
+    "reference": "/informations-de-securite/filtre-pour-cec-pre-bypass-filter-maquet-cardiopulmonary-ag"
+   },
+   "status": "pass",
+   "detail": "title and reference found on the ANSM page"
+  },
+  {
+   "source": "ANSM (France)",
+   "ref": "/informations-de-securite/bandelettes-urinaires-urinanalysis-reagent-strip-cysticheck-bn-sante-biogyne",
+   "url": "https://ansm.sante.fr/informations-de-securite/bandelettes-urinaires-urinanalysis-reagent-strip-cysticheck-bn-sante-biogyne",
+   "copy": {
+    "title": "Bandelettes urinaires – Urinanalysis Reagent Strip (Cysticheck) – BN Santé (Biogyne)",
+    "date": "2025-02-11",
+    "reference": "/informations-de-securite/bandelettes-urinaires-urinanalysis-reagent-strip-cysticheck-bn-sante-biogyne"
+   },
+   "status": "pass",
+   "detail": "title and reference found on the ANSM page"
+  },
+  {
+   "source": "ANSM (France)",
+   "ref": "/informations-de-securite/bistouri-electrique-electrode-manche-pince-coupant-pk-esg-pk-cf0533-olympus",
+   "url": "https://ansm.sante.fr/informations-de-securite/bistouri-electrique-electrode-manche-pince-coupant-pk-esg-pk-cf0533-olympus",
+   "copy": {
+    "title": "Bistouri électrique (électrode / manche) – Pince coupant, PK ESG PK-CF0533 – Olympus",
+    "date": "2024-01-29",
+    "reference": "/informations-de-securite/bistouri-electrique-electrode-manche-pince-coupant-pk-esg-pk-cf0533-olympus"
+   },
+   "status": "pass",
+   "detail": "title and reference found on the ANSM page"
+  },
+  {
+   "source": "ANSM (France)",
+   "ref": "/informations-de-securite/lap-logiciel-daide-a-la-prescription-centricity-high-acuity-anesthesia-critical-care-ge-healthcare-finland-oy",
+   "url": "https://ansm.sante.fr/informations-de-securite/lap-logiciel-daide-a-la-prescription-centricity-high-acuity-anesthesia-critical-care-ge-healthcare-finland-oy",
+   "copy": {
+    "title": "LAP : logiciel d’aide à la prescription – Centricity High Acuity Anesthesia / Critical Care – GE Healthcare Finland Oy",
+    "date": "2024-05-24",
+    "reference": "/informations-de-securite/lap-logiciel-daide-a-la-prescription-centricity-high-acuity-anesthesia-critical-care-ge-healthcare-finland-oy"
+   },
+   "status": "pass",
+   "detail": "title and reference found on the ANSM page"
+  },
+  {
+   "source": "ANSM (France)",
+   "ref": "/informations-de-securite/trousses-sur-mesure-steriles-monlycke-healthcare",
+   "url": "https://ansm.sante.fr/informations-de-securite/trousses-sur-mesure-steriles-monlycke-healthcare",
+   "copy": {
+    "title": "Trousses sur mesure stériles - Mönlycke Healthcare",
+    "date": "2020-04-23",
+    "reference": "/informations-de-securite/trousses-sur-mesure-steriles-monlycke-healthcare"
+   },
+   "status": "pass",
+   "detail": "title and reference found on the ANSM page"
+  },
+  {
+   "source": "Swissmedic",
+   "ref": "Vk_20180903_15",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180903_15/documents/3",
+   "copy": {
+    "manufacturer": "Alere San Diego, Inc",
+    "device": "Alere Triage NT-proBNP Test",
+    "date": "2018-09-11"
+   },
+   "status": "pass",
+   "detail": "FSN document link answers"
+  },
+  {
+   "source": "Swissmedic",
+   "ref": "Vk_20220128_16",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20220128_16/documents/3",
+   "copy": {
+    "manufacturer": "Siemens Medical Solutions USA, Inc., Ultrasound",
+    "device": "ACUSON Juniper Diagnostic Ultrasound System",
+    "date": "2022-02-08"
+   },
+   "status": "pass",
+   "detail": "FSN document link answers"
+  },
+  {
+   "source": "Swissmedic",
+   "ref": "Vk_20141020_04",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20141020_04/documents/0",
+   "copy": {
+    "manufacturer": "Hitachi Aloka Medical Ltd.",
+    "device": "Arietta 60; Arietta 70",
+    "date": "2014-10-20"
+   },
+   "status": "pass",
+   "detail": "FSN document link answers"
+  },
+  {
+   "source": "Swissmedic",
+   "ref": "Vk_20080827_06",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20080827_06/documents/0",
+   "copy": {
+    "manufacturer": "Edwards Lifesciences LLC ",
+    "device": "Ascendra Balloon Catheter, Model/Catalog 9100BCL23 / 9100BCL26",
+    "date": "2008-09-01"
+   },
+   "status": "pass",
+   "detail": "FSN document link answers"
+  },
+  {
+   "source": "Swissmedic",
+   "ref": "Vk_20250520_01",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250520_01/documents/2",
+   "copy": {
+    "manufacturer": "Becton, Dickinson and Company",
+    "device": "BD BACTEC MGIT 960 PZA Kit",
+    "date": "2025-05-20"
+   },
+   "status": "pass",
+   "detail": "FSN document link answers"
+  }
+ ],
+ "data_versions": {
+  "canada_devices.json": "2026-12-12 19:45 UTC",
+  "mhra_fsn.json": "2026-12-14 08:56 UTC",
+  "ansm.json": "2026-12-14 09:29 UTC",
+  "swissmedic.json": "2026-12-14 09:50 UTC"
+ }
+}
