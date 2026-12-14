@@ -76,6 +76,18 @@ def snapshot(name, max_days):
     return age <= max_days, "%s records, last changed %d days ago" % (d.get("count", "?"), age)
 
 
+def reconciliation():
+    path = os.path.join(DATA, "validation.json")
+    if not os.path.exists(path):
+        return False, "no reconciliation published"
+    with open(path, encoding="utf-8") as f:
+        v = json.load(f)
+    age = (datetime.now(timezone.utc) - datetime.strptime(v["run_at"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)).days
+    bad = [c["source"] + " " + c["check"] for c in v["checks"] if c["status"] != "pass"] + \
+          [s["source"] + " sample " + s["ref"] for s in v["samples"] if s["status"] != "pass"]
+    return not bad and age <= 2, "run %s (%d days ago); %s" % (v["run_at"], age, ("differences: " + "; ".join(bad[:6])) if bad else "copies match the sources")
+
+
 def site():
     status, body = get(SITE)
     ok = status == 200 and b"PMS Global Search" in body
@@ -93,6 +105,7 @@ CHECKS = [
     ("ANSM snapshot in repo", lambda: snapshot("ansm.json", 14)),
     ("Swissmedic snapshot in repo", lambda: snapshot("swissmedic.json", 10)),
     ("EUDAMED device API (PC app)", eudamed),
+    ("Reconciliation of copies vs sources", reconciliation),
     ("Website (GitHub Pages)", site),
 ]
 

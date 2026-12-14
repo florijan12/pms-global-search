@@ -45,6 +45,16 @@ You can search by device/brand, by manufacturer or by FDA product code, and narr
 
 Download this repo (Code → Download ZIP), unzip it, and double-click `run_pms_local.bat` (Windows) or run `python local/pms_local.py`. It needs Python 3.8+ and no extra packages. It opens the same page at http://127.0.0.1:8765, relays EUDAMED device searches (EUDAMED blocks calls from websites) and BfArM field safety notice searches (BfArM refuses cloud servers), and refreshes the data copies in `data/` when they are more than a day old.
 
+## Data validation
+
+The page's **Data validation** section (link at the top) shows how to confirm the tool shows the same data as the sources:
+
+1. **Automatic daily reconciliation** (`scripts/reconcile.py`, run after every data refresh). For each daily copy it checks, against the live source: *completeness* (record count equals the source's count), *currency* (every record on the source's newest page is in the copy with the same fields) and *accuracy* (every Health Canada record compared field by field; a random sample of records re-checked at the source for MHRA, ANSM and Swissmedic). Results with every compared value are published in `data/validation.json`, with a history in `data/validation_history.json`. A failed reconciliation makes the daily health check open a GitHub issue.
+2. **Manual spot check.** Draw random records from a copy or from your current search, open each at the source, mark Match / Mismatch / Can't verify with a note, and export a dated validation record (CSV) naming the reviewer, the build, the data copy dates and the latest reconciliation.
+3. **Version stamp.** Each deployment writes `version.json` (commit, build time, workflow run), shown at the top of the page and in every validation record.
+
+FDA and MHRA alerts are searched live: each source note links to the exact query sent, and each result links to its record.
+
 ## Monitoring
 
 `.github/workflows/health.yml` runs `scripts/health_check.py` daily at 05:47 UTC. It runs a known search against every source and opens a GitHub issue labelled `source-health` when one fails, adding a comment each day it still fails and closing the issue once all checks pass.

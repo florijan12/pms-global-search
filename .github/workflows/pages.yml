@@ -42,8 +42,13 @@ jobs:
         continue-on-error: true
         run: python scripts/update_eu.py
 
+      - name: Reconcile the copies against the live sources
+        id: reconcile
+        continue-on-error: true
+        run: python scripts/reconcile.py
+
       - name: Commit data if it changed
-        if: steps.canada.outcome == 'success' || steps.mhra.outcome == 'success' || steps.eu.outcome == 'success'
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -51,13 +56,21 @@ jobs:
           if git diff --cached --quiet; then
             echo "No data change."
           else
-            git commit -m "Update data feeds (Health Canada, MHRA, BfArM, ANSM, Swissmedic)"
+            git commit -m "Update data feeds and reconciliation (Health Canada, MHRA, ANSM, Swissmedic)"
             git push
           fi
 
+      - name: Stamp the build version
+        if: always()
+        run: |
+          printf '{"commit":"%s","built_at":"%s","run":"%s/%s/actions/runs/%s"}\n' "${GITHUB_SHA::12}" "$(date -u '+%Y-%m-%d %H:%M UTC')" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > version.json
+          cat version.json
+
       - uses: actions/configure-pages@v5
+        if: always()
 
       - uses: actions/upload-pages-artifact@v3
+        if: always()
         with:
           path: .
 

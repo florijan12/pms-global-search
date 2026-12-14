@@ -82,6 +82,14 @@ footer{color:var(--mute);font-size:12.5px;padding:0 max(4vw,16px) 30px}
 
 .help{margin:8px 0 0;font-size:13px;color:var(--mute)}.help code{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
 mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padding:0 1px}
+.val{margin-top:36px;border-top:2px solid var(--line);padding-top:18px}
+.val h2{font-size:22px;margin:0 0 6px}.val h3{font-size:16px;margin:22px 0 6px}.val .lead{max-width:75ch;margin:0 0 10px}
+.ok{color:light-dark(#166534,#4ade80);font-weight:600}.bad{color:light-dark(#b91c1c,#f87171);font-weight:600}
+.vd{margin:10px 0}.vd summary{cursor:pointer;font-weight:600}
+.sp{padding-left:22px}.sp li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.sp dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:6px 0;font-size:14px}.sp dt{color:var(--mute)}.sp dd{margin:0;overflow-wrap:anywhere}
+.verd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.verd button{width:auto;min-height:36px;font-size:14px;padding:4px 12px}
+.verd button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.verd input{max-width:320px;min-height:36px;font-size:14px}
 .set{margin-top:10px;font-size:13px;color:var(--mute)}
 .set summary{cursor:pointer}
 .set .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
@@ -104,6 +112,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
  </form>
  <p class="help" id="qhelp">Words must all match. <code>"exact phrase"</code> · <code>pump OR catheter</code> · <code>-exclude</code> · <code>batter*</code> for word starts. Choose <b>Full text</b> to search inside MAUDE event narratives and recall reasons.</p>
  <div class="srcs" id="srcs"></div>
+ <p class="help"><a href="#validation">Data validation: check this tool against the source databases</a> · <span id="buildinfo">build loading…</span></p>
  <details class="set"><summary>openFDA API key (optional)</summary>
   <div class="row"><input id="key" placeholder="Paste a free key from open.fda.gov" aria-label="openFDA API key"><button type="button" id="savekey">Save in this browser</button><span id="keymsg"></span></div>
   <div>Without a key openFDA allows about 1,000 requests a day per network address. The key stays in this browser only.</div>
@@ -127,6 +136,31 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
   <tbody id="rows"></tbody></table></div>
  <div class="empty" id="empty">Type a device, brand or manufacturer and press Search. Results from every source appear in one list, newest first.</div>
  <div class="more" id="more"></div>
+
+ <section id="validation" class="val">
+  <h2>Data validation</h2>
+  <p class="lead">Two ways to confirm that this tool shows the same data as the source databases. FDA and MHRA alerts are searched live, so every result links to the record and every source note links to the exact query sent. The daily copies (Health Canada, MHRA FSN notices, ANSM, Swissmedic) are reconciled automatically each day and can be spot-checked by you.</p>
+
+  <h3>1. Automatic daily reconciliation</h3>
+  <p class="f" id="valsum">Loading the latest reconciliation…</p>
+  <div class="scroll"><table class="stack" id="valchecks"><thead><tr><th>Source</th><th>Check</th><th>Source says</th><th>Copy has</th><th>Result</th><th>What was compared</th></tr></thead><tbody></tbody></table></div>
+  <details class="vd"><summary id="valsampsum">Records re-checked at the source</summary>
+   <div class="scroll"><table class="stack" id="valsamples"><thead><tr><th>Source</th><th>Reference</th><th>Copy shows</th><th>Result</th><th>Detail</th></tr></thead><tbody></tbody></table></div></details>
+  <details class="vd"><summary>History of daily runs</summary><ul class="notes" id="valhist"></ul></details>
+  <p class="f">Checks: <b>completeness</b> = record count in the copy equals the count the source reports; <b>currency</b> = every record on the source's newest page is in the copy with the same fields; <b>accuracy</b> = record fields compared with the source (every record for Health Canada, a random sample for the others). A failed check opens a GitHub issue the next morning.</p>
+
+  <h3>2. Your spot check</h3>
+  <p class="f">Draw random records, open each one at the source, and record whether it matches. The export is a dated record you can file as validation evidence.</p>
+  <div class="tools">
+   <select id="spsrc" aria-label="Records to check" style="width:auto"><option value="results">Records from my current search</option><option value="canada">Health Canada copy</option><option value="mhra_fsn">MHRA FSN notices copy</option><option value="ansm">ANSM copy</option><option value="swissmedic">Swissmedic copy</option></select>
+   <select id="spn" aria-label="Sample size" style="width:auto"><option>5</option><option selected>10</option><option>20</option></select>
+   <input id="spwho" placeholder="Reviewer name" aria-label="Reviewer name" style="max-width:220px">
+   <button id="spdraw" type="button">Draw sample</button>
+   <button id="spexport" type="button" disabled>Export validation record</button>
+   <span class="count" id="spcount"></span>
+  </div>
+  <ol class="sp" id="splist"></ol>
+ </section>
 </main>
 <footer>FDA and MHRA data are fetched live from openFDA and the GOV.UK search API in your browser. Health Canada, MHRA FSNs, ANSM and Swissmedic are daily copies of their public lists (title, date, reference and link only). Reports are unverified and do not establish causation; always confirm on the linked source page. Not affiliated with any regulator. <a href="https://github.com/florijan12/pms-global-search">Source on GitHub</a>.</footer>
 <script>
@@ -585,6 +619,69 @@ $("csv").addEventListener("click", () => {
  a.download = `pms_${state.q.replace(/[^\w-]+/g,"_").slice(0,40)}_${new Date().toISOString().slice(0,10)}.csv`;
  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 });
+
+// ---------------------------------------------------------------- data validation
+let BUILD = null, VAL = null;
+fetch("version.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(v => {
+ BUILD = v; $("buildinfo").textContent = v ? `build ${v.commit} (${v.built_at})` : (LOCAL ? "PC version" : "build information unavailable");
+});
+const stat = s => s === "pass" ? '<span class="ok">Pass</span>' : '<span class="bad">Fail</span>';
+fetch("data/validation.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(v => {
+ VAL = v;
+ if (!v){ $("valsum").textContent = "No reconciliation has been published yet; it runs after each daily data refresh."; return; }
+ const nS = v.samples.length, fS = v.samples.filter(x => x.status !== "pass").length, fC = v.checks.filter(x => x.status !== "pass").length;
+ $("valsum").innerHTML = `Last run ${esc(v.run_at)}${v.commit ? `, build ${esc(v.commit)}` : ""}: <b>${v.checks.length - fC} of ${v.checks.length} checks passed</b>, ${nS - fS} of ${nS} sampled records matched the source. ` + (v.failed ? '<span class="bad">Differences found; see the rows marked Fail.</span>' : '<span class="ok">No differences found.</span>');
+ $("valchecks").querySelector("tbody").innerHTML = v.checks.map(c => `<tr><td data-l="Source">${esc(c.source)}</td><td data-l="Check">${esc(c.check)}</td><td data-l="Source says">${esc(c.expected)}</td><td data-l="Copy has">${esc(c.actual)}</td><td data-l="Result">${stat(c.status)}</td><td data-l="Compared">${esc(c.detail)}</td></tr>`).join("");
+ $("valsampsum").textContent = `Records re-checked at the source (${nS}, drawn at random each day)`;
+ $("valsamples").querySelector("tbody").innerHTML = v.samples.map(x => `<tr><td data-l="Source">${esc(x.source)}</td><td data-l="Reference">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.ref || "Open")}</a>` : esc(x.ref)}</td><td data-l="Copy shows">${Object.entries(x.copy||{}).map(([k,val]) => `<b>${esc(k)}:</b> ${esc(val)}`).join("<br>")}</td><td data-l="Result">${stat(x.status)}</td><td data-l="Detail">${esc(x.detail)}</td></tr>`).join("");
+ fetch("data/validation_history.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : []).catch(() => []).then(h => {
+  $("valhist").innerHTML = h.slice().reverse().slice(0, 60).map(x => `<li>${esc(x.run_at)}: ${x.failed ? `<span class="bad">${x.failed} failed</span> (${esc((x.failures||[]).join("; "))})` : '<span class="ok">all passed</span>'}, ${x.checks} checks, ${x.samples} records${x.commit ? `, build ${esc(x.commit)}` : ""}</li>`).join("") || "<li>No history yet.</li>";
+ });
+});
+
+let SPOT = [];
+const pickN = (arr, n) => { const a = arr.slice(), out = []; const r = new Uint32Array(1); while (a.length && out.length < n){ crypto.getRandomValues(r); out.push(a.splice(r[0] % a.length, 1)[0]); } return out; };
+async function spotRows(src){
+ if (src === "results") return visible().map(x => ({source:SRC[x.src].n, ref:x.id, url:x.url, fields:{"Date":x.date, "Title":x.title, "Company":x.firm, "Type":[x.kind, x.severity].filter(Boolean).join(" · ")}}));
+ if (src === "canada") return (await loadCanada()).rows.map(r => ({source:"Health Canada", ref:"NID " + r.nid, url:r.url, fields:{"Title":r.title, "Recall class":r.cls, "Last updated":r.date}}));
+ if (src === "mhra_fsn") return (await loadFsn()).rows.map(n => ({source:"MHRA FSN notices", ref:n.ref || n.list, url:n.ref_url || n.list_url, fields:{"Manufacturer":n.manufacturer, "Device":n.device, "MHRA reference":n.ref, "Published in":n.list}}));
+ const file = {ansm:"ansm.json", swissmedic:"swissmedic.json"}[src];
+ return (await loadSnap(file)).rows.map(r => ({source:src === "ansm" ? "ANSM (France)" : "Swissmedic", ref:r.ref, url:r.url, fields:{"Title":r.title, "Manufacturer":r.manufacturer, "Date":r.date, "Reference":r.ref}}));
+}
+function renderSpot(){
+ const done = SPOT.filter(x => x.verdict).length;
+ $("spcount").textContent = SPOT.length ? `${done} of ${SPOT.length} checked · ${SPOT.filter(x => x.verdict === "Match").length} match, ${SPOT.filter(x => x.verdict === "Mismatch").length} mismatch` : "";
+ $("spexport").disabled = !done;
+ $("splist").innerHTML = SPOT.map((x, i) => `<li><b>${esc(x.source)}</b> · ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">open ${esc(x.ref || "record")} at the source ↗</a>` : esc(x.ref)}
+  <dl>${Object.entries(x.fields).filter(([,v]) => v).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+  <div class="verd" data-i="${i}">${["Match","Mismatch","Can't verify"].map(v => `<button type="button" data-v="${v}" aria-pressed="${x.verdict === v}">${v}</button>`).join("")}<input data-note placeholder="Note (what differs)" value="${esc(x.note||"")}" aria-label="Note"></div></li>`).join("");
+ try { store.set("pms_spot", JSON.stringify({src:$("spsrc").value, who:$("spwho").value, items:SPOT})); } catch(e) {}
+}
+$("spdraw").addEventListener("click", async () => {
+ const b = $("spdraw"); b.disabled = true; b.textContent = "Drawing…";
+ try { const rows = await spotRows($("spsrc").value); SPOT = pickN(rows, Number($("spn").value)).map(r => Object.assign(r, {verdict:"", note:"", drawn_at:new Date().toISOString()})); if (!SPOT.length) $("spcount").textContent = $("spsrc").value === "results" ? "Run a search first, then draw from its results." : "No records available."; }
+ catch(e) { $("spcount").textContent = e.message || "Could not load the records."; }
+ b.disabled = false; b.textContent = "Draw sample"; renderSpot();
+});
+$("splist").addEventListener("click", e => { const btn = e.target.closest("button[data-v]"); if (!btn) return; const i = Number(btn.parentElement.dataset.i); SPOT[i].verdict = SPOT[i].verdict === btn.dataset.v ? "" : btn.dataset.v; SPOT[i].checked_at = new Date().toISOString(); renderSpot(); });
+$("splist").addEventListener("change", e => { if (!e.target.matches("input[data-note]")) return; SPOT[Number(e.target.parentElement.dataset.i)].note = e.target.value; renderSpot(); });
+$("spwho").addEventListener("change", renderSpot);
+$("spexport").addEventListener("click", () => {
+ const cell = v => '"' + String(v==null?"":v).replace(/"/g,'""') + '"', row = (...v) => v.map(cell).join(",");
+ const src = $("spsrc").selectedOptions[0].textContent, done = SPOT.filter(x => x.verdict);
+ const lines = [row("PMS Global Search: data validation record"), row("Reviewer", $("spwho").value || "(not given)"), row("Exported at (UTC)", new Date().toISOString().replace("T"," ").slice(0,16)),
+  row("Tool address", location.origin + location.pathname), row("Build", BUILD ? `${BUILD.commit} (built ${BUILD.built_at})` : (LOCAL ? "PC version" : "unknown")),
+  row("Records checked from", src + ($("spsrc").value === "results" && state.q ? ` (search: ${state.q})` : "")),
+  row("Result", `${done.filter(x => x.verdict === "Match").length} match, ${done.filter(x => x.verdict === "Mismatch").length} mismatch, ${done.filter(x => x.verdict === "Can't verify").length} can't verify, ${SPOT.length - done.length} not checked`),
+  row("Latest automatic reconciliation", VAL ? `${VAL.run_at}: ${VAL.checks.filter(c => c.status === "pass").length}/${VAL.checks.length} checks and ${VAL.samples.filter(c => c.status === "pass").length}/${VAL.samples.length} records passed` : "not available"),
+  ...(VAL && VAL.data_versions ? Object.entries(VAL.data_versions).map(([f, t]) => row("Data copy " + f, t || "")) : []), "",
+  row("#", "Source", "Reference", "Link", "Fields shown by the tool", "Verdict", "Note", "Checked at (UTC)")]
+  .concat(SPOT.map((x, i) => row(i + 1, x.source, x.ref, x.url, Object.entries(x.fields).filter(([,v]) => v).map(([k,v]) => k + ": " + v).join(" | "), x.verdict || "not checked", x.note, (x.checked_at||"").replace("T"," ").slice(0,16))));
+ const blob = new Blob(["\ufeff" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
+ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `pms_validation_${new Date().toISOString().slice(0,10)}.csv`;
+ document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+});
+try { const sp = JSON.parse(store.get("pms_spot")||"null"); if (sp && sp.items && sp.items.length){ SPOT = sp.items; $("spsrc").value = sp.src || "results"; $("spwho").value = sp.who || ""; renderSpot(); } } catch(e) {}
 
 const UP = new URLSearchParams(location.search);
 if (UP.get("q")){
