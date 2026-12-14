@@ -19,6 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -36,16 +37,21 @@ jobs:
         continue-on-error: true
         run: python scripts/update_mhra_fsn.py
 
+      - name: Refresh BfArM, ANSM and Swissmedic notices
+        id: eu
+        continue-on-error: true
+        run: python scripts/update_eu.py
+
       - name: Commit data if it changed
-        if: steps.canada.outcome == 'success' || steps.mhra.outcome == 'success'
+        if: steps.canada.outcome == 'success' || steps.mhra.outcome == 'success' || steps.eu.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/canada_devices.json data/mhra_fsn.json 2>/dev/null || git add data/
+          git add data/
           if git diff --cached --quiet; then
             echo "No data change."
           else
-            git commit -m "Update data feeds (Health Canada, MHRA FSNs)"
+            git commit -m "Update data feeds (Health Canada, MHRA, BfArM, ANSM, Swissmedic)"
             git push
           fi
 

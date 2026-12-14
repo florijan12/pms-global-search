@@ -92,7 +92,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
 <body>
 <header>
  <h1>PMS Global Search</h1>
- <p class="sub">One search across FDA, MHRA and Health Canada medical device post-market data, with direct links to EUDAMED, ANVISA and EU national authorities.</p>
+ <p class="sub">One search across medical device post-market data from FDA, MHRA, Health Canada, BfArM, ANSM and Swissmedic, with links to EUDAMED, ANVISA and other authorities.</p>
  <form id="f" autocomplete="off">
   <div><label for="q">Search terms</label><input id="q" placeholder='e.g. HemoSphere, "battery depletion", pump OR catheter -insulin' required aria-describedby="qhelp"></div>
   <div><label for="scope">Search in</label><select id="scope">
@@ -128,7 +128,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
  <div class="empty" id="empty">Type a device, brand or manufacturer and press Search. Results from every source appear in one list, newest first.</div>
  <div class="more" id="more"></div>
 </main>
-<footer>FDA and MHRA data are fetched live from openFDA and the GOV.UK search API in your browser. Health Canada recalls and MHRA's individual FSNs are copies refreshed daily. Reports are unverified and do not establish causation; always confirm on the linked source page. Not affiliated with any regulator. <a href="https://github.com/florijan12/pms-global-search">Source on GitHub</a>.</footer>
+<footer>FDA and MHRA data are fetched live from openFDA and the GOV.UK search API in your browser. Health Canada, MHRA FSNs, BfArM, ANSM and Swissmedic are daily copies of their public lists (title, date, reference and link only). Reports are unverified and do not establish causation; always confirm on the linked source page. Not affiliated with any regulator. <a href="https://github.com/florijan12/pms-global-search">Source on GitHub</a>.</footer>
 <script>
 {
 const SRC = {
@@ -137,7 +137,10 @@ const SRC = {
  fda_enf:{n:"FDA enforcement",c:"var(--fda3)",r:"US"},
  mhra:{n:"MHRA alerts",c:"var(--mhra)",r:"UK"},
  mhra_fsn:{n:"MHRA FSN notices",c:"#c026d3",r:"UK"},
- canada:{n:"Health Canada",c:"var(--canada)",r:"CA"}
+ canada:{n:"Health Canada",c:"var(--canada)",r:"CA"},
+ bfarm:{n:"BfArM (Germany)",c:"#a16207",r:"DE"},
+ ansm:{n:"ANSM (France)",c:"#0e7490",r:"FR"},
+ swissmedic:{n:"Swissmedic",c:"#9f1239",r:"CH"}
 };
 // Running through the PC app (local/pms_local.py) adds sources that need a relay, such as EUDAMED
 const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
@@ -363,9 +366,33 @@ async function eudamedFetch(q, scope, from, to, page){
  return {total:d.totalElements||items.length, items, query_url:"", note};
 }
 
+// ---------------------------------------------------------------- European national databases (daily copies, one row per notice)
+const snapP = {};
+const loadSnap = f => snapP[f] || (snapP[f] = fetch("data/" + f, {cache:"no-cache"}).then(r => { if (!r.ok) throw new SrcErr("This source's copy is not published yet; the daily update has not run."); return r.json(); }).catch(e => { delete snapP[f]; throw e instanceof SrcErr ? e : new SrcErr("Could not load this source's copy."); }));
+const EU_TIP = {
+ bfarm: "Titles are BfArM's English versions (\"Urgent Field Safety Notice for <device> by <manufacturer>\") since December 2004.",
+ ansm: "Titles are in French (device – manufacturer): brand and company names match as typed; for generic terms search in French, e.g. stimulateur, pompe, cathéter.",
+ swissmedic: "Each notice lists every affected device with model, lot, serial and software version; updated notices show the reason."
+};
+function euFetch(src, file){
+ return async (q, scope, from, to, page) => {
+  const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
+  const data = await loadSnap(file), rows = data.rows || [];
+  const hay = r => scope === "manufacturer" ? (r.manufacturer || r.title) : scope === "device" ? [r.device, r.title, r.group, r.info].join(" ") : [r.title, r.device, r.manufacturer, r.group, r.info, r.ref].join(" ");
+  const hits = scope === "code" ? [] : rows.filter(r => inRange(r.date, from, to) && matchQuery(hay(r), pq));
+  const items = hits.slice(page*PAGE, (page+1)*PAGE).map(r => ({src, date:r.date, kind:r.type || "Field safety notice", severity:"",
+   title:r.device || r.title || "(device not named)", product:r.group || "", firm:r.manufacturer || "", code:"", id:r.ref || "",
+   summary:snip(r.info || (r.title !== r.device ? r.title : ""), 700), extra:{"Full title":r.title !== r.device ? r.title : ""}, url:r.url || ""}));
+  let note = `Searched ${rows.length.toLocaleString()} notices (copy last changed ${data.fetched||"?"}; checked daily). ${EU_TIP[src]||""}`;
+  if (scope === "code") note = "This source carries no FDA product codes. " + note;
+  return {total:hits.length, items, query_url:data.source||"", note};
+ };
+}
+
 const FETCH = {
  fda_event:(...a) => fdaFetch("event", ...a), fda_recall:(...a) => fdaFetch("recall", ...a), fda_enf:(...a) => fdaFetch("enforcement", ...a),
- mhra:mhraFetch, mhra_fsn:mhraFsnFetch, canada:canadaFetch, eudamed:eudamedFetch
+ mhra:mhraFetch, mhra_fsn:mhraFsnFetch, canada:canadaFetch, eudamed:eudamedFetch,
+ bfarm:euFetch("bfarm", "bfarm.json"), ansm:euFetch("ansm", "ansm.json"), swissmedic:euFetch("swissmedic", "swissmedic.json")
 };
 
 // ---------------------------------------------------------------- UI
@@ -499,8 +526,9 @@ function renderLinks(){
   ["BfArM DiGA directory (DE)", "https://diga.bfarm.de/de/verzeichnis"],
   ["ANVISA tecnovigilância alerts (BR)", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeProduto=${q}`],
   ["ANVISA alerts by technical name", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeTecnico=${q}`],
-  ["BfArM FSCAs (DE)", dd("bfarm.de")], ["ANSM (FR)", dd("ansm.sante.fr")], ["JAZMP (SI)", dd("jazmp.si")],
-  ["HPRA (IE)", dd("hpra.ie")], ["Swissmedic FSCAs (CH)", dd("swissmedic.ch")], ["TGA recalls / DAEN (AU)", dd("tga.gov.au")],
+  ["Italy: Ministero della Salute safety notices", "https://www.salute.gov.it/new/it/avvisi-di-sicurezza/"],
+  ["AEMPS (ES) device safety notes", "https://www.aemps.gob.es/comunicacion/notas-de-seguridad/notas-informativas-de-seguridad-de-productos-sanitarios/"],
+  ["JAZMP (SI)", dd("jazmp.si")], ["HPRA (IE)", dd("hpra.ie")], ["TGA recalls / DAEN (AU)", dd("tga.gov.au")],
   ["FDA MAUDE web search", "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/search.cfm"]
  ];
  $("links").innerHTML = L.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("");

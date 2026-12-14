@@ -90,6 +90,9 @@ CHECKS = [
     ("Health Canada recalls feed", canada_feed),
     ("Health Canada snapshot in repo", lambda: snapshot("canada_devices.json", 10)),
     ("MHRA FSN snapshot in repo", lambda: snapshot("mhra_fsn.json", 21)),
+    ("BfArM snapshot in repo", lambda: snapshot("bfarm.json", 10)),
+    ("ANSM snapshot in repo", lambda: snapshot("ansm.json", 14)),
+    ("Swissmedic snapshot in repo", lambda: snapshot("swissmedic.json", 10)),
     ("EUDAMED device API (PC app)", eudamed),
     ("Website (GitHub Pages)", site),
 ]

@@ -14,10 +14,13 @@ One search box for medical device post-market surveillance (PMS) data from sever
 | MHRA (UK) | Device Safety Information and other device alerts | Live: GOV.UK search API (medicines-only alerts are hidden) |
 | MHRA (UK) | Field Safety Notices, one row per notice (manufacturer, device, MHRA reference, link), since 2015 | `data/mhra_fsn.json`, split out of the weekly GOV.UK FSN lists daily by `scripts/update_mhra_fsn.py` |
 | Health Canada | Recalls & safety alerts for medical devices | Copy of the open data feed in `data/canada_devices.json`, refreshed daily by GitHub Actions |
+| BfArM (Germany) | Field safety notices / customer information since December 2004 (about 17,000): device, manufacturer, product group, BfArM reference, link | `data/bfarm.json`, daily, `scripts/update_eu.py` |
+| ANSM (France) | Informations de sécurité for medical devices and IVDs: device, manufacturer, type, ANSM reference (R…), link | `data/ansm.json`, daily, `scripts/update_eu.py` |
+| Swissmedic | FSCAs and recalls (about 11,000): every device with model, lot, serial, software version; updates with reason; link to the FSN | `data/swissmedic.json`, daily, `scripts/update_eu.py` |
 | EUDAMED (EU) | Live device search in the PC version; link on the website | The public vigilance data isn't released yet, and the Commission says it won't be mandatory before 2028 |
 | ANVISA (BR) | Link to the tecnovigilância alert search, prefilled | No open API; the site needs a security check |
 | BfArM DiGA directory (DE) | Link to diga.bfarm.de | The DiGA-API (FHIR) is open only to applicants approved under § 21(2)/(3) DiGAV, using a personal token |
-| BfArM, ANSM, JAZMP, HPRA, Swissmedic, TGA | Site-search links | No open APIs |
+| Italy (Ministero della Salute), AEMPS (Spain), JAZMP, HPRA, TGA | Links | Italy's notice pages refuse automated visits (HTTP 403); the others have no structured list yet |
 
 ### Search syntax
 
@@ -51,6 +54,10 @@ Download this repo (Code → Download ZIP), unzip it, and double-click `run_pms_
 - `index.html` is a single static page. FDA and MHRA requests go straight from the visitor's browser to openFDA and GOV.UK, so nothing passes through a server of ours.
 - `.github/workflows/pages.yml` runs on every push and daily at 04:23 UTC. It runs `scripts/update_canada.py` (Python standard library only), commits the feed if it changed, and deploys the site to GitHub Pages.
 - openFDA allows roughly 1,000 requests a day per network address without a key. Users can paste a free key from [open.fda.gov](https://open.fda.gov/apis/authentication/) under "openFDA API key"; it's stored only in their browser.
+
+## European sources: what is stored
+
+Only each notice's title, device, manufacturer, date, reference, product group and link are copied, as a search index would; the notices themselves stay on the authority's site. BfArM marks its feed "Copyright by BfArM. Alle Rechte vorbehalten"; check each authority's terms before reusing the data commercially. Daily runs read only new pages; on Sundays the full lists are read again to pick up updated notices.
 
 ## Limits
 
