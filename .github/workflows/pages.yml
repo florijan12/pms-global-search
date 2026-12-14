@@ -31,16 +31,21 @@ jobs:
         continue-on-error: true
         run: python scripts/update_canada.py
 
-      - name: Commit feed if it changed
-        if: steps.canada.outcome == 'success'
+      - name: Refresh MHRA field safety notices
+        id: mhra
+        continue-on-error: true
+        run: python scripts/update_mhra_fsn.py
+
+      - name: Commit data if it changed
+        if: steps.canada.outcome == 'success' || steps.mhra.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/canada_devices.json
+          git add data/canada_devices.json data/mhra_fsn.json 2>/dev/null || git add data/
           if git diff --cached --quiet; then
             echo "No data change."
           else
-            git commit -m "Update Health Canada medical-device feed"
+            git commit -m "Update data feeds (Health Canada, MHRA FSNs)"
             git push
           fi
 

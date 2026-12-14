@@ -119,6 +119,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
   <input id="flt" placeholder="Filter these results (text)" aria-label="Filter results">
   <select id="sev" aria-label="Severity filter" style="width:auto"><option value="">All severities</option><option value="death">Deaths</option><option value="injury">Injuries</option><option value="class i">Recall Class I / Type I</option></select>
   <button id="csv" type="button">Export CSV</button>
+  <button id="copylink" type="button">Copy link to this search</button>
   <span class="count" id="count"></span>
  </div>
  <div class="scroll"><table class="stack" id="tbl" hidden>
@@ -127,16 +128,20 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
  <div class="empty" id="empty">Type a device, brand or manufacturer and press Search. Results from every source appear in one list, newest first.</div>
  <div class="more" id="more"></div>
 </main>
-<footer>FDA and MHRA data are fetched live from openFDA and the GOV.UK search API in your browser. Health Canada data is a copy of its open data feed, refreshed daily. Reports are unverified and do not establish causation; always confirm on the linked source page. Not affiliated with any regulator. <a href="https://github.com/florijan12/pms-global-search">Source on GitHub</a>.</footer>
+<footer>FDA and MHRA data are fetched live from openFDA and the GOV.UK search API in your browser. Health Canada recalls and MHRA's individual FSNs are copies refreshed daily. Reports are unverified and do not establish causation; always confirm on the linked source page. Not affiliated with any regulator. <a href="https://github.com/florijan12/pms-global-search">Source on GitHub</a>.</footer>
 <script>
 {
 const SRC = {
  fda_event:{n:"FDA MAUDE events",c:"var(--fda)",r:"US"},
  fda_recall:{n:"FDA recalls (RES)",c:"var(--fda2)",r:"US"},
  fda_enf:{n:"FDA enforcement",c:"var(--fda3)",r:"US"},
- mhra:{n:"MHRA alerts / FSNs",c:"var(--mhra)",r:"UK"},
+ mhra:{n:"MHRA alerts",c:"var(--mhra)",r:"UK"},
+ mhra_fsn:{n:"MHRA FSN notices",c:"#c026d3",r:"UK"},
  canada:{n:"Health Canada",c:"var(--canada)",r:"CA"}
 };
+// Running through the PC app (local/pms_local.py) adds sources that need a relay, such as EUDAMED
+const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+if (LOCAL) SRC.eudamed = {n:"EUDAMED devices",c:"var(--eudamed)",r:"EU"};
 const PAGE = 100;
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
@@ -286,10 +291,12 @@ async function mhraFetch(q, scope, from, to, page){
  const p = new URLSearchParams({q:t, filter_format:"medical_safety_alert", count:PAGE, start:page*PAGE, order:"-public_timestamp",
   fields:"title,description,link,public_timestamp,alert_type,issued_date,medical_specialism"});
  const url = "https://www.gov.uk/api/search.json?" + p.toString();
- const d = await getJSON(url); let skipped = 0; const items = [];
+ const d = await getJSON(url); let skipped = 0, lists = 0; const items = [];
+ const perNotice = sel.has("mhra_fsn");
  for (const r of d.results||[]){
   const types = arr(r.alert_type);
   if (types.length && types.every(x => MHRA_MED.has(x))) { skipped++; continue; }
+  if (perNotice && types.includes("field-safety-notices")) { lists++; continue; }
   const date = ymd(r.issued_date || r.public_timestamp);
   if (!inRange(date, from, to)) continue;
   const link = r.link || "";
@@ -297,7 +304,9 @@ async function mhraFetch(q, scope, from, to, page){
    title:r.title||"", product:"", firm:"", code:"", id:link.split("/").pop(), summary:clip(r.description,600),
    extra:{"Specialisms":arr(r.medical_specialism).join(", ").slice(0,300)}, url: link.startsWith("/") ? "https://www.gov.uk" + link : link});
  }
- let note = "GOV.UK ranks MHRA alerts by relevance, so OR and wildcards are approximate here. MHRA publishes FSNs as weekly lists, so a hit means the term appears in that week's list; open it to find the manufacturer's notice.";
+ let note = "GOV.UK ranks MHRA alerts by relevance, so OR and wildcards are approximate here.";
+ if (lists) note += ` ${lists} weekly FSN list(s) hidden because "MHRA FSN notices" shows those notices one by one.`;
+ else note += " MHRA publishes FSNs as weekly lists, so a list hit means the term appears somewhere in that week's list.";
  if (skipped) note += ` ${skipped} medicines-only alert(s) hidden.`;
  return {total:d.total||items.length, items, query_url:url, note};
 }
@@ -318,9 +327,45 @@ async function canadaFetch(q, scope, from, to, page){
  return {total:hits.length, items, query_url:data.source||"", note};
 }
 
+// ---------------------------------------------------------------- MHRA FSN notices (daily snapshot, one row per notice)
+let fsnP = null;
+const loadFsn = () => fsnP || (fsnP = fetch("data/mhra_fsn.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new SrcErr("MHRA notice snapshot not published yet; the daily update has not run."); return r.json(); }).then(d => { d.rows = Object.values(d.lists||{}).flatMap(l => l.notices||[]); return d; }).catch(e => { fsnP = null; throw e instanceof SrcErr ? e : new SrcErr("Could not load the MHRA notice snapshot."); }));
+async function mhraFsnFetch(q, scope, from, to, page){
+ const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
+ const data = await loadFsn(), rows = data.rows;
+ const hay = n => scope === "manufacturer" ? n.manufacturer : scope === "device" ? [n.device, n.info].join(" ") : [n.manufacturer, n.device, n.info, n.ref].join(" ");
+ let hits = scope === "code" ? [] : rows.filter(n => inRange(n.list_date, from, to) && matchQuery(hay(n), pq));
+ hits.sort((a,b) => (b.list_date||"").localeCompare(a.list_date||""));
+ const items = hits.slice(page*PAGE, (page+1)*PAGE).map(n => ({src:"mhra_fsn", date:n.list_date, kind:"Field Safety Notice", severity:"",
+  title:n.device||"(device not named)", product:"", firm:n.manufacturer||"", code:"", id:(n.ref||"").split(" ")[0] || "FSN list",
+  summary:snip(n.info, 600), extra:{"FSN dated":n.date||"","MHRA reference":n.ref||"","Published in":n.list||""},
+  url:n.ref_url || n.list_url || ""}));
+ let note = `Searched ${rows.length.toLocaleString()} notices split out of ${(data.list_count||0).toLocaleString()} weekly MHRA FSN lists since 2015 (copy last changed ${data.fetched||"?"}; checked daily). Date = when MHRA published the list; the link opens the notice.`;
+ if (scope === "code") note = "MHRA notices carry no FDA product codes. " + note;
+ return {total:hits.length, items, query_url:data.source||"", note};
+}
+
+// ---------------------------------------------------------------- EUDAMED devices (PC app only, through its relay)
+const euLabel = c => { c = String(c||"").split(".").pop().replace("class-","Class ").replace(/-/g," "); return c.replace(/\b(iia|iib|iii|ii|i)\b/g, m => m === "iia" ? "IIa" : m === "iib" ? "IIb" : m.toUpperCase()); };
+async function eudamedFetch(q, scope, from, to, page){
+ const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
+ if (scope === "manufacturer" || scope === "code") return {total:0, items:[], note:"EUDAMED's public device search works on trade name only; choose 'Device and company names' or 'Device / product name'."};
+ const alts = pq.groups[0].slice(0, 5).map(t => t.text), first = alts.join(" / ");
+ const got = await Promise.all(alts.map(a => getJSON("/api/eudamed?" + new URLSearchParams({tradeName:a, page, pageSize:PAGE}).toString())));
+ const bad = got.find(x => x.__404 || x.error); if (bad) throw new SrcErr(bad.error || "The EUDAMED relay did not answer.");
+ const seen = new Set(), d = {totalElements: got.reduce((n, x) => n + (x.totalElements||0), 0), content: got.flatMap(x => x.content||[]).filter(r => { const k = r.uuid || r.primaryDi; if (seen.has(k)) return false; seen.add(k); return true; })};
+ const rest = {groups: pq.groups.slice(1), neg: []};
+ const items = (d.content||[]).filter(r => matchQuery([r.tradeName, r.manufacturerName, r.reference].join(" "), rest)).map(r => ({src:"eudamed", date:"", kind:"Device registration (UDI-DI)",
+  severity:euLabel(r.riskClass && r.riskClass.code), title:r.tradeName||"(no trade name)", product:r.reference||"", firm:r.manufacturerName||"", code:"",
+  id:r.primaryDi||r.basicUdi||"", summary:`Status: ${euLabel(r.deviceStatusType && r.deviceStatusType.code)||"n/a"}. Basic UDI-DI ${r.basicUdi||"n/a"}. Manufacturer SRN ${r.manufacturerSrn||"n/a"}.`,
+  extra:{}, url: r.uuid ? `https://ec.europa.eu/tools/eudamed/#/screen/search-device/${encodeURIComponent(r.uuid)}` : ""}));
+ let note = `EUDAMED searched on the trade name ${first}; other words filter those results. Registration data only: EUDAMED vigilance data is not public before 2028.`;
+ return {total:d.totalElements||items.length, items, query_url:"", note};
+}
+
 const FETCH = {
  fda_event:(...a) => fdaFetch("event", ...a), fda_recall:(...a) => fdaFetch("recall", ...a), fda_enf:(...a) => fdaFetch("enforcement", ...a),
- mhra:mhraFetch, canada:canadaFetch
+ mhra:mhraFetch, mhra_fsn:mhraFsnFetch, canada:canadaFetch, eudamed:eudamedFetch
 };
 
 // ---------------------------------------------------------------- UI
@@ -330,7 +375,7 @@ try { const s = JSON.parse(store.get("pms_sel")||"null"); if (Array.isArray(s) &
 
 $("srcs").innerHTML = Object.entries(SRC).map(([k,v]) =>
  `<label class="chk"><input type="checkbox" data-s="${k}" ${sel.has(k)?"checked":""}><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</label>`).join("") +
- `<span class="chk" title="Public vigilance data is not available yet; a device-search link is shown"><span class="dot" style="background:var(--eudamed)"></span>EUDAMED (link)</span>` +
+ (LOCAL ? "" : `<span class="chk" title="Live EUDAMED search needs the PC app; a device-search link is shown"><span class="dot" style="background:var(--eudamed)"></span>EUDAMED (link)</span>`) +
  `<span class="chk" title="ANVISA has no open search API; a prefilled link is shown"><span class="dot" style="background:#16a34a"></span>ANVISA (link)</span>`;
 $("srcs").addEventListener("change", e => {
  const s = e.target.dataset.s; if (!s) return;
@@ -353,7 +398,7 @@ async function search(){
  [...sel].forEach(s => state.src[s] = {loading:true, page:0, got:0});
  renderStrip(); render(); renderLinks();
  store.set("pms_last", JSON.stringify({q:state.q,scope:state.scope,from:state.from,to:state.to}));
- if (location.hash.slice(1) !== "") history.replaceState(null, "", location.pathname);
+ history.replaceState(null, "", location.pathname + "?" + searchParams().toString());
  if (sel.has("fda_event")) stats(run); else { $("years").innerHTML = '<div class="f">MAUDE not selected.</div>'; $("types").innerHTML = ""; }
  await Promise.all([...sel].map(s => load(s, 0, run)));
 }
@@ -463,18 +508,51 @@ function renderLinks(){
  $("notes").innerHTML = `<li><b>EUDAMED:</b> vigilance data (incidents, FSCAs, FSNs) is not public yet; the European Commission says the vigilance module will not be mandatory before 2028. Use the device search to confirm registration, risk class and manufacturer.</li><li><b>BfArM DiGA directory:</b> lists German digital health apps (status, risk class, manufacturer); the DiGA-API needs an approved BfArM application, so it is a link here.</li><li><b>ANVISA:</b> the form opens prefilled; press <i>Consultar</i> and complete the security check.</li>` + notes;
 }
 
+function searchParams(){
+ const p = new URLSearchParams({q:state.q});
+ if (state.scope !== "any") p.set("scope", state.scope);
+ if (state.from) p.set("from", state.from);
+ if (state.to) p.set("to", state.to);
+ if (sel.size !== Object.keys(SRC).length) p.set("src", [...sel].join(","));
+ return p;
+}
+$("copylink").addEventListener("click", async () => {
+ const b = $("copylink");
+ try { await navigator.clipboard.writeText(location.href); b.textContent = "Link copied"; }
+ catch(e) { b.textContent = "Copy the address bar"; }
+ setTimeout(() => b.textContent = "Copy link to this search", 2500);
+});
+
 $("csv").addEventListener("click", () => {
  const it = visible(), cols = ["date","src","kind","severity","title","product","firm","code","id","summary","url"];
  const cell = v => '"' + String(v==null?"":v).replace(/"/g,'""') + '"';
- const lines = [cols.concat(["details"]).join(",")].concat(it.map(x => cols.map(c => cell(c === "src" ? SRC[x.src].n : x[c])).concat([cell(Object.entries(x.extra||{}).filter(e => e[1]).map(e => e[0] + ": " + e[1]).join(" | "))]).join(",")));
+ const row = (...v) => v.map(cell).join(",");
+ const scopeLbl = $("scope").selectedOptions[0] ? $("scope").selectedOptions[0].textContent : state.scope;
+ const filters = [$("flt").value.trim() ? `text "${$("flt").value.trim()}"` : "", $("sev").value ? `severity ${$("sev").selectedOptions[0].textContent}` : "", state.hide.size ? `hidden: ${[...state.hide].map(s => SRC[s].n).join(", ")}` : ""].filter(Boolean).join("; ");
+ const record = [row("PMS Global Search: search record"), row("Search terms", state.q), row("Search in", scopeLbl),
+  row("Date range", state.from || state.to ? `${state.from || "start"} to ${state.to || "today"}` : "all dates"),
+  row("Searched at (UTC)", new Date().toISOString().replace("T"," ").slice(0,16)), row("Link to this search", location.href),
+  row("Filters on this export", filters || "none"), row("Rows exported", it.length), "",
+  row("Source", "Total matches", "Loaded", "Excluded by -terms", "Error", "Query / data source"),
+  ...Object.keys(state.src).map(s => { const st = state.src[s]; return row(SRC[s].n, st.total||0, st.got||0, st.excluded||0, st.error||"", st.url||""); }),
+  row("Reports are unverified and do not establish causation; confirm each record on its source page."), ""];
+ const lines = record.concat([cols.concat(["details"]).join(",")]).concat(it.map(x => cols.map(c => cell(c === "src" ? SRC[x.src].n : x[c])).concat([cell(Object.entries(x.extra||{}).filter(e => e[1]).map(e => e[0] + ": " + e[1]).join(" | "))]).join(",")));
  const blob = new Blob(["﻿" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
  a.download = `pms_${state.q.replace(/[^\w-]+/g,"_").slice(0,40)}_${new Date().toISOString().slice(0,10)}.csv`;
  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 });
 
-try { const l = JSON.parse(store.get("pms_last")||"null"); if (l) { $("q").value = l.q||""; $("scope").value = l.scope||"any"; $("from").value = l.from||""; $("to").value = l.to||""; } } catch(e) {}
-$("q").focus();
+const UP = new URLSearchParams(location.search);
+if (UP.get("q")){
+ $("q").value = UP.get("q"); $("scope").value = UP.get("scope") || "any"; $("from").value = UP.get("from") || ""; $("to").value = UP.get("to") || "";
+ if (!$("scope").value) $("scope").value = "any";
+ if (UP.get("src")){ const want = UP.get("src").split(",").filter(x => SRC[x]); if (want.length){ sel.clear(); want.forEach(x => sel.add(x)); document.querySelectorAll("#srcs input[data-s]").forEach(i => i.checked = sel.has(i.dataset.s)); } }
+ search();
+} else {
+ try { const l = JSON.parse(store.get("pms_last")||"null"); if (l) { $("q").value = l.q||""; $("scope").value = l.scope||"any"; $("from").value = l.from||""; $("to").value = l.to||""; } } catch(e) {}
+ $("q").focus();
+}
 }
 </script>
 </body>

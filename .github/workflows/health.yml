@@ -1,0 +1,48 @@
+name: Source health check
+
+on:
+  schedule:
+    - cron: "47 5 * * *"   # daily, 05:47 UTC, after the data refresh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check every source
+        id: check
+        continue-on-error: true
+        run: python scripts/health_check.py
+
+      - name: Open or update the health issue
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create source-health --color B60205 --description "A data source failed the daily check" 2>/dev/null || true
+          num=$(gh issue list --label source-health --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file health_report.md
+          else
+            gh issue create --title "Data source check failed" --label source-health --body-file health_report.md
+          fi
+
+      - name: Close the health issue when all checks pass
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --label source-health --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -n "$num" ]; then
+            gh issue close "$num" --comment "$(cat health_report.md)"
+          fi

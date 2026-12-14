@@ -11,9 +11,10 @@ One search box for medical device post-market surveillance (PMS) data from sever
 | FDA (US) | MAUDE adverse event reports | Live: openFDA `device/event`, called from your browser |
 | FDA (US) | Medical device recalls (RES) | Live: openFDA `device/recall` |
 | FDA (US) | Enforcement reports (recall Class I/II/III) | Live: openFDA `device/enforcement` |
-| MHRA (UK) | Drug & device alerts: Field Safety Notice lists, Device Safety Information | Live: GOV.UK search API (medicines-only alerts are hidden) |
+| MHRA (UK) | Device Safety Information and other device alerts | Live: GOV.UK search API (medicines-only alerts are hidden) |
+| MHRA (UK) | Field Safety Notices, one row per notice (manufacturer, device, MHRA reference, link), since 2015 | `data/mhra_fsn.json`, split out of the weekly GOV.UK FSN lists daily by `scripts/update_mhra_fsn.py` |
 | Health Canada | Recalls & safety alerts for medical devices | Copy of the open data feed in `data/canada_devices.json`, refreshed daily by GitHub Actions |
-| EUDAMED (EU) | Link to the device search | The public vigilance data isn't released yet, and the Commission says it won't be mandatory before 2028 |
+| EUDAMED (EU) | Live device search in the PC version; link on the website | The public vigilance data isn't released yet, and the Commission says it won't be mandatory before 2028 |
 | ANVISA (BR) | Link to the tecnovigilância alert search, prefilled | No open API; the site needs a security check |
 | BfArM DiGA directory (DE) | Link to diga.bfarm.de | The DiGA-API (FHIR) is open only to applicants approved under § 21(2)/(3) DiGAV, using a personal token |
 | BfArM, ANSM, JAZMP, HPRA, Swissmedic, TGA | Site-search links | No open APIs |
@@ -31,6 +32,19 @@ One search box for medical device post-market surveillance (PMS) data from sever
 "Search in" options: **Device and company names**, **Full text incl. narratives** (also searches MAUDE event and manufacturer narratives, FDA recall reasons and root causes, and enforcement-report code/lot/UDI information), **Manufacturer / firm**, or **FDA product code**. Matches are highlighted in the results. Exclusions are applied to the loaded results, so a source's total count still includes excluded reports. MHRA (GOV.UK) ranks by relevance, so OR and wildcards are only approximate there.
 
 You can search by device/brand, by manufacturer or by FDA product code, and narrow by date range. The results come back in one list, newest first, and you can filter them by text or severity and export them to CSV. A chart shows MAUDE reports per year with the event types counted for the whole match set.
+
+## Sharing and records
+
+- **Shareable links:** every search updates the page address (`?q=…&scope=…&from=…&to=…&src=…`). Use **Copy link to this search** to send it; opening the link runs the same search.
+- **Search record:** **Export CSV** starts with the search terms, field, date range, time of the search (UTC), the link, the filters applied, and each source's total, loaded and excluded counts with its query, followed by the results.
+
+## PC version (adds a live EUDAMED search)
+
+Download this repo (Code → Download ZIP), unzip it, and double-click `run_pms_local.bat` (Windows) or run `python local/pms_local.py`. It needs Python 3.8+ and no extra packages. It opens the same page at http://127.0.0.1:8765, relays EUDAMED device searches (EUDAMED blocks calls from websites), and refreshes the data copies in `data/` when they are more than a day old.
+
+## Monitoring
+
+`.github/workflows/health.yml` runs `scripts/health_check.py` daily at 05:47 UTC. It runs a known search against every source and opens a GitHub issue labelled `source-health` when one fails, adding a comment each day it still fails and closing the issue once all checks pass.
 
 ## How it works
 
