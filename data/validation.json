@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-14 09:55 UTC",
- "commit": "013538aee7d7",
+ "run_at": "2026-12-14 11:15 UTC",
+ "commit": "51d2a9b52c87",
  "sample_size": 5,
  "failed": 0,
  "checks": [
@@ -47,8 +47,8 @@
   {
    "source": "Swissmedic",
    "check": "completeness",
-   "expected": 11203,
-   "actual": 11203,
+   "expected": 11204,
+   "actual": 11204,
    "status": "pass",
    "detail": "publications reported by the Swissmedic list vs records in the copy"
   },
@@ -260,11 +260,11 @@
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20180903_15",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180903_15/documents/3",
+   "ref": "Vk_20180905_16",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180905_16/documents/1",
    "copy": {
-    "manufacturer": "Alere San Diego, Inc",
-    "device": "Alere Triage NT-proBNP Test",
+    "manufacturer": "Bio-Rad France",
+    "device": "Pastorex Meningitis",
     "date": "2018-09-11"
    },
    "status": "pass",
@@ -272,11 +272,11 @@
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20220128_16",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20220128_16/documents/3",
+   "ref": "Vk_20220202_16",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20220202_16/documents/0",
    "copy": {
-    "manufacturer": "Siemens Medical Solutions USA, Inc., Ultrasound",
-    "device": "ACUSON Juniper Diagnostic Ultrasound System",
+    "manufacturer": "Huntleigh Healthcare",
+    "device": "Dopplex",
     "date": "2022-02-08"
    },
    "status": "pass",
@@ -284,35 +284,35 @@
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20141020_04",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20141020_04/documents/0",
+   "ref": "Vk_20141009_05",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20141009_05/documents/0",
    "copy": {
-    "manufacturer": "Hitachi Aloka Medical Ltd.",
-    "device": "Arietta 60; Arietta 70",
-    "date": "2014-10-20"
+    "manufacturer": "tantum AG",
+    "device": "Extron Fixateur Externe",
+    "date": "2014-10-28"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20080827_06",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20080827_06/documents/0",
+   "ref": "Vk_20080206_04",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20080206_04/documents/0",
    "copy": {
-    "manufacturer": "Edwards Lifesciences LLC ",
-    "device": "Ascendra Balloon Catheter, Model/Catalog 9100BCL23 / 9100BCL26",
-    "date": "2008-09-01"
+    "manufacturer": "Roche Diagnostics GmbH ",
+    "device": "Accu-Chek Inform Base Unit",
+    "date": "2008-09-08"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20250520_01",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250520_01/documents/2",
+   "ref": "Vk_20250520_02",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250520_02/documents/3",
    "copy": {
-    "manufacturer": "Becton, Dickinson and Company",
-    "device": "BD BACTEC MGIT 960 PZA Kit",
+    "manufacturer": "GE Healthcare Finland Oy",
+    "device": "Centricity High Acuity Anesthesia",
     "date": "2025-05-20"
    },
    "status": "pass",
@@ -323,6 +323,6 @@
   "canada_devices.json": "2026-12-12 19:45 UTC",
   "mhra_fsn.json": "2026-12-14 08:56 UTC",
   "ansm.json": "2026-12-14 09:29 UTC",
-  "swissmedic.json": "2026-12-14 09:50 UTC"
+  "swissmedic.json": "2026-12-14 11:15 UTC"
  }
 }

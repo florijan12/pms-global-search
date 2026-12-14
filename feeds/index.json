@@ -1,0 +1,85 @@
+{
+ "built": "2026-12-14 11:16 UTC",
+ "errors": [],
+ "feeds": [
+  {
+   "slug": "all",
+   "title": "PMS Global Search: all new safety notices (30 days)",
+   "url": "https://florijan12.github.io/pms-global-search/feeds/all.xml",
+   "items": 274,
+   "newest": "2026-12-14"
+  },
+  {
+   "slug": "fda-recalls",
+   "title": "PMS Global Search: FDA recalls and enforcement reports",
+   "url": "https://florijan12.github.io/pms-global-search/feeds/fda-recalls.xml",
+   "items": 100,
+   "newest": "2026-12-02"
+  },
+  {
+   "slug": "mhra-alerts",
+   "title": "PMS Global Search: MHRA device alerts",
+   "url": "https://florijan12.github.io/pms-global-search/feeds/mhra-alerts.xml",
+   "items": 4,
+   "newest": "2026-12-09"
+  },
+  {
+   "slug": "mhra-fsn",
+   "title": "PMS Global Search: MHRA field safety notices",
+   "url": "https://florijan12.github.io/pms-global-search/feeds/mhra-fsn.xml",
+   "items": 100,
+   "newest": "2026-12-08"
+  },
+  {
+   "slug": "health-canada",
+   "title": "PMS Global Search: Health Canada device recalls and alerts",
+   "url": "https://florijan12.github.io/pms-global-search/feeds/health-canada.xml",
+   "items": 100,
+   "newest": "2026-12-11"
+  },
+  {
+   "slug": "ansm",
+   "title": "PMS Global Search: ANSM (France) device safety information",
+   "url": "https://florijan12.github.io/pms-global-search/feeds/ansm.xml",
+   "items": 100,
+   "newest": "2026-12-14"
+  },
+  {
+   "slug": "swissmedic",
+   "title": "PMS Global Search: Swissmedic field safety corrective actions",
+   "url": "https://florijan12.github.io/pms-global-search/feeds/swissmedic.xml",
+   "items": 100,
+   "newest": "2026-12-14"
+  },
+  {
+   "slug": "watch-hemosphere",
+   "title": "PMS watchlist: HemoSphere",
+   "url": "https://florijan12.github.io/pms-global-search/feeds/watch-hemosphere.xml",
+   "items": 3,
+   "newest": "2026-09-30",
+   "watch": true,
+   "query": "HemoSphere",
+   "scope": "any"
+  },
+  {
+   "slug": "watch-insulin-pumps",
+   "title": "PMS watchlist: Insulin pumps",
+   "url": "https://florijan12.github.io/pms-global-search/feeds/watch-insulin-pumps.xml",
+   "items": 97,
+   "newest": "2026-12-08",
+   "watch": true,
+   "query": "\"insulin pump\" OR \"insulin pumps\"",
+   "scope": "any"
+  },
+  {
+   "slug": "watch-medtronic-manufacturer",
+   "title": "PMS watchlist: Medtronic (manufacturer)",
+   "url": "https://florijan12.github.io/pms-global-search/feeds/watch-medtronic-manufacturer.xml",
+   "items": 258,
+   "newest": "2026-12-02",
+   "watch": true,
+   "query": "Medtronic",
+   "scope": "manufacturer"
+  }
+ ]
+}
