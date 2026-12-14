@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-14 12:20 UTC",
- "commit": "e77589f1a722",
+ "run_at": "2026-12-14 21:03 UTC",
+ "commit": "340ff819919b",
  "sample_size": 5,
  "failed": 0,
  "checks": [
@@ -72,7 +72,7 @@
    "source": "MHRA alerts",
    "check": "live query",
    "expected": "> 0",
-   "actual": 1480,
+   "actual": 1481,
    "status": "pass",
    "detail": "searched live by the page through the GOV.UK search API"
   }
@@ -323,6 +323,6 @@
   "canada_devices.json": "2026-12-12 19:45 UTC",
   "mhra_fsn.json": "2026-12-14 08:56 UTC",
   "ansm.json": "2026-12-14 09:29 UTC",
-  "swissmedic.json": "2026-12-14 11:15 UTC"
+  "swissmedic.json": "2026-12-14 21:03 UTC"
  }
 }
