@@ -2,7 +2,7 @@
 """Collect field safety corrective actions from the large European national databases.
 
 Sources (each written to its own file in data/):
-  bfarm.json       BfArM (Germany)  - customer information / urgent field safety notices since 2004
+  bfarm.json       BfArM (Germany)  - only when run on a PC: BfArM refuses cloud servers (HTTP 403)
   ansm.json        ANSM (France)    - informations de securite, medical devices and IVDs only
   swissmedic.json  Swissmedic (CH)  - list of FSCAs and recalls (public JSON behind fsca.swissmedic.ch)
 
@@ -19,6 +19,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
@@ -113,9 +114,26 @@ def bfarm_date(s):
     return "%s-%02d-%02d" % (m.group(3), MONTHS_EN[m.group(2).lower()], int(m.group(1)))
 
 
-def bfarm_page(page):
-    url = BFARM_LIST + ("&gtp=469344_list%253D{}".format(page + 1) if page else "")
-    body = fetch(url)
+def bfarm_page(page, query=""):
+    url = BFARM_LIST + ("&templateQueryString=" + urllib.parse.quote_plus(query) if query else "") + \
+        ("&gtp=469344_list%253D{}".format(page + 1) if page else "")
+    return bfarm_parse(fetch(url))
+
+
+def bfarm_total(body):
+    m = re.search(r"([\d,.]+)\s+results?", body)
+    return int(re.sub(r"[,.]", "", m.group(1))) if m else 0
+
+
+def bfarm_search(query, page=0):
+    """Live search of BfArM's own list (used by the PC version)."""
+    url = BFARM_LIST + "&templateQueryString=" + urllib.parse.quote_plus(query) + \
+        ("&gtp=469344_list%253D{}".format(page + 1) if page else "")
+    body = fetch(url, tries=2)
+    return {"total": bfarm_total(body), "rows": bfarm_parse(body) or []}
+
+
+def bfarm_parse(body):
     blocks = re.split(r'<div class="c-icon-teaser">', body)[1:]
     if not blocks:
         return None
@@ -232,11 +250,14 @@ def update_swissmedic():
 
 
 JOBS = {"bfarm": update_bfarm, "ansm": update_ansm, "swissmedic": update_swissmedic}
+# BfArM answers HTTP 403 to cloud servers such as GitHub Actions, so the daily job skips it;
+# the PC version searches BfArM live instead (see local/pms_local.py).
+DEFAULT_JOBS = ["ansm", "swissmedic"]
 
 
 def main():
     os.makedirs(DATA, exist_ok=True)
-    wanted = [a for a in sys.argv[1:] if a in JOBS] or list(JOBS)
+    wanted = [a for a in sys.argv[1:] if a in JOBS] or DEFAULT_JOBS
     failed = []
     for name in wanted:
         t0 = time.time()

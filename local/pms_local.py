@@ -2,8 +2,9 @@
 """PMS Global Search, PC version.
 
 Serves the same page as https://florijan12.github.io/pms-global-search/ on your own computer
-and adds what a public website can't do: a live EUDAMED device search, relayed through this
-program because EUDAMED blocks calls from other websites.
+and adds what a public website can't do: live EUDAMED device and BfArM field safety notice
+searches, relayed through this program (EUDAMED blocks calls from other websites, and BfArM
+refuses cloud servers).
 
 Run:  python local/pms_local.py      (or double-click run_pms_local.bat on Windows)
 Then: your browser opens http://127.0.0.1:8765
@@ -55,6 +56,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json({"local": True})
         if u.path == "/api/eudamed":
             return self.eudamed(urllib.parse.parse_qs(u.query))
+        if u.path == "/api/bfarm":
+            return self.bfarm(urllib.parse.parse_qs(u.query))
         return super().do_GET()
 
     def eudamed(self, qs):
@@ -77,6 +80,23 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json({"error": "EUDAMED answered HTTP %s" % e.code}, 502)
         except Exception as e:
             return self.send_json({"error": "Could not reach EUDAMED (%s)" % type(e).__name__}, 502)
+
+
+    def bfarm(self, qs):
+        q = (qs.get("q") or [""])[0].strip()[:200]
+        if not q:
+            return self.send_json({"error": "Missing search terms"}, 400)
+        try:
+            page = max(0, min(200, int((qs.get("page") or ["0"])[0])))
+        except ValueError:
+            page = 0
+        try:
+            import update_eu
+            return self.send_json(update_eu.bfarm_search(q, page))
+        except urllib.error.HTTPError as e:
+            return self.send_json({"error": "BfArM answered HTTP %s; use the BfArM link instead" % e.code}, 502)
+        except Exception as e:
+            return self.send_json({"error": "Could not reach BfArM (%s)" % type(e).__name__}, 502)
 
 
 def refresh_data():

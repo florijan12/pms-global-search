@@ -92,7 +92,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
 <body>
 <header>
  <h1>PMS Global Search</h1>
- <p class="sub">One search across medical device post-market data from FDA, MHRA, Health Canada, BfArM, ANSM and Swissmedic, with links to EUDAMED, ANVISA and other authorities.</p>
+ <p class="sub">One search across medical device post-market data from FDA, MHRA, Health Canada, ANSM and Swissmedic, with BfArM, EUDAMED, ANVISA and other authorities one click away.</p>
  <form id="f" autocomplete="off">
   <div><label for="q">Search terms</label><input id="q" placeholder='e.g. HemoSphere, "battery depletion", pump OR catheter -insulin' required aria-describedby="qhelp"></div>
   <div><label for="scope">Search in</label><select id="scope">
@@ -128,7 +128,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
  <div class="empty" id="empty">Type a device, brand or manufacturer and press Search. Results from every source appear in one list, newest first.</div>
  <div class="more" id="more"></div>
 </main>
-<footer>FDA and MHRA data are fetched live from openFDA and the GOV.UK search API in your browser. Health Canada, MHRA FSNs, BfArM, ANSM and Swissmedic are daily copies of their public lists (title, date, reference and link only). Reports are unverified and do not establish causation; always confirm on the linked source page. Not affiliated with any regulator. <a href="https://github.com/florijan12/pms-global-search">Source on GitHub</a>.</footer>
+<footer>FDA and MHRA data are fetched live from openFDA and the GOV.UK search API in your browser. Health Canada, MHRA FSNs, ANSM and Swissmedic are daily copies of their public lists (title, date, reference and link only). Reports are unverified and do not establish causation; always confirm on the linked source page. Not affiliated with any regulator. <a href="https://github.com/florijan12/pms-global-search">Source on GitHub</a>.</footer>
 <script>
 {
 const SRC = {
@@ -138,13 +138,12 @@ const SRC = {
  mhra:{n:"MHRA alerts",c:"var(--mhra)",r:"UK"},
  mhra_fsn:{n:"MHRA FSN notices",c:"#c026d3",r:"UK"},
  canada:{n:"Health Canada",c:"var(--canada)",r:"CA"},
- bfarm:{n:"BfArM (Germany)",c:"#a16207",r:"DE"},
  ansm:{n:"ANSM (France)",c:"#0e7490",r:"FR"},
  swissmedic:{n:"Swissmedic",c:"#9f1239",r:"CH"}
 };
 // Running through the PC app (local/pms_local.py) adds sources that need a relay, such as EUDAMED
 const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
-if (LOCAL) SRC.eudamed = {n:"EUDAMED devices",c:"var(--eudamed)",r:"EU"};
+if (LOCAL){ SRC.eudamed = {n:"EUDAMED devices",c:"var(--eudamed)",r:"EU"}; SRC.bfarm = {n:"BfArM (Germany)",c:"#a16207",r:"DE"}; }
 const PAGE = 100;
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
@@ -389,10 +388,24 @@ function euFetch(src, file){
  };
 }
 
+// BfArM refuses cloud servers, so the website links to BfArM's own search and the PC version searches it live
+const bfarmUrl = q => "https://www.bfarm.de/SiteGlobals/Forms/Suche/EN/Expertensuche_Formular.html?cl2Categories_Format=kundeninfo&resultsPerPage=100&sortOrder=dateOfIssue_dt+desc&templateQueryString=" + encodeURIComponent(q);
+async function bfarmFetch(q, scope, from, to, page){
+ const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
+ if (scope === "code") return {total:0, items:[], note:"BfArM notices carry no FDA product codes."};
+ const words = pq.groups.map(g => g[0].phrase ? `"${g[0].text}"` : g[0].text).join(" ");
+ const d = await getJSON("/api/bfarm?" + new URLSearchParams({q:words, page}).toString());
+ if (d.__404 || d.error) throw new SrcErr(d.error || "The BfArM relay did not answer.");
+ const hay = r => scope === "manufacturer" ? (r.manufacturer || r.title) : scope === "device" ? [r.device, r.title, r.group].join(" ") : [r.title, r.device, r.manufacturer, r.group, r.ref].join(" ");
+ const items = (d.rows||[]).filter(r => inRange(r.date, from, to) && matchQuery(hay(r), pq)).map(r => ({src:"bfarm", date:r.date, kind:r.type || "Customer information", severity:"",
+  title:r.device || r.title, product:r.group || "", firm:r.manufacturer || "", code:"", id:r.ref || "", summary:r.title !== r.device ? r.title : "", extra:{}, url:r.url || ""}));
+ return {total:d.total||0, items, query_url:bfarmUrl(words), note:`Live search of BfArM's list of field safety notices since 2004 for: ${words}. BfArM matches whole words; OR alternatives after the first and wildcards filter BfArM's results.`};
+}
+
 const FETCH = {
  fda_event:(...a) => fdaFetch("event", ...a), fda_recall:(...a) => fdaFetch("recall", ...a), fda_enf:(...a) => fdaFetch("enforcement", ...a),
  mhra:mhraFetch, mhra_fsn:mhraFsnFetch, canada:canadaFetch, eudamed:eudamedFetch,
- bfarm:euFetch("bfarm", "bfarm.json"), ansm:euFetch("ansm", "ansm.json"), swissmedic:euFetch("swissmedic", "swissmedic.json")
+ bfarm:bfarmFetch, ansm:euFetch("ansm", "ansm.json"), swissmedic:euFetch("swissmedic", "swissmedic.json")
 };
 
 // ---------------------------------------------------------------- UI
@@ -518,6 +531,7 @@ function renderMore(){
 }
 $("more").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const s = b.dataset.s; load(s, (state.src[s].page||0) + 1, state.run); });
 
+const pq0 = () => { const p = parseQuery(state.q); return p.groups.map(g => g[0].phrase ? `"${g[0].text}"` : g[0].text).join(" "); };
 function renderLinks(){
  const q = encodeURIComponent(state.q);
  const dd = site => `https://duckduckgo.com/?q=${encodeURIComponent("site:" + site + " " + state.q)}`;
@@ -526,6 +540,7 @@ function renderLinks(){
   ["BfArM DiGA directory (DE)", "https://diga.bfarm.de/de/verzeichnis"],
   ["ANVISA tecnovigilância alerts (BR)", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeProduto=${q}`],
   ["ANVISA alerts by technical name", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeTecnico=${q}`],
+  ...(LOCAL ? [] : [["BfArM field safety notices (DE), this search", bfarmUrl(pq0())]]),
   ["Italy: Ministero della Salute safety notices", "https://www.salute.gov.it/new/it/avvisi-di-sicurezza/"],
   ["AEMPS (ES) device safety notes", "https://www.aemps.gob.es/comunicacion/notas-de-seguridad/notas-informativas-de-seguridad-de-productos-sanitarios/"],
   ["JAZMP (SI)", dd("jazmp.si")], ["HPRA (IE)", dd("hpra.ie")], ["TGA recalls / DAEN (AU)", dd("tga.gov.au")],
@@ -533,7 +548,7 @@ function renderLinks(){
  ];
  $("links").innerHTML = L.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("");
  const notes = Object.keys(state.src).map(s => state.src[s].note ? `<li><b>${esc(SRC[s].n)}:</b> ${esc(state.src[s].note)}${state.src[s].url ? ` <a href="${esc(state.src[s].url)}" target="_blank" rel="noopener">query</a>` : ""}</li>` : "").join("");
- $("notes").innerHTML = `<li><b>EUDAMED:</b> vigilance data (incidents, FSCAs, FSNs) is not public yet; the European Commission says the vigilance module will not be mandatory before 2028. Use the device search to confirm registration, risk class and manufacturer.</li><li><b>BfArM DiGA directory:</b> lists German digital health apps (status, risk class, manufacturer); the DiGA-API needs an approved BfArM application, so it is a link here.</li><li><b>ANVISA:</b> the form opens prefilled; press <i>Consultar</i> and complete the security check.</li>` + notes;
+ $("notes").innerHTML = `<li><b>EUDAMED:</b> vigilance data (incidents, FSCAs, FSNs) is not public yet; the European Commission says the vigilance module will not be mandatory before 2028. Use the device search to confirm registration, risk class and manufacturer.</li><li><b>BfArM DiGA directory:</b> lists German digital health apps (status, risk class, manufacturer); the DiGA-API needs an approved BfArM application, so it is a link here.</li>${LOCAL ? "" : "<li><b>BfArM (Germany):</b> its 17,000 notices since 2004 can't be copied by the website because BfArM refuses cloud servers; the link runs this search on BfArM, and the PC version searches it live.</li>"}<li><b>ANVISA:</b> the form opens prefilled; press <i>Consultar</i> and complete the security check.</li>` + notes;
 }
 
 function searchParams(){

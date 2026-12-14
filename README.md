@@ -14,7 +14,7 @@ One search box for medical device post-market surveillance (PMS) data from sever
 | MHRA (UK) | Device Safety Information and other device alerts | Live: GOV.UK search API (medicines-only alerts are hidden) |
 | MHRA (UK) | Field Safety Notices, one row per notice (manufacturer, device, MHRA reference, link), since 2015 | `data/mhra_fsn.json`, split out of the weekly GOV.UK FSN lists daily by `scripts/update_mhra_fsn.py` |
 | Health Canada | Recalls & safety alerts for medical devices | Copy of the open data feed in `data/canada_devices.json`, refreshed daily by GitHub Actions |
-| BfArM (Germany) | Field safety notices / customer information since December 2004 (about 17,000): device, manufacturer, product group, BfArM reference, link | `data/bfarm.json`, daily, `scripts/update_eu.py` |
+| BfArM (Germany) | Field safety notices since December 2004 (about 17,000) | Live search in the PC version; on the website, a link that runs the search on BfArM. BfArM answers HTTP 403 to cloud servers, so no daily copy is kept |
 | ANSM (France) | Informations de sécurité for medical devices and IVDs: device, manufacturer, type, ANSM reference (R…), link | `data/ansm.json`, daily, `scripts/update_eu.py` |
 | Swissmedic | FSCAs and recalls (about 11,000): every device with model, lot, serial, software version; updates with reason; link to the FSN | `data/swissmedic.json`, daily, `scripts/update_eu.py` |
 | EUDAMED (EU) | Live device search in the PC version; link on the website | The public vigilance data isn't released yet, and the Commission says it won't be mandatory before 2028 |
@@ -41,9 +41,9 @@ You can search by device/brand, by manufacturer or by FDA product code, and narr
 - **Shareable links:** every search updates the page address (`?q=…&scope=…&from=…&to=…&src=…`). Use **Copy link to this search** to send it; opening the link runs the same search.
 - **Search record:** **Export CSV** starts with the search terms, field, date range, time of the search (UTC), the link, the filters applied, and each source's total, loaded and excluded counts with its query, followed by the results.
 
-## PC version (adds a live EUDAMED search)
+## PC version (adds live EUDAMED and BfArM searches)
 
-Download this repo (Code → Download ZIP), unzip it, and double-click `run_pms_local.bat` (Windows) or run `python local/pms_local.py`. It needs Python 3.8+ and no extra packages. It opens the same page at http://127.0.0.1:8765, relays EUDAMED device searches (EUDAMED blocks calls from websites), and refreshes the data copies in `data/` when they are more than a day old.
+Download this repo (Code → Download ZIP), unzip it, and double-click `run_pms_local.bat` (Windows) or run `python local/pms_local.py`. It needs Python 3.8+ and no extra packages. It opens the same page at http://127.0.0.1:8765, relays EUDAMED device searches (EUDAMED blocks calls from websites) and BfArM field safety notice searches (BfArM refuses cloud servers), and refreshes the data copies in `data/` when they are more than a day old.
 
 ## Monitoring
 
@@ -57,7 +57,7 @@ Download this repo (Code → Download ZIP), unzip it, and double-click `run_pms_
 
 ## European sources: what is stored
 
-Only each notice's title, device, manufacturer, date, reference, product group and link are copied, as a search index would; the notices themselves stay on the authority's site. BfArM marks its feed "Copyright by BfArM. Alle Rechte vorbehalten"; check each authority's terms before reusing the data commercially. Daily runs read only new pages; on Sundays the full lists are read again to pick up updated notices.
+Only each notice's title, device, manufacturer, date, reference, product group and link are copied, as a search index would; the notices themselves stay on the authority's site. BfArM marks its RSS feed "Copyright by BfArM. Alle Rechte vorbehalten"; check each authority's terms before reusing the data commercially. Daily runs read only new pages; on Sundays the full lists are read again to pick up updated notices.
 
 ## Limits
 
