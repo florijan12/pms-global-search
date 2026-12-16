@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-14 21:03 UTC",
- "commit": "340ff819919b",
+ "run_at": "2026-12-16 00:28 UTC",
+ "commit": "e5778912e20d",
  "sample_size": 5,
  "failed": 0,
  "checks": [
@@ -31,10 +31,10 @@
   {
    "source": "MHRA FSN notices",
    "check": "completeness",
-   "expected": 629,
-   "actual": 629,
+   "expected": 630,
+   "actual": 630,
    "status": "pass",
-   "detail": "weekly FSN lists on GOV.UK vs lists in the copy (8192 notices split out of them)"
+   "detail": "weekly FSN lists on GOV.UK vs lists in the copy (8197 notices split out of them)"
   },
   {
    "source": "ANSM (France)",
@@ -47,8 +47,8 @@
   {
    "source": "Swissmedic",
    "check": "completeness",
-   "expected": 11204,
-   "actual": 11204,
+   "expected": 11208,
+   "actual": 11208,
    "status": "pass",
    "detail": "publications reported by the Swissmedic list vs records in the copy"
   },
@@ -72,7 +72,7 @@
    "source": "MHRA alerts",
    "check": "live query",
    "expected": "> 0",
-   "actual": 1481,
+   "actual": 1482,
    "status": "pass",
    "detail": "searched live by the page through the GOV.UK search API"
   }
@@ -80,23 +80,47 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "57966",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/signia-power-handle-2017-12-13",
+   "ref": "64426",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/self-righting-luer-slip-and-lock-tip-caps",
    "copy": {
-    "title": "  Signia Power Handle (2017-12-13) ",
+    "title": "Self-Righting Luer Slip And Lock Tip Caps",
     "recall class": "Type II",
-    "last updated": "2018-01-08"
+    "last updated": "2022-08-02"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "59865",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/anatomic-radial-head-system-90mm-x-60mm-stem-2019-10-04",
+   "ref": "50985",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/omnipro-accept-2013-08-07",
    "copy": {
-    "title": "  ANATOMIC RADIAL HEAD SYSTEM - 9.0mm x 6.0mm Stem (2019-10-04) ",
+    "title": "  Omnipro-Accept (2013-08-07) ",
+    "recall class": "Type II",
+    "last updated": "2014-01-06"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "60793",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/neisseria-meningitidis-poly-2018-02-28",
+   "copy": {
+    "title": "  Neisseria meningitidis Poly A-D (2018-02-28) ",
     "recall class": "Type III",
+    "last updated": "2018-04-03"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "44529",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/hem-o-lok-automatic-ligating-clip-applier-clips-endoscopic-weck-auto-endo5-automatic",
+   "copy": {
+    "title": "  Hem-o-lok Automatic Ligating Clip Applier (With Clips) - Endoscopic & Weck Auto Endo5 Automatic Hem-o-lok Clip Applier (2019-10-07) ",
+    "recall class": "Type II",
     "last updated": "2019-11-01"
    },
    "status": "pass",
@@ -104,216 +128,192 @@
   },
   {
    "source": "Health Canada",
-   "ref": "48226",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/ct100-contact-tonometer",
+   "ref": "55599",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/zero-gravity-suspended-radiation-protection-system",
    "copy": {
-    "title": "  CT100 Contact Tonometer ",
-    "recall class": "Type III",
-    "last updated": "2013-01-07"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "60743",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/victory-series-low-profile-bracket-apc-plus-adhesive-2018-01-25",
-   "copy": {
-    "title": "  Victory Series Low Profile Bracket with APC PLUS Adhesive (2018-01-25) ",
+    "title": "  ZERO-GRAVITY SUSPENDED RADIATION PROTECTION SYSTEM ",
     "recall class": "Type II",
-    "last updated": "2018-03-19"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "78424",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/bk-medical-ultrasound-systems",
-   "copy": {
-    "title": "BK Medical Ultrasound Systems",
-    "recall class": "Type II",
-    "last updated": "2025-10-30"
+    "last updated": "2016-09-15"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2020/003/027/291/001",
-   "url": "https://mhra-gov.filecamp.com/s/HzI6qio0zlC7UIaa/d",
+   "ref": "27512180",
+   "url": "https://mhra-gov.filecamp.com/s/d/qOLY9UA4po3wLZqh",
    "copy": {
-    "manufacturer": "Roche Diagnostics GmbH",
-    "device": "Accu-Chek® Aviva test strips",
-    "MHRA reference": "2020/003/027/291/001"
+    "manufacturer": "Baxter",
+    "device": "EVO IQ Syringe Pump",
+    "MHRA reference": "27512180"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "27909470",
-   "url": "https://mhra-gov.filecamp.com/s/d/9wOgUKLpUnkboTon",
+   "ref": "2015/010/029/601/004",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-26-to-30-october-2015",
    "copy": {
-    "manufacturer": "VOCO",
-    "device": "Ionolux",
-    "MHRA reference": "27909470"
+    "manufacturer": "Thermofisher Scientific",
+    "device": "Oxoid antimicrobial susceptibility testing disc CN10 gentamicin",
+    "MHRA reference": "2015/010/029/601/004"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2017/012/019/291/016",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-18-to-22-december-2017",
+   "ref": "29529909",
+   "url": "https://mhra-gov.filecamp.com/s/d/Gecw5G3jEAPT57bu",
    "copy": {
-    "manufacturer": "Boston Scientific",
-    "device": "ACCOLADE, ALTRUA 2, ESSENTIO, PROPONENT, VALITUDE, VISIONIST",
-    "MHRA reference": "2017/012/019/291/016"
+    "manufacturer": "Arrow International",
+    "device": "FiberOptix Ultra 8 IAB Ultra 8 IAB UltraFlex IAB",
+    "MHRA reference": "29529909"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "34555457 2025/001/027/601/067",
-   "url": "https://mhra-gov.filecamp.com/s/d/OClqjv9HA1LfBYCk",
+   "ref": "2021/005/012/487/011",
+   "url": "https://mhra-gov.filecamp.com/s/YMtvJrYFA90EkwJH/d",
    "copy": {
-    "manufacturer": "Leica Biosystems",
-    "device": "Leica CM1950, Cryostat Device",
-    "MHRA reference": "34555457 2025/001/027/601/067"
+    "manufacturer": "Getinge MX-8224",
+    "device": "SoKINOX, SERViNO",
+    "MHRA reference": "2021/005/012/487/011"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2021/003/011/487/008",
-   "url": "https://mhra-gov.filecamp.com/s/sR8R16OZSRtzEaJx/d",
+   "ref": "2018/010/008/601/003",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-8-october-to-12-october",
    "copy": {
-    "manufacturer": "Roche Diagnostics",
-    "device": "Elecsys CA 19-9",
-    "MHRA reference": "2021/003/011/487/008"
+    "manufacturer": "Siemens",
+    "device": "Dimension Integrated Chemistry Systems",
+    "MHRA reference": "2018/010/008/601/003"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/filtre-pour-cec-pre-bypass-filter-maquet-cardiopulmonary-ag",
-   "url": "https://ansm.sante.fr/informations-de-securite/filtre-pour-cec-pre-bypass-filter-maquet-cardiopulmonary-ag",
+   "ref": "/informations-de-securite/rampe-de-robinet-pour-ligne-de-perfusion-unifold-rampes-de-2-a-6-robinets-3-voies-asept-inmed",
+   "url": "https://ansm.sante.fr/informations-de-securite/rampe-de-robinet-pour-ligne-de-perfusion-unifold-rampes-de-2-a-6-robinets-3-voies-asept-inmed",
    "copy": {
-    "title": "Filtre pour CEC - Pre-Bypass Filter - Maquet Cardiopulmonary AG",
-    "date": "2019-03-08",
-    "reference": "/informations-de-securite/filtre-pour-cec-pre-bypass-filter-maquet-cardiopulmonary-ag"
+    "title": "Rampe de robinet pour ligne de perfusion Uni'Fold - Rampes de 2 à 6 robinets 3 voies - Asept Inmed",
+    "date": "2019-10-30",
+    "reference": "/informations-de-securite/rampe-de-robinet-pour-ligne-de-perfusion-unifold-rampes-de-2-a-6-robinets-3-voies-asept-inmed"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/bandelettes-urinaires-urinanalysis-reagent-strip-cysticheck-bn-sante-biogyne",
-   "url": "https://ansm.sante.fr/informations-de-securite/bandelettes-urinaires-urinanalysis-reagent-strip-cysticheck-bn-sante-biogyne",
+   "ref": "R2601856",
+   "url": "https://ansm.sante.fr/informations-de-securite/garrot-electro-pneumatique-auto-regule-zimmer-tourniquet-systems-zimmer-biomet",
    "copy": {
-    "title": "Bandelettes urinaires – Urinanalysis Reagent Strip (Cysticheck) – BN Santé (Biogyne)",
-    "date": "2025-02-11",
-    "reference": "/informations-de-securite/bandelettes-urinaires-urinanalysis-reagent-strip-cysticheck-bn-sante-biogyne"
+    "title": "Garrot électro-pneumatique auto-régulé – Zimmer Tourniquet Systems – Zimmer Biomet",
+    "date": "2026-02-19",
+    "reference": "R2601856"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/bistouri-electrique-electrode-manche-pince-coupant-pk-esg-pk-cf0533-olympus",
-   "url": "https://ansm.sante.fr/informations-de-securite/bistouri-electrique-electrode-manche-pince-coupant-pk-esg-pk-cf0533-olympus",
+   "ref": "/informations-de-securite/automates-aptio-automation-system-flexlab-automation-inpeco-s-a",
+   "url": "https://ansm.sante.fr/informations-de-securite/automates-aptio-automation-system-flexlab-automation-inpeco-s-a",
    "copy": {
-    "title": "Bistouri électrique (électrode / manche) – Pince coupant, PK ESG PK-CF0533 – Olympus",
-    "date": "2024-01-29",
-    "reference": "/informations-de-securite/bistouri-electrique-electrode-manche-pince-coupant-pk-esg-pk-cf0533-olympus"
+    "title": "Automates Aptio Automation System & FLEXLAB Automation - Inpeco S.A.",
+    "date": "2018-10-09",
+    "reference": "/informations-de-securite/automates-aptio-automation-system-flexlab-automation-inpeco-s-a"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/lap-logiciel-daide-a-la-prescription-centricity-high-acuity-anesthesia-critical-care-ge-healthcare-finland-oy",
-   "url": "https://ansm.sante.fr/informations-de-securite/lap-logiciel-daide-a-la-prescription-centricity-high-acuity-anesthesia-critical-care-ge-healthcare-finland-oy",
+   "ref": "/informations-de-securite/set-pigtail-neonatal-pour-nephrostomie-percutanee-et-set-dendoprothese-pediatrique-pour-nephrostomie-cook",
+   "url": "https://ansm.sante.fr/informations-de-securite/set-pigtail-neonatal-pour-nephrostomie-percutanee-et-set-dendoprothese-pediatrique-pour-nephrostomie-cook",
    "copy": {
-    "title": "LAP : logiciel d’aide à la prescription – Centricity High Acuity Anesthesia / Critical Care – GE Healthcare Finland Oy",
-    "date": "2024-05-24",
-    "reference": "/informations-de-securite/lap-logiciel-daide-a-la-prescription-centricity-high-acuity-anesthesia-critical-care-ge-healthcare-finland-oy"
+    "title": "Set pigtail néonatal pour néphrostomie percutanée et Set d'endoprothèse pédiatrique pour néphrostomie – Cook",
+    "date": "2020-09-16",
+    "reference": "/informations-de-securite/set-pigtail-neonatal-pour-nephrostomie-percutanee-et-set-dendoprothese-pediatrique-pour-nephrostomie-cook"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/trousses-sur-mesure-steriles-monlycke-healthcare",
-   "url": "https://ansm.sante.fr/informations-de-securite/trousses-sur-mesure-steriles-monlycke-healthcare",
+   "ref": "/informations-de-securite/desinfectant-dentasept-sh-pro-wipes-klionion-lingettes-sans-alcool-dmd",
+   "url": "https://ansm.sante.fr/informations-de-securite/desinfectant-dentasept-sh-pro-wipes-klionion-lingettes-sans-alcool-dmd",
    "copy": {
-    "title": "Trousses sur mesure stériles - Mönlycke Healthcare",
-    "date": "2020-04-23",
-    "reference": "/informations-de-securite/trousses-sur-mesure-steriles-monlycke-healthcare"
+    "title": "Désinfectant - Dentasept SH Pro Wipes, Klionion Lingettes sans alcool - DMD",
+    "date": "2019-01-28",
+    "reference": "/informations-de-securite/desinfectant-dentasept-sh-pro-wipes-klionion-lingettes-sans-alcool-dmd"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20180905_16",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180905_16/documents/1",
+   "ref": "Vk_20250827_02",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250827_02/documents/2",
    "copy": {
-    "manufacturer": "Bio-Rad France",
-    "device": "Pastorex Meningitis",
-    "date": "2018-09-11"
+    "manufacturer": "LeMaitre Vascular, Inc",
+    "device": "Artegraft Collagen Vascular Graft",
+    "date": "2025-08-28"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20220202_16",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20220202_16/documents/0",
+   "ref": "Vk_20180720_21",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180720_21/documents/0",
    "copy": {
-    "manufacturer": "Huntleigh Healthcare",
-    "device": "Dopplex",
-    "date": "2022-02-08"
+    "manufacturer": "Gebr. Gloor AG",
+    "device": "SWISS optio terminal unit AGSS",
+    "date": "2018-07-24"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20141009_05",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20141009_05/documents/0",
+   "ref": "Vk_20220408_16",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20220408_16/documents/0",
    "copy": {
-    "manufacturer": "tantum AG",
-    "device": "Extron Fixateur Externe",
-    "date": "2014-10-28"
+    "manufacturer": "Radiometer Medical ApS",
+    "device": "PICO50 Arterial Blood Sampler",
+    "date": "2022-04-20"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20080206_04",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20080206_04/documents/0",
+   "ref": "Vk_20240205_05",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20240205_05/documents/2",
    "copy": {
-    "manufacturer": "Roche Diagnostics GmbH ",
-    "device": "Accu-Chek Inform Base Unit",
-    "date": "2008-09-08"
+    "manufacturer": "Medos International SARL",
+    "device": "Cerebase Guide Sheath",
+    "date": "2024-02-12"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20250520_02",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250520_02/documents/3",
+   "ref": "Vk_20140416_07",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20140416_07/documents/6",
    "copy": {
-    "manufacturer": "GE Healthcare Finland Oy",
-    "device": "Centricity High Acuity Anesthesia",
-    "date": "2025-05-20"
+    "manufacturer": "Synthes GmbH   ",
+    "device": "Synthes Trauma External Fixation System",
+    "date": "2014-07-14"
    },
    "status": "pass",
    "detail": "FSN document link answers"
@@ -321,8 +321,8 @@
  ],
  "data_versions": {
   "canada_devices.json": "2026-12-12 19:45 UTC",
-  "mhra_fsn.json": "2026-12-14 08:56 UTC",
-  "ansm.json": "2026-12-14 09:29 UTC",
-  "swissmedic.json": "2026-12-14 21:03 UTC"
+  "mhra_fsn.json": "2026-12-16 00:28 UTC",
+  "ansm.json": "2026-12-16 00:28 UTC",
+  "swissmedic.json": "2026-12-16 00:28 UTC"
  }
 }
