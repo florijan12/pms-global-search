@@ -1,14 +1,14 @@
 {
- "run_at": "2026-12-16 00:28 UTC",
- "commit": "e5778912e20d",
+ "run_at": "2026-12-16 15:27 UTC",
+ "commit": "1bdf397b7a1e",
  "sample_size": 5,
  "failed": 0,
  "checks": [
   {
    "source": "Health Canada",
    "check": "completeness",
-   "expected": 9102,
-   "actual": 9102,
+   "expected": 9103,
+   "actual": 9103,
    "status": "pass",
    "detail": "medical-device notices in the live open data file vs the copy"
   },
@@ -47,8 +47,8 @@
   {
    "source": "Swissmedic",
    "check": "completeness",
-   "expected": 11208,
-   "actual": 11208,
+   "expected": 11211,
+   "actual": 11211,
    "status": "pass",
    "detail": "publications reported by the Swissmedic list vs records in the copy"
   },
@@ -72,7 +72,7 @@
    "source": "MHRA alerts",
    "check": "live query",
    "expected": "> 0",
-   "actual": 1482,
+   "actual": 1483,
    "status": "pass",
    "detail": "searched live by the page through the GOV.UK search API"
   }
@@ -80,10 +80,10 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "64426",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/self-righting-luer-slip-and-lock-tip-caps",
+   "ref": "64425",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/vitros-xt-systems",
    "copy": {
-    "title": "Self-Righting Luer Slip And Lock Tip Caps",
+    "title": "Vitros Xt Systems",
     "recall class": "Type II",
     "last updated": "2022-08-02"
    },
@@ -92,11 +92,11 @@
   },
   {
    "source": "Health Canada",
-   "ref": "50985",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/omnipro-accept-2013-08-07",
+   "ref": "50984",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/mach-4-universal-hrp-polymer-kit-dab-2013-11-20",
    "copy": {
-    "title": "  Omnipro-Accept (2013-08-07) ",
-    "recall class": "Type II",
+    "title": "  Mach 4 Universal HRP Polymer Kit With DAB (2013-11-20) ",
+    "recall class": "Type III",
     "last updated": "2014-01-06"
    },
    "status": "pass",
@@ -104,10 +104,10 @@
   },
   {
    "source": "Health Canada",
-   "ref": "60793",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/neisseria-meningitidis-poly-2018-02-28",
+   "ref": "60792",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/fp-sleepstyle-cpap-device-2018-03-14",
    "copy": {
-    "title": "  Neisseria meningitidis Poly A-D (2018-02-28) ",
+    "title": "  F&P SleepStyle CPAP Device (2018-03-14) ",
     "recall class": "Type III",
     "last updated": "2018-04-03"
    },
@@ -116,11 +116,11 @@
   },
   {
    "source": "Health Canada",
-   "ref": "44529",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/hem-o-lok-automatic-ligating-clip-applier-clips-endoscopic-weck-auto-endo5-automatic",
+   "ref": "44515",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/30-t-and-15hd-small-extremity-wrist-coil-2019-10-16",
    "copy": {
-    "title": "  Hem-o-lok Automatic Ligating Clip Applier (With Clips) - Endoscopic & Weck Auto Endo5 Automatic Hem-o-lok Clip Applier (2019-10-07) ",
-    "recall class": "Type II",
+    "title": "  3.0 T and 1.5HD Small Extremity Wrist Coil (2019-10-16) ",
+    "recall class": "Type III",
     "last updated": "2019-11-01"
    },
    "status": "pass",
@@ -128,11 +128,11 @@
   },
   {
    "source": "Health Canada",
-   "ref": "55599",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/zero-gravity-suspended-radiation-protection-system",
+   "ref": "55595",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/checkcell",
    "copy": {
-    "title": "  ZERO-GRAVITY SUSPENDED RADIATION PROTECTION SYSTEM ",
-    "recall class": "Type II",
+    "title": "  Checkcell ",
+    "recall class": "Type III",
     "last updated": "2016-09-15"
    },
    "status": "pass",
@@ -200,95 +200,95 @@
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/rampe-de-robinet-pour-ligne-de-perfusion-unifold-rampes-de-2-a-6-robinets-3-voies-asept-inmed",
-   "url": "https://ansm.sante.fr/informations-de-securite/rampe-de-robinet-pour-ligne-de-perfusion-unifold-rampes-de-2-a-6-robinets-3-voies-asept-inmed",
+   "ref": "/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics",
+   "url": "https://ansm.sante.fr/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics",
    "copy": {
-    "title": "Rampe de robinet pour ligne de perfusion Uni'Fold - Rampes de 2 à 6 robinets 3 voies - Asept Inmed",
-    "date": "2019-10-30",
-    "reference": "/informations-de-securite/rampe-de-robinet-pour-ligne-de-perfusion-unifold-rampes-de-2-a-6-robinets-3-voies-asept-inmed"
+    "title": "Automate - Analyseur Atellica CH 930 - Siemens Healthcare Diagnostics",
+    "date": "2019-10-31",
+    "reference": "/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2601856",
-   "url": "https://ansm.sante.fr/informations-de-securite/garrot-electro-pneumatique-auto-regule-zimmer-tourniquet-systems-zimmer-biomet",
+   "ref": "R2604736",
+   "url": "https://ansm.sante.fr/informations-de-securite/hematologie-reactifs-immulite-2000-epo-immulite-2000-epo-control-module-siemens-healthcare-diagnostics",
    "copy": {
-    "title": "Garrot électro-pneumatique auto-régulé – Zimmer Tourniquet Systems – Zimmer Biomet",
-    "date": "2026-02-19",
-    "reference": "R2601856"
+    "title": "Hématologie – Réactifs Immulite 2000 EPO & Immulite 2000 EPO Control Module – Siemens Healthcare Diagnostics",
+    "date": "2026-02-20",
+    "reference": "R2604736"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/automates-aptio-automation-system-flexlab-automation-inpeco-s-a",
-   "url": "https://ansm.sante.fr/informations-de-securite/automates-aptio-automation-system-flexlab-automation-inpeco-s-a",
+   "ref": "/informations-de-securite/reactifs-dimension-vista-lipase-lipl-flex-dimension-lipase-lipl-flex-siemens-healthcare-diagnostics-rappel",
+   "url": "https://ansm.sante.fr/informations-de-securite/reactifs-dimension-vista-lipase-lipl-flex-dimension-lipase-lipl-flex-siemens-healthcare-diagnostics-rappel",
    "copy": {
-    "title": "Automates Aptio Automation System & FLEXLAB Automation - Inpeco S.A.",
-    "date": "2018-10-09",
-    "reference": "/informations-de-securite/automates-aptio-automation-system-flexlab-automation-inpeco-s-a"
+    "title": "Réactifs - Dimension Vista Lipase (LIPL) Flex, Dimension Lipase (LIPL) Flex - Siemens Healthcare Diagnostics - Rappel",
+    "date": "2018-10-10",
+    "reference": "/informations-de-securite/reactifs-dimension-vista-lipase-lipl-flex-dimension-lipase-lipl-flex-siemens-healthcare-diagnostics-rappel"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/set-pigtail-neonatal-pour-nephrostomie-percutanee-et-set-dendoprothese-pediatrique-pour-nephrostomie-cook",
-   "url": "https://ansm.sante.fr/informations-de-securite/set-pigtail-neonatal-pour-nephrostomie-percutanee-et-set-dendoprothese-pediatrique-pour-nephrostomie-cook",
+   "ref": "/informations-de-securite/appareil-de-radiologie-fixe-uroskop-omnia-max-siemens-healthcare",
+   "url": "https://ansm.sante.fr/informations-de-securite/appareil-de-radiologie-fixe-uroskop-omnia-max-siemens-healthcare",
    "copy": {
-    "title": "Set pigtail néonatal pour néphrostomie percutanée et Set d'endoprothèse pédiatrique pour néphrostomie – Cook",
-    "date": "2020-09-16",
-    "reference": "/informations-de-securite/set-pigtail-neonatal-pour-nephrostomie-percutanee-et-set-dendoprothese-pediatrique-pour-nephrostomie-cook"
+    "title": "Appareil de radiologie fixe -Uroskop Omnia Max - Siemens Healthcare",
+    "date": "2020-09-17",
+    "reference": "/informations-de-securite/appareil-de-radiologie-fixe-uroskop-omnia-max-siemens-healthcare"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/desinfectant-dentasept-sh-pro-wipes-klionion-lingettes-sans-alcool-dmd",
-   "url": "https://ansm.sante.fr/informations-de-securite/desinfectant-dentasept-sh-pro-wipes-klionion-lingettes-sans-alcool-dmd",
+   "ref": "/informations-de-securite/portoirs-autostainer-slide-racks-dako-agilent",
+   "url": "https://ansm.sante.fr/informations-de-securite/portoirs-autostainer-slide-racks-dako-agilent",
    "copy": {
-    "title": "Désinfectant - Dentasept SH Pro Wipes, Klionion Lingettes sans alcool - DMD",
+    "title": "Portoirs Autostainer Slide Racks - Dako Agilent",
     "date": "2019-01-28",
-    "reference": "/informations-de-securite/desinfectant-dentasept-sh-pro-wipes-klionion-lingettes-sans-alcool-dmd"
+    "reference": "/informations-de-securite/portoirs-autostainer-slide-racks-dako-agilent"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20250827_02",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250827_02/documents/2",
+   "ref": "Vk_20250818_43",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250818_43/documents/0",
    "copy": {
-    "manufacturer": "LeMaitre Vascular, Inc",
-    "device": "Artegraft Collagen Vascular Graft",
-    "date": "2025-08-28"
+    "manufacturer": "Stryker Instruments",
+    "device": "Color Cuff® Sterile Disposable Tourniquet Cuffs",
+    "date": "2025-09-01"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20180720_21",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180720_21/documents/0",
+   "ref": "Vk_20180718_01",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180718_01/documents/1",
    "copy": {
-    "manufacturer": "Gebr. Gloor AG",
-    "device": "SWISS optio terminal unit AGSS",
-    "date": "2018-07-24"
+    "manufacturer": "Mikrogen GmbH",
+    "device": "recomWell Borrelia IgM",
+    "date": "2018-07-25"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20220408_16",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20220408_16/documents/0",
+   "ref": "Vk_20220414_01",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20220414_01/documents/1",
    "copy": {
-    "manufacturer": "Radiometer Medical ApS",
-    "device": "PICO50 Arterial Blood Sampler",
+    "manufacturer": "Waters Corporation",
+    "device": "Xevo TQ-S; Xevo TQD; Xevo TQ-S Micro; Xevo TQ-XS; NeoLynx; IonLynx",
     "date": "2022-04-20"
    },
    "status": "pass",
@@ -296,23 +296,23 @@
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20240205_05",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20240205_05/documents/2",
+   "ref": "Vk_20240207_20",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20240207_20/documents/1",
    "copy": {
-    "manufacturer": "Medos International SARL",
-    "device": "Cerebase Guide Sheath",
-    "date": "2024-02-12"
+    "manufacturer": "DH Healthcare GmbH",
+    "device": "ORBIS Medication 3.x",
+    "date": "2024-02-13"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20140416_07",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20140416_07/documents/6",
+   "ref": "Vk_20140708_04",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20140708_04/documents/3",
    "copy": {
-    "manufacturer": "Synthes GmbH   ",
-    "device": "Synthes Trauma External Fixation System",
+    "manufacturer": "Spacelabs Healthcare",
+    "device": "Qube Compact Monitor",
     "date": "2014-07-14"
    },
    "status": "pass",
@@ -320,9 +320,9 @@
   }
  ],
  "data_versions": {
-  "canada_devices.json": "2026-12-12 19:45 UTC",
+  "canada_devices.json": "2026-12-16 15:27 UTC",
   "mhra_fsn.json": "2026-12-16 00:28 UTC",
-  "ansm.json": "2026-12-16 00:28 UTC",
-  "swissmedic.json": "2026-12-16 00:28 UTC"
+  "ansm.json": "2026-12-16 15:27 UTC",
+  "swissmedic.json": "2026-12-16 15:27 UTC"
  }
 }
