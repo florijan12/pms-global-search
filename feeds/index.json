@@ -1,13 +1,13 @@
 {
- "built": "2026-12-16 15:28 UTC",
+ "built": "2026-12-17 11:02 UTC",
  "errors": [],
  "feeds": [
   {
    "slug": "all",
    "title": "PMS Global Search: all new safety notices (30 days)",
    "url": "https://florijan12.github.io/pms-global-search/feeds/all.xml",
-   "items": 296,
-   "newest": "2026-12-16"
+   "items": 295,
+   "newest": "2026-12-17"
   },
   {
    "slug": "fda-recalls",
@@ -42,14 +42,14 @@
    "title": "PMS Global Search: ANSM (France) device safety information",
    "url": "https://florijan12.github.io/pms-global-search/feeds/ansm.xml",
    "items": 100,
-   "newest": "2026-12-16"
+   "newest": "2026-12-17"
   },
   {
    "slug": "swissmedic",
    "title": "PMS Global Search: Swissmedic field safety corrective actions",
    "url": "https://florijan12.github.io/pms-global-search/feeds/swissmedic.xml",
    "items": 100,
-   "newest": "2026-12-16"
+   "newest": "2026-12-17"
   },
   {
    "slug": "watch-hemosphere",

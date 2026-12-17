@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-16 15:27 UTC",
- "commit": "1bdf397b7a1e",
+ "run_at": "2026-12-17 11:01 UTC",
+ "commit": "1ae9a88d581e",
  "sample_size": 5,
  "failed": 0,
  "checks": [
@@ -39,7 +39,7 @@
   {
    "source": "ANSM (France)",
    "check": "currency",
-   "expected": "19 device notice(s) on page 1",
+   "expected": "18 device notice(s) on page 1",
    "actual": "0 missing, 0 different",
    "status": "pass",
    "detail": "newest ANSM page vs the copy"
@@ -47,8 +47,8 @@
   {
    "source": "Swissmedic",
    "check": "completeness",
-   "expected": 11211,
-   "actual": 11211,
+   "expected": 11213,
+   "actual": 11213,
    "status": "pass",
    "detail": "publications reported by the Swissmedic list vs records in the copy"
   },
@@ -72,7 +72,7 @@
    "source": "MHRA alerts",
    "check": "live query",
    "expected": "> 0",
-   "actual": 1483,
+   "actual": 1484,
    "status": "pass",
    "detail": "searched live by the page through the GOV.UK search API"
   }
@@ -80,240 +80,240 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "64425",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/vitros-xt-systems",
+   "ref": "59132",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/expansure-transseptal-dilation-system-2019-05-12",
    "copy": {
-    "title": "Vitros Xt Systems",
+    "title": "  ExpanSure Transseptal Dilation System (2019-05-12) ",
+    "recall class": "Type I",
+    "last updated": "2019-05-22"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "48315",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/cobas-taqman-mtb-test",
+   "copy": {
+    "title": "  Cobas Taqman MTB Test ",
     "recall class": "Type II",
-    "last updated": "2022-08-02"
+    "last updated": "2012-12-11"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "50984",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/mach-4-universal-hrp-polymer-kit-dab-2013-11-20",
+   "ref": "82972",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/blueprintr",
    "copy": {
-    "title": "  Mach 4 Universal HRP Polymer Kit With DAB (2013-11-20) ",
-    "recall class": "Type III",
-    "last updated": "2014-01-06"
+    "title": "Blueprint®",
+    "recall class": "Type II",
+    "last updated": "2026-11-18"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "60792",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/fp-sleepstyle-cpap-device-2018-03-14",
+   "ref": "56217",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/dyonics-sagittal-saw-blade",
    "copy": {
-    "title": "  F&P SleepStyle CPAP Device (2018-03-14) ",
-    "recall class": "Type III",
-    "last updated": "2018-04-03"
+    "title": "  Dyonics Sagittal Saw Blade ",
+    "recall class": "Type II",
+    "last updated": "2017-02-28"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "44515",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/30-t-and-15hd-small-extremity-wrist-coil-2019-10-16",
+   "ref": "55691",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-micro-therapeutics-inc-catheters-and-devices-2016-10-18",
    "copy": {
-    "title": "  3.0 T and 1.5HD Small Extremity Wrist Coil (2019-10-16) ",
-    "recall class": "Type III",
-    "last updated": "2019-11-01"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "55595",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/checkcell",
-   "copy": {
-    "title": "  Checkcell ",
-    "recall class": "Type III",
-    "last updated": "2016-09-15"
+    "title": "  Various Micro Therapeutics Inc. catheters and devices (2016-10-18) ",
+    "recall class": "Type I",
+    "last updated": "2016-11-07"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "27512180",
-   "url": "https://mhra-gov.filecamp.com/s/d/qOLY9UA4po3wLZqh",
+   "ref": "5354195",
+   "url": "https://mhra-gov.filecamp.com/s/d/qZSKs24PVV2vs5Sa",
    "copy": {
-    "manufacturer": "Baxter",
-    "device": "EVO IQ Syringe Pump",
-    "MHRA reference": "27512180"
+    "manufacturer": "Alcon Eye Care",
+    "device": "Phaco tips",
+    "MHRA reference": "5354195"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2015/010/029/601/004",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-26-to-30-october-2015",
+   "ref": "2016/008/025/291/021",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-31-october-4-november-2016",
    "copy": {
-    "manufacturer": "Thermofisher Scientific",
-    "device": "Oxoid antimicrobial susceptibility testing disc CN10 gentamicin",
-    "MHRA reference": "2015/010/029/601/004"
+    "manufacturer": "Stryker",
+    "device": "Cup Positioner / Impactor Handle Assembly",
+    "MHRA reference": "2016/008/025/291/021"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "29529909",
-   "url": "https://mhra-gov.filecamp.com/s/d/Gecw5G3jEAPT57bu",
+   "ref": "2022/004/021/291/007",
+   "url": "https://mhra-gov.filecamp.com/s/nZjZ06dUoHm4GuHH/d",
    "copy": {
-    "manufacturer": "Arrow International",
-    "device": "FiberOptix Ultra 8 IAB Ultra 8 IAB UltraFlex IAB",
-    "MHRA reference": "29529909"
+    "manufacturer": "BD",
+    "device": "BD BodyComm software",
+    "MHRA reference": "2022/004/021/291/007"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2021/005/012/487/011",
-   "url": "https://mhra-gov.filecamp.com/s/YMtvJrYFA90EkwJH/d",
+   "ref": "2017/004/020/701/007",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-22-26-may-2017",
    "copy": {
-    "manufacturer": "Getinge MX-8224",
-    "device": "SoKINOX, SERViNO",
-    "MHRA reference": "2021/005/012/487/011"
+    "manufacturer": "SHENZHEN MINDRAY BIO-MEDICAL ELECTRONICS",
+    "device": "Beneview T1 Patient Monitor",
+    "MHRA reference": "2017/004/020/701/007"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2018/010/008/601/003",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-8-october-to-12-october",
+   "ref": "40133174 2026/006/023/601/070",
+   "url": "https://mhra-gov.filecamp.com/s/d/kNOU5UN6lkbN1BJW",
    "copy": {
-    "manufacturer": "Siemens",
-    "device": "Dimension Integrated Chemistry Systems",
-    "MHRA reference": "2018/010/008/601/003"
+    "manufacturer": "Resmed",
+    "device": "Astral 100, Astral 150",
+    "MHRA reference": "40133174 2026/006/023/601/070"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics",
-   "url": "https://ansm.sante.fr/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics",
+   "ref": "R2305197",
+   "url": "https://ansm.sante.fr/informations-de-securite/prothese-de-genou-femoro-tibiale-orthopedie-prothese-link-sled-waldemar-link",
    "copy": {
-    "title": "Automate - Analyseur Atellica CH 930 - Siemens Healthcare Diagnostics",
-    "date": "2019-10-31",
-    "reference": "/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics"
+    "title": "Prothèse de genou fémoro-tibiale (orthopédie) – Prothèse Link Sled – Waldemar Link",
+    "date": "2023-03-08",
+    "reference": "R2305197"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2604736",
-   "url": "https://ansm.sante.fr/informations-de-securite/hematologie-reactifs-immulite-2000-epo-immulite-2000-epo-control-module-siemens-healthcare-diagnostics",
+   "ref": "R2210731",
+   "url": "https://ansm.sante.fr/informations-de-securite/reactif-ocpm03-hcg-cisbio-bioassays",
    "copy": {
-    "title": "Hématologie – Réactifs Immulite 2000 EPO & Immulite 2000 EPO Control Module – Siemens Healthcare Diagnostics",
-    "date": "2026-02-20",
-    "reference": "R2604736"
+    "title": "Réactif OCPM03-HCG - CisBio Bioassays",
+    "date": "2022-04-15",
+    "reference": "R2210731"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/reactifs-dimension-vista-lipase-lipl-flex-dimension-lipase-lipl-flex-siemens-healthcare-diagnostics-rappel",
-   "url": "https://ansm.sante.fr/informations-de-securite/reactifs-dimension-vista-lipase-lipl-flex-dimension-lipase-lipl-flex-siemens-healthcare-diagnostics-rappel",
+   "ref": "/informations-de-securite/virologie-reactif-alinity-i-hbsag-abbott",
+   "url": "https://ansm.sante.fr/informations-de-securite/virologie-reactif-alinity-i-hbsag-abbott",
    "copy": {
-    "title": "Réactifs - Dimension Vista Lipase (LIPL) Flex, Dimension Lipase (LIPL) Flex - Siemens Healthcare Diagnostics - Rappel",
-    "date": "2018-10-10",
-    "reference": "/informations-de-securite/reactifs-dimension-vista-lipase-lipl-flex-dimension-lipase-lipl-flex-siemens-healthcare-diagnostics-rappel"
+    "title": "Virologie - Réactif Alinity i HBsAg - Abbott",
+    "date": "2023-12-29",
+    "reference": "/informations-de-securite/virologie-reactif-alinity-i-hbsag-abbott"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/appareil-de-radiologie-fixe-uroskop-omnia-max-siemens-healthcare",
-   "url": "https://ansm.sante.fr/informations-de-securite/appareil-de-radiologie-fixe-uroskop-omnia-max-siemens-healthcare",
+   "ref": "/informations-de-securite/chirurgie-du-rachis-cintreuse-de-tige-everest-k2m-distributeur-stryker",
+   "url": "https://ansm.sante.fr/informations-de-securite/chirurgie-du-rachis-cintreuse-de-tige-everest-k2m-distributeur-stryker",
    "copy": {
-    "title": "Appareil de radiologie fixe -Uroskop Omnia Max - Siemens Healthcare",
-    "date": "2020-09-17",
-    "reference": "/informations-de-securite/appareil-de-radiologie-fixe-uroskop-omnia-max-siemens-healthcare"
+    "title": "Chirurgie du rachis - Cintreuse de tige Everest - K2M (distributeur Stryker)",
+    "date": "2020-10-30",
+    "reference": "/informations-de-securite/chirurgie-du-rachis-cintreuse-de-tige-everest-k2m-distributeur-stryker"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/portoirs-autostainer-slide-racks-dako-agilent",
-   "url": "https://ansm.sante.fr/informations-de-securite/portoirs-autostainer-slide-racks-dako-agilent",
+   "ref": "/informations-de-securite/appareil-de-radiologie-interventionnelle-systeme-azurion-avec-statif-flexarm-philips",
+   "url": "https://ansm.sante.fr/informations-de-securite/appareil-de-radiologie-interventionnelle-systeme-azurion-avec-statif-flexarm-philips",
    "copy": {
-    "title": "Portoirs Autostainer Slide Racks - Dako Agilent",
-    "date": "2019-01-28",
-    "reference": "/informations-de-securite/portoirs-autostainer-slide-racks-dako-agilent"
+    "title": "Appareil de radiologie interventionnelle – Système Azurion avec statif FlexArm – Philips",
+    "date": "2024-08-29",
+    "reference": "/informations-de-securite/appareil-de-radiologie-interventionnelle-systeme-azurion-avec-statif-flexarm-philips"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20250818_43",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250818_43/documents/0",
+   "ref": "Vk_20070724_07",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20070724_07/documents/0",
    "copy": {
-    "manufacturer": "Stryker Instruments",
-    "device": "Color Cuff® Sterile Disposable Tourniquet Cuffs",
-    "date": "2025-09-01"
+    "manufacturer": "Bausch & Lomb Inc.",
+    "device": "ReNu Multi-Purpose Solution",
+    "date": "2007-08-21"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20180718_01",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180718_01/documents/1",
+   "ref": "Vk_20210409_06",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210409_06/documents/1",
    "copy": {
-    "manufacturer": "Mikrogen GmbH",
-    "device": "recomWell Borrelia IgM",
-    "date": "2018-07-25"
+    "manufacturer": "Clinical Laserthermia Systems AB",
+    "device": "TRANBERG",
+    "date": "2021-04-13"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20220414_01",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20220414_01/documents/1",
+   "ref": "Vk_20080201_01",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20080201_01/documents/0",
    "copy": {
-    "manufacturer": "Waters Corporation",
-    "device": "Xevo TQ-S; Xevo TQD; Xevo TQ-S Micro; Xevo TQ-XS; NeoLynx; IonLynx",
-    "date": "2022-04-20"
+    "manufacturer": "Institut Straumann AG",
+    "device": "NC Closure Screw",
+    "date": "2008-03-03"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20240207_20",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20240207_20/documents/1",
+   "ref": "Vk_20230731_21",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20230731_21/documents/3",
    "copy": {
-    "manufacturer": "DH Healthcare GmbH",
-    "device": "ORBIS Medication 3.x",
-    "date": "2024-02-13"
+    "manufacturer": "Ethicon Endo-Surgery, LLC",
+    "device": "PDS Plus Antibacterial Suture",
+    "date": "2023-08-03"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20140708_04",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20140708_04/documents/3",
+   "ref": "Vk_20170802_04",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20170802_04/documents/0",
    "copy": {
-    "manufacturer": "Spacelabs Healthcare",
-    "device": "Qube Compact Monitor",
-    "date": "2014-07-14"
+    "manufacturer": "OSCOR Inc.<br-> : additional product names",
+    "device": "ATAR EXTENSION CABLES; Wiederverwendbares Adapterkabel für den Externen Pulsgeber (EPG) (Distributor Medtronic); Wiederverwendbares EPG Adapterkabel (verpackt mit dem Medtronic 5391 EPG) (Distributor Medtronic); Einweg EPG Adapterkabel (Distributor Medtronic)",
+    "date": "2017-08-14"
    },
    "status": "pass",
    "detail": "FSN document link answers"
@@ -322,7 +322,7 @@
  "data_versions": {
   "canada_devices.json": "2026-12-16 15:27 UTC",
   "mhra_fsn.json": "2026-12-16 00:28 UTC",
-  "ansm.json": "2026-12-16 15:27 UTC",
-  "swissmedic.json": "2026-12-16 15:27 UTC"
+  "ansm.json": "2026-12-17 11:01 UTC",
+  "swissmedic.json": "2026-12-17 11:01 UTC"
  }
 }
