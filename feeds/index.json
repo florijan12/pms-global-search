@@ -1,13 +1,13 @@
 {
- "built": "2026-12-17 11:02 UTC",
+ "built": "2026-12-18 10:38 UTC",
  "errors": [],
  "feeds": [
   {
    "slug": "all",
    "title": "PMS Global Search: all new safety notices (30 days)",
    "url": "https://florijan12.github.io/pms-global-search/feeds/all.xml",
-   "items": 295,
-   "newest": "2026-12-17"
+   "items": 292,
+   "newest": "2026-12-18"
   },
   {
    "slug": "fda-recalls",
@@ -35,28 +35,28 @@
    "title": "PMS Global Search: Health Canada device recalls and alerts",
    "url": "https://florijan12.github.io/pms-global-search/feeds/health-canada.xml",
    "items": 100,
-   "newest": "2026-12-15"
+   "newest": "2026-12-16"
   },
   {
    "slug": "ansm",
    "title": "PMS Global Search: ANSM (France) device safety information",
    "url": "https://florijan12.github.io/pms-global-search/feeds/ansm.xml",
    "items": 100,
-   "newest": "2026-12-17"
+   "newest": "2026-12-18"
   },
   {
    "slug": "swissmedic",
    "title": "PMS Global Search: Swissmedic field safety corrective actions",
    "url": "https://florijan12.github.io/pms-global-search/feeds/swissmedic.xml",
    "items": 100,
-   "newest": "2026-12-17"
+   "newest": "2026-12-18"
   },
   {
    "slug": "watch-hemosphere",
    "title": "PMS watchlist: HemoSphere",
    "url": "https://florijan12.github.io/pms-global-search/feeds/watch-hemosphere.xml",
-   "items": 3,
-   "newest": "2026-09-30",
+   "items": 4,
+   "newest": "2026-12-17",
    "watch": true,
    "query": "HemoSphere",
    "scope": "any"
