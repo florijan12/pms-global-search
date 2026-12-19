@@ -1,14 +1,14 @@
 {
- "run_at": "2026-12-18 10:38 UTC",
- "commit": "ac957c4bc9d4",
+ "run_at": "2026-12-19 10:08 UTC",
+ "commit": "80fbc5be2ed2",
  "sample_size": 5,
  "failed": 0,
  "checks": [
   {
    "source": "Health Canada",
    "check": "completeness",
-   "expected": 9105,
-   "actual": 9105,
+   "expected": 9106,
+   "actual": 9106,
    "status": "pass",
    "detail": "medical-device notices in the live open data file vs the copy"
   },
@@ -72,7 +72,7 @@
    "source": "MHRA alerts",
    "check": "live query",
    "expected": "> 0",
-   "actual": 1485,
+   "actual": 1486,
    "status": "pass",
    "detail": "searched live by the page through the GOV.UK search API"
   }
@@ -80,249 +80,249 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "57901",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/all-presource-kits-supplied-zhende-distributed-cardinal-health-2017-11-13",
+   "ref": "77549",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/vantage-gastroscopes-and-colonoscopes",
    "copy": {
-    "title": "  All Presource Kits Supplied by Zhende, Distributed by Cardinal Health (2017-11-13) ",
+    "title": "Vantage Gastroscopes and Colonoscopes",
     "recall class": "Type II",
-    "last updated": "2017-12-14"
+    "last updated": "2025-07-16"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "55197",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/roadrunner-uniglide-hydrophilic-wire-guide-2016-06-28",
+   "ref": "51006",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/cusa-excel-plus-system-nosecones-2013-12-06",
    "copy": {
-    "title": "  ROADRUNNER UNIGLIDE HYDROPHILIC WIRE GUIDE (2016-06-28) ",
-    "recall class": "Type I",
-    "last updated": "2016-07-06"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "44441",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/arterial-needles",
-   "copy": {
-    "title": "  Arterial Needles ",
+    "title": "  CUSA Excel Plus System Nosecones (2013-12-06) ",
     "recall class": "Type II",
-    "last updated": "2017-06-13"
+    "last updated": "2014-01-13"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "75349",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/airlife-adult-manual-resuscitator",
+   "ref": "51705",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/versant-hcv-genotype-20-kit-lipa-2014-07-09",
    "copy": {
-    "title": "Airlife Adult Manual Resuscitator",
-    "recall class": "Type I",
-    "last updated": "2024-04-05"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "57514",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/thrombotype-1-2017-09-21",
-   "copy": {
-    "title": "  THROMBOTYPE 1 (2017-09-21) ",
+    "title": "  Versant HCV Genotype 2.0 Kit (LIPA) (2014-07-09) ",
     "recall class": "Type III",
-    "last updated": "2017-10-20"
+    "last updated": "2014-07-22"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "60021",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/thermacare-back-pain-therapy-heatwraps-2019-04-29",
+   "copy": {
+    "title": "  ThermaCare Back Pain Therapy HeatWraps (2019-04-29) ",
+    "recall class": "Type II",
+    "last updated": "2019-08-09"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "44455",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/cobas-it-middleware-0",
+   "copy": {
+    "title": "  Cobas IT Middleware ",
+    "recall class": "Type III",
+    "last updated": "2017-03-10"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2017/011/013/291/001",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-20-to-24-november-2017",
+   "ref": "38004672 2025/012/003/601/036",
+   "url": "https://mhra-gov.filecamp.com/s/d/Fxci6PtyNUBI8Amk",
    "copy": {
-    "manufacturer": "Vascutek",
-    "device": "Anaconda™ Longer Leg Iliac Stent Graft System",
-    "MHRA reference": "2017/011/013/291/001"
+    "manufacturer": "Limacorporate",
+    "device": "ArTT - Trial Phantom Buttress",
+    "MHRA reference": "38004672 2025/012/003/601/036"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2019/007/001/487/001",
-   "url": "https://mhra-gov.filecamp.com/s/7Q7LVNtBouzPgtOX/d/pMMhTQaTYOEWo6d8",
+   "ref": "5457782",
+   "url": "https://mhra-gov.filecamp.com/s/d/tAIKW2TOj6bxQw2m",
    "copy": {
-    "manufacturer": "Grace Medical",
-    "device": "Cartilage Microtome System",
-    "MHRA reference": "2019/007/001/487/001"
+    "manufacturer": "Siemens Healthineers",
+    "device": "Symbia Pro.specta",
+    "MHRA reference": "5457782"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "40441036 2024/011/012/601/069",
-   "url": "https://mhra-gov.filecamp.com/s/d/FxJSHnwhdSUtDuyZ",
+   "ref": "41343048 2026/010/030/601/158 - Syva EMIT II Plus Barbiturate Assay",
+   "url": "https://mhra-gov.filecamp.com/s/d/geuxA0hUIWBHKFXu",
    "copy": {
-    "manufacturer": "Philips",
-    "device": "Allura Xper - UPDATE",
-    "MHRA reference": "40441036 2024/011/012/601/069"
+    "manufacturer": "Siemens",
+    "device": "Atellica CH Analyzer, Attellica CI Analyzer: Dimension Clinical Chemistry System: Syva EMIT II Plus Barbiturate Assay",
+    "MHRA reference": "41343048 2026/010/030/601/158 - Syva EMIT II Plus Barbiturate Assay"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2022/001/021/701/103",
-   "url": "https://mhra-gov.filecamp.com/s/fskaPciNVNtCjsm2/d",
+   "ref": "2015/003/027/701/001",
+   "url": "https://mhra.filecamp.com/public/file/28ip-8b5lbpno",
    "copy": {
-    "manufacturer": "Regal",
-    "device": "Lotus Adaptor",
-    "MHRA reference": "2022/001/021/701/103"
+    "manufacturer": "AcuFocus",
+    "device": "KAMRA corneal inlay",
+    "MHRA reference": "2015/003/027/701/001"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2016/002/004/292/002",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-1-to-5-january",
+   "ref": "2016/005/023/701/013",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-23-27-may-2016",
    "copy": {
-    "manufacturer": "Abbott",
-    "device": "MitraClip Clip Delivery System MSK02ST, containing CDS02ST Clip Delivery System and SGC01ST Steerable Guide Catheter",
-    "MHRA reference": "2016/002/004/292/002"
+    "manufacturer": "Roche",
+    "device": "Vancomycin: products see below under “Accessories”",
+    "MHRA reference": "2016/005/023/701/013"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/detecteur-de-niveau-des-solutions-communes-alinity-ci-kit-daccessoires-pour-alinity-i-et-kit-daccessoires-ndeg2-pour-alinity-c-abbott",
-   "url": "https://ansm.sante.fr/informations-de-securite/detecteur-de-niveau-des-solutions-communes-alinity-ci-kit-daccessoires-pour-alinity-i-et-kit-daccessoires-ndeg2-pour-alinity-c-abbott",
+   "ref": "/informations-de-securite/imagerie-sp4s-sp4s-option-at-sp4s-option-ap-stephanix",
+   "url": "https://ansm.sante.fr/informations-de-securite/imagerie-sp4s-sp4s-option-at-sp4s-option-ap-stephanix",
    "copy": {
-    "title": "Détecteur de niveau des solutions communes Alinity ci, Kit d’accessoires pour Alinity i et Kit d’accessoires n°2 pour Alinity c- Abbott",
-    "date": "2019-10-01",
-    "reference": "/informations-de-securite/detecteur-de-niveau-des-solutions-communes-alinity-ci-kit-daccessoires-pour-alinity-i-et-kit-daccessoires-ndeg2-pour-alinity-c-abbott"
+    "title": "Imagerie - SP4S, SP4S option AT, SP4S option AP - Stephanix",
+    "date": "2018-10-16",
+    "reference": "/informations-de-securite/imagerie-sp4s-sp4s-option-at-sp4s-option-ap-stephanix"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2509938",
-   "url": "https://ansm.sante.fr/informations-de-securite/autoimmunite-reactif-elia-dfs70-well-phadia-ab",
+   "ref": "/informations-de-securite/defibrillateur-externe-reanibex800-bexen-cardio-osatu-s-coop",
+   "url": "https://ansm.sante.fr/informations-de-securite/defibrillateur-externe-reanibex800-bexen-cardio-osatu-s-coop",
    "copy": {
-    "title": "Autoimmunité – Réactif EliA DFS70 Well – Phadia AB",
-    "date": "2025-04-16",
-    "reference": "R2509938"
+    "title": "Défibrillateur externe - Reanibex800/Bexen Cardio - OSATU S. Coop",
+    "date": "2019-03-13",
+    "reference": "/informations-de-securite/defibrillateur-externe-reanibex800-bexen-cardio-osatu-s-coop"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2308044",
-   "url": "https://ansm.sante.fr/informations-de-securite/flacon-de-redon-et-kolner-drainage-pfm-medical-mepro",
+   "ref": "/informations-de-securite/set-de-tuyau-tem-richard-wolf-gmbh",
+   "url": "https://ansm.sante.fr/informations-de-securite/set-de-tuyau-tem-richard-wolf-gmbh",
    "copy": {
-    "title": "Flacon de Redon et Kölner Drainage – PFM Medical Mepro",
-    "date": "2023-04-05",
-    "reference": "R2308044"
+    "title": "Set de tuyau TEM - Richard Wolf GmbH",
+    "date": "2020-06-29",
+    "reference": "/informations-de-securite/set-de-tuyau-tem-richard-wolf-gmbh"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/mobile-de-radiologie-mobilediagnost-wdr-philips",
-   "url": "https://ansm.sante.fr/informations-de-securite/mobile-de-radiologie-mobilediagnost-wdr-philips",
+   "ref": "R2213498",
+   "url": "https://ansm.sante.fr/informations-de-securite/reactif-taqpath-covid-19-ce-ivd-rt-pcr-kit-logiciel-taqpath-covid-19-interpretive-software-life-technologies-corporation-thermo-fisher-scientific",
    "copy": {
-    "title": "Mobile de radiologie - MobileDiagnost wDR - Philips",
-    "date": "2019-05-09",
-    "reference": "/informations-de-securite/mobile-de-radiologie-mobilediagnost-wdr-philips"
+    "title": "Réactif TaqPath Covid-19 CE-IVD RT-PCR Kit & logiciel TaqPath Covid-19 Interpretive Software - Life Technologies Corporation Thermo Fisher Scientific",
+    "date": "2022-05-17",
+    "reference": "R2213498"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/desinfectant-pour-ste-endoscopie-dynacide-pa-christeyns-france",
-   "url": "https://ansm.sante.fr/informations-de-securite/desinfectant-pour-ste-endoscopie-dynacide-pa-christeyns-france",
+   "ref": "R2632135",
+   "url": "https://ansm.sante.fr/informations-de-securite/systeme-de-fixation-de-ligamentoplastie-orthopedie-ancre-filetee-fixit-pre-montee-sur-tournevis-ancre-compositcp-avec-deux-sutures-s-b-m",
    "copy": {
-    "title": "Désinfectant pour STE/Endoscopie - Dynacide PA - Christeyns France",
-    "date": "2019-10-07",
-    "reference": "/informations-de-securite/desinfectant-pour-ste-endoscopie-dynacide-pa-christeyns-france"
+    "title": "Système de fixation de ligamentoplastie (orthopédie) – Ancre filetée Fixit pré-montée sur tournevis + ancre ComposiTCP avec deux sutures – S.B.M.",
+    "date": "2026-11-05",
+    "reference": "R2632135"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20130523_05",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20130523_05/documents/6",
+   "ref": "Vk_20171221_07",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20171221_07/documents/2",
    "copy": {
-    "manufacturer": "Terumo BCT, Inc.  ",
-    "device": "Trima Accel System",
-    "date": "2013-10-21"
+    "manufacturer": "Siemens Healthcare Diagnostics Products Limited",
+    "device": "IMMULITE®/IMMULITE® 1000/IMMULITE® 2000/IMMULITE® 2000 XPi Assays",
+    "date": "2017-12-27"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20200313_08",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20200313_08/documents/3",
+   "ref": "Vk_20190305_22",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20190305_22/documents/3",
    "copy": {
-    "manufacturer": "Servona GmbH",
-    "device": "Servona Silberkanüle",
-    "date": "2020-03-17"
+    "manufacturer": "PARI GmbH",
+    "device": "PARI LC SPRINT Tracheo",
+    "date": "2019-03-15"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20180314_04",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180314_04/documents/0",
+   "ref": "Vk_20181029_05",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20181029_05/documents/3",
    "copy": {
-    "manufacturer": "Implant Direct Sybron Manufacturing LLC",
-    "device": "Spectra-System/Legacy Guided Surgery Handle Kit",
-    "date": "2018-03-26"
+    "manufacturer": "Linkage Biosciences Inc.",
+    "device": "LinkSeq HLA ABCDRDQA1DQB1/ABCDRDQDP+/SABR/DRDQDP",
+    "date": "2018-10-31"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20141125_24",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20141125_24/documents/3",
+   "ref": "Vk_20141203_08",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20141203_08/documents/1",
    "copy": {
-    "manufacturer": "Carestream Health Inc",
-    "device": "DRX-Revolution Mobile X-Ray System",
-    "date": "2014-12-01"
+    "manufacturer": "Smith & Nephew Orthopaedics AG",
+    "device": "TC-PLUS Tibial Resection Guide proximal",
+    "date": "2014-12-08"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20180709_08",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180709_08/documents/11",
+   "ref": "Vk_20061228_04",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20061228_04/documents/0",
    "copy": {
-    "manufacturer": "ConvaTec Limited",
-    "device": "Suction Catheters; Intermittent Urology Catheters; Sterile Urine Drainage Bags; Gastro-enteral Tubes",
-    "date": "2018-07-20"
+    "manufacturer": "Salvia Lifetec GmbH & Co. KG ",
+    "device": "Centiva/5; Centiva/5 Plus",
+    "date": "2007-01-04"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   }
  ],
  "data_versions": {
-  "canada_devices.json": "2026-12-18 10:38 UTC",
+  "canada_devices.json": "2026-12-19 10:07 UTC",
   "mhra_fsn.json": "2026-12-16 00:28 UTC",
   "ansm.json": "2026-12-18 10:38 UTC",
-  "swissmedic.json": "2026-12-18 10:38 UTC"
+  "swissmedic.json": "2026-12-19 10:08 UTC"
  }
 }

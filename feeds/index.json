@@ -1,12 +1,12 @@
 {
- "built": "2026-12-18 10:38 UTC",
+ "built": "2026-12-19 10:08 UTC",
  "errors": [],
  "feeds": [
   {
    "slug": "all",
    "title": "PMS Global Search: all new safety notices (30 days)",
    "url": "https://florijan12.github.io/pms-global-search/feeds/all.xml",
-   "items": 292,
+   "items": 290,
    "newest": "2026-12-18"
   },
   {
@@ -20,8 +20,8 @@
    "slug": "mhra-alerts",
    "title": "PMS Global Search: MHRA device alerts",
    "url": "https://florijan12.github.io/pms-global-search/feeds/mhra-alerts.xml",
-   "items": 4,
-   "newest": "2026-12-09"
+   "items": 5,
+   "newest": "2026-12-18"
   },
   {
    "slug": "mhra-fsn",
@@ -35,7 +35,7 @@
    "title": "PMS Global Search: Health Canada device recalls and alerts",
    "url": "https://florijan12.github.io/pms-global-search/feeds/health-canada.xml",
    "items": 100,
-   "newest": "2026-12-16"
+   "newest": "2026-12-17"
   },
   {
    "slug": "ansm",
