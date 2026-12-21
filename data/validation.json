@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-20 10:51 UTC",
- "commit": "107fc29eec64",
+ "run_at": "2026-12-21 11:56 UTC",
+ "commit": "e16c08e82830",
  "sample_size": 5,
  "failed": 0,
  "checks": [
@@ -47,8 +47,8 @@
   {
    "source": "Swissmedic",
    "check": "completeness",
-   "expected": 11218,
-   "actual": 11218,
+   "expected": 11221,
+   "actual": 11221,
    "status": "pass",
    "detail": "publications reported by the Swissmedic list vs records in the copy"
   },
@@ -80,240 +80,240 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "50298",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/tomofix-technique-guides-2013-10-22",
+   "ref": "75669",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/axiom-vertix-and-axiom-multix",
    "copy": {
-    "title": "  Tomofix Technique Guides (2013-10-22) ",
-    "recall class": "Type III",
-    "last updated": "2013-11-29"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "74619",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/evis-exera-bronchovideoscopes",
-   "copy": {
-    "title": "EVIS EXERA Bronchovideoscopes",
+    "title": "AXIOM Vertix and AXIOM Multix",
     "recall class": "Type II",
-    "last updated": "2023-11-20"
+    "last updated": "2024-06-14"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "74108",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/hamilton-c1-and-hamilton-t1-ventilators",
+   "ref": "81888",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/mixing-bowl-and-spatula-20-pack",
    "copy": {
-    "title": "Hamilton-C1 and Hamilton-T1 Ventilators",
-    "recall class": "Type I",
-    "last updated": "2023-08-21"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "44409",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/mammomat-inspiration-system-main-unit",
-   "copy": {
-    "title": "  Mammomat Inspiration System - Main Unit ",
-    "recall class": "Type III",
-    "last updated": "2017-02-01"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "77493",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/beacon-tip-torcon-nb-advantage-catheter",
-   "copy": {
-    "title": "Beacon Tip Torcon NB Advantage Catheter",
+    "title": "Mixing Bowl And Spatula, 20- Pack",
     "recall class": "Type II",
-    "last updated": "2025-05-26"
+    "last updated": "2026-04-14"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "73818",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/its4850a-intellivue-telemetry-system-monitor-0",
+   "copy": {
+    "title": "ITS4850A IntelliVue Telemetry System-Monitor",
+    "recall class": "Type II",
+    "last updated": "2023-06-14"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "57288",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/dlp-pressure-display-set-and-antegraderetrograde-stopcock-adapter-2017-06-23",
+   "copy": {
+    "title": "  Dlp Pressure Display Set and Antegrade/Retrograde Stopcock Adapter (2017-06-23) ",
+    "recall class": "Type II",
+    "last updated": "2017-07-18"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "60772",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/biograph-mmr-system-2018-01-26",
+   "copy": {
+    "title": "  Biograph MMR System (2018-01-26) ",
+    "recall class": "Type III",
+    "last updated": "2018-03-23"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2019/004/008/291/005",
-   "url": "https://mhra-gov.filecamp.com/s/X0024rF8NsfRfjXf/d",
+   "ref": "2017/008/024/601/007",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-29-august-to-1-september-2017",
    "copy": {
-    "manufacturer": "A.R.C. Laser",
-    "device": "Wolf with a wavelength of 445nm",
-    "MHRA reference": "2019/004/008/291/005"
+    "manufacturer": "Siemens",
+    "device": "Artis zee biplane and Artis Q biplane",
+    "MHRA reference": "2017/008/024/601/007"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-20-to-24-january-2020",
+   "ref": "36658074 2025/009/005/601/040",
+   "url": "https://mhra-gov.filecamp.com/s/d/N9scqjWjkXe77g4k",
    "copy": {
-    "manufacturer": "Siemens Healthcare Diagnostics",
-    "device": "Atellica CH Reaction Cuvette Segment",
-    "MHRA reference": ""
+    "manufacturer": "Olympus Medical Systems Corporation",
+    "device": "Flexible video bronchoscope, reusable",
+    "MHRA reference": "36658074 2025/009/005/601/040"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2021/002/016/601/004",
-   "url": "https://mhra-gov.filecamp.com/s/iHAa1c5kBKNYoKfL/d",
+   "ref": "2018/008/030/081/005",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-28-to-31-august",
    "copy": {
-    "manufacturer": "Zhejiang Orient Gene Biotech",
-    "device": "Coronavirus Ag Rapid Test Cassette(Swab)",
-    "MHRA reference": "2021/002/016/601/004"
+    "manufacturer": "Covidien",
+    "device": "Covidien EEA™ Circular Stapler with Tri-Staple™ Technology",
+    "MHRA reference": "2018/008/030/081/005"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "31218724",
-   "url": "https://mhra-gov.filecamp.com/s/d/nSj33UCC0GKvm6Aq",
+   "ref": "2018/009/026/701/019",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-24-september-to-28-september",
    "copy": {
-    "manufacturer": "Exmoor",
-    "device": "Aural Ventilation Tubes",
-    "MHRA reference": "31218724"
+    "manufacturer": "Orthofix",
+    "device": "DRILL BITS",
+    "MHRA reference": "2018/009/026/701/019"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2017/006/019/291/032",
-   "url": "https://mhra-gov.filecamp.com/s/rzdP07XIGf6CrIFR/d",
+   "ref": "2019/002/008/487/033",
+   "url": "https://mhra-gov.filecamp.com/s/D2ZJCVZBJrp1vYTc/d",
    "copy": {
-    "manufacturer": "Gambro",
-    "device": "AK 98, 230V, Efficient; AK 98,230V, Bio Version; AK 98,115V, Bio Version; AK 98,230V, Self-Care; AK 98,115V, Self-Care",
-    "MHRA reference": "2017/006/019/291/032"
+    "manufacturer": "Cordis",
+    "device": "Cordis Vista Brite and ADROIT Guiding Catheter",
+    "MHRA reference": "2019/002/008/487/033"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/catheter-guide-guider-softiptm-xf-societe-boston-scientific-corporation-rappel",
-   "url": "https://ansm.sante.fr/informations-de-securite/catheter-guide-guider-softiptm-xf-societe-boston-scientific-corporation-rappel",
+   "ref": "/informations-de-securite/dispositif-de-bloc-operatoire-divers-recipients-meditainer-medibowl-mediduo-omni-pac-ekco-gmbh",
+   "url": "https://ansm.sante.fr/informations-de-securite/dispositif-de-bloc-operatoire-divers-recipients-meditainer-medibowl-mediduo-omni-pac-ekco-gmbh",
    "copy": {
-    "title": "Cathéter guide - Guider Softip™ XF – Société Boston Scientific Corporation - Rappel",
-    "date": "2018-01-03",
-    "reference": "/informations-de-securite/catheter-guide-guider-softiptm-xf-societe-boston-scientific-corporation-rappel"
+    "title": "Dispositif de bloc opératoire (divers) - Récipients MediTainer, MediBowl, MEdiDuo - Omni-Pac Ekco GmbH",
+    "date": "2019-10-22",
+    "reference": "/informations-de-securite/dispositif-de-bloc-operatoire-divers-recipients-meditainer-medibowl-mediduo-omni-pac-ekco-gmbh"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/genou-orthopedie-mbt-attune-embases-tibiales-s-depuy",
-   "url": "https://ansm.sante.fr/informations-de-securite/genou-orthopedie-mbt-attune-embases-tibiales-s-depuy",
+   "ref": "/informations-de-securite/catheter-veineux-avec-systeme-de-mise-en-securite-de-laiguille-bd-venflontm-pro-safety-vps-becton-dickinson-infusion-therapy-ab",
+   "url": "https://ansm.sante.fr/informations-de-securite/catheter-veineux-avec-systeme-de-mise-en-securite-de-laiguille-bd-venflontm-pro-safety-vps-becton-dickinson-infusion-therapy-ab",
    "copy": {
-    "title": "Genou (orthopédie) - MBT & Attune Embases Tibiales (S+) - DePuy",
-    "date": "2021-03-16",
-    "reference": "/informations-de-securite/genou-orthopedie-mbt-attune-embases-tibiales-s-depuy"
+    "title": "Cathéter veineux avec système de mise en sécurité de l’aiguille BD Venflon™ Pro Safety (VPS) - Becton Dickinson Infusion Therapy AB",
+    "date": "2021-03-17",
+    "reference": "/informations-de-securite/catheter-veineux-avec-systeme-de-mise-en-securite-de-laiguille-bd-venflontm-pro-safety-vps-becton-dickinson-infusion-therapy-ab"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2117330",
-   "url": "https://ansm.sante.fr/informations-de-securite/centrale-de-surveillance-centrale-cns-6201-nihon-kohden-corporation",
+   "ref": "/informations-de-securite/automate-bd-maxtm-clinical-becton-dickinson-biosciences",
+   "url": "https://ansm.sante.fr/informations-de-securite/automate-bd-maxtm-clinical-becton-dickinson-biosciences",
    "copy": {
-    "title": "Centrale de surveillance - Centrale CNS-6201 - Nihon Kohden Corporation",
-    "date": "2021-09-09",
-    "reference": "R2117330"
+    "title": "Automate BD MAX™ Clinical - Becton Dickinson Biosciences",
+    "date": "2018-10-25",
+    "reference": "/informations-de-securite/automate-bd-maxtm-clinical-becton-dickinson-biosciences"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/esthetique-autre-vibrasat-r-pro-wand-moller-medical-gmbh",
-   "url": "https://ansm.sante.fr/informations-de-securite/esthetique-autre-vibrasat-r-pro-wand-moller-medical-gmbh",
+   "ref": "/informations-de-securite/appareil-de-radiologie-fixe-rx-digital-x-ray-system-gc80-samsung",
+   "url": "https://ansm.sante.fr/informations-de-securite/appareil-de-radiologie-fixe-rx-digital-x-ray-system-gc80-samsung",
    "copy": {
-    "title": "Esthétique (autre) – Vibrasat(R) Pro Wand – Moller Medical GmbH",
-    "date": "2024-03-20",
-    "reference": "/informations-de-securite/esthetique-autre-vibrasat-r-pro-wand-moller-medical-gmbh"
+    "title": "Appareil de radiologie fixe - RX- Digital X-ray system GC80 - Samsung",
+    "date": "2018-05-22",
+    "reference": "/informations-de-securite/appareil-de-radiologie-fixe-rx-digital-x-ray-system-gc80-samsung"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/preservatifs-feminins-ville-de-paris",
-   "url": "https://ansm.sante.fr/informations-de-securite/preservatifs-feminins-ville-de-paris",
+   "ref": "/informations-de-securite/set-de-transfert-spiros-icu-medical-inc",
+   "url": "https://ansm.sante.fr/informations-de-securite/set-de-transfert-spiros-icu-medical-inc",
    "copy": {
-    "title": "Préservatifs féminins – Ville de Paris",
-    "date": "2019-02-06",
-    "reference": "/informations-de-securite/preservatifs-feminins-ville-de-paris"
+    "title": "Set de transfert Spiros - ICU Medical Inc",
+    "date": "2020-10-20",
+    "reference": "/informations-de-securite/set-de-transfert-spiros-icu-medical-inc"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20260305_023",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20260305_023/documents/6",
+   "ref": "Vk_20200407_01",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20200407_01/documents/3",
    "copy": {
-    "manufacturer": "Philips Medical Systems Nederland B.V. ",
-    "device": "Vue PACS",
-    "date": "2026-03-11"
+    "manufacturer": "Beckman Coulter Ireland, Inc.",
+    "device": "iChemVELOCITY Automated Urine Chemistry System; iQ200 Series Urine Microscopy Analyzer",
+    "date": "2020-04-09"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20250703_26",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250703_26/documents/0",
+   "ref": "Vk_20260218_030",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20260218_030/documents/1",
    "copy": {
-    "manufacturer": "Intersurgical Ltd",
-    "device": "One-piece Guedel airways",
-    "date": "2025-07-08"
+    "manufacturer": "implantcast GmbH",
+    "device": "HAPTic PIP-System",
+    "date": "2026-02-24"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20150813_05",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20150813_05/documents/1",
+   "ref": "Vk_20090409_09",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20090409_09/documents/2",
    "copy": {
-    "manufacturer": "MEDICHEM Diagnostica GmbH & Co KG",
-    "device": "Medidrug ALC VB",
-    "date": "2015-08-24"
+    "manufacturer": "Beckman Coulter, Inc.",
+    "device": "Access Immunoassay Systems TOTAL BhCG",
+    "date": "2009-04-14"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20210203_07",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210203_07/documents/3",
+   "ref": "Vk_20230120_01",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20230120_01/documents/3",
    "copy": {
-    "manufacturer": "Medtronic Inc.",
-    "device": "Claria MRI / Amplia MRI / Compia MRI / Viva / Brava CRT-Ds; Visia AF / Visia AF MRI / Evera / Evera MRI ICDs",
-    "date": "2021-02-09"
+    "manufacturer": "Teleflex Medical SDN BHD",
+    "device": "Rüsch EndoGuide T",
+    "date": "2023-01-25"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20240226_28",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20240226_28/documents/1",
+   "ref": "Vk_20130813_22",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20130813_22/documents/6",
    "copy": {
-    "manufacturer": "Randox Laboratories Ltd",
-    "device": "Randox Cystatin C Calibrator",
-    "date": "2024-02-28"
+    "manufacturer": "Smith & Nephew, Inc.ASDD",
+    "device": "Bioraptor; Osteoraptor; Twinfix",
+    "date": "2013-08-19"
    },
    "status": "pass",
    "detail": "FSN document link answers"
@@ -322,7 +322,7 @@
  "data_versions": {
   "canada_devices.json": "2026-12-19 10:07 UTC",
   "mhra_fsn.json": "2026-12-16 00:28 UTC",
-  "ansm.json": "2026-12-18 10:38 UTC",
-  "swissmedic.json": "2026-12-19 10:08 UTC"
+  "ansm.json": "2026-12-21 11:56 UTC",
+  "swissmedic.json": "2026-12-21 11:56 UTC"
  }
 }
