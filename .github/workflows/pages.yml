@@ -53,6 +53,11 @@ jobs:
         continue-on-error: true
         run: python scripts/build_feeds.py
 
+      - name: Smoke test (page structure, data freshness, live APIs)
+        id: smoke
+        continue-on-error: true
+        run: python scripts/smoke_test.py
+
       - name: Commit data if it changed
         if: always()
         run: |
