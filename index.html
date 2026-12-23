@@ -83,6 +83,13 @@ footer{color:var(--mute);font-size:12.5px;padding:0 max(4vw,16px) 30px}
 
 .help{margin:8px 0 0;font-size:13px;color:var(--mute)}.help code{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
 mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padding:0 1px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.quick .lbl{font-size:13px;color:var(--mute);align-self:center;margin-right:2px}
+.quick button{width:auto;min-height:30px;font-size:13px;padding:2px 12px;border-radius:999px;background:var(--panel)}
+.quick button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.retry{width:auto;min-height:30px;font-size:13px;padding:2px 12px;margin-top:4px}
+.skel{opacity:.16;filter:grayscale(1);pointer-events:none}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0}
 .val{margin-top:36px;border-top:2px solid var(--line);padding-top:18px}
 .val h2{font-size:22px;margin:0 0 6px}.val h3{font-size:16px;margin:22px 0 6px}.val .lead{max-width:75ch;margin:0 0 10px}
 .ok{color:light-dark(#166534,#4ade80);font-weight:600}.bad{color:light-dark(#b91c1c,#f87171);font-weight:600}
@@ -96,6 +103,13 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
 .set .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .set input{max-width:360px}
 .set button{width:auto}
+@media print{
+ header,form,.srcs,.tools,.more,#feeds,#validation,footer,details{display:none!important}
+ #printhdr{display:block!important}
+ body{font:12px/1.4 Georgia,serif}
+ table{font-size:11px}td,th{padding:4px 6px}
+ td.d{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -103,7 +117,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
  <h1>PMS Global Search</h1>
  <p class="sub">One search across medical device post-market data from FDA, MHRA, Health Canada, ANSM and Swissmedic, with BfArM, EUDAMED, ANVISA and other authorities one click away.</p>
  <form id="f" autocomplete="off">
-  <div><label for="q">Search terms</label><input id="q" placeholder='e.g. HemoSphere, "battery depletion", pump OR catheter -insulin' required aria-describedby="qhelp"></div>
+  <div><label for="q">Search terms</label><input id="q" placeholder='e.g. HemoSphere, "battery depletion", pump OR catheter -insulin (press / to focus)' required aria-describedby="qhelp"></div>
   <div><label for="scope">Search in</label><select id="scope">
    <option value="any">Device and company names</option><option value="text">Full text incl. narratives</option><option value="device">Device / product name</option>
    <option value="manufacturer">Manufacturer / firm</option><option value="code">FDA product code (e.g. DQK)</option></select></div>
@@ -111,6 +125,9 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
   <div><label for="to">To</label><input id="to" type="date"></div>
   <button class="go" type="submit">Search</button>
  </form>
+ <div class="quick" id="quick"><span class="lbl">Period:</span><button type="button" data-d="30">Last 30 days</button><button type="button" data-d="90">Last 90 days</button><button type="button" data-d="365">Last year</button><button type="button" data-d="0">All time</button></div>
+ <div class="quick" id="examples"><span class="lbl">Try:</span><button type="button" data-q="HemoSphere">HemoSphere</button><button type="button" data-q='"battery depletion"'>"battery depletion"</button><button type="button" data-q="insulin pump death">insulin pump death</button></div>
+ <div class="quick" id="recent" hidden><span class="lbl">Recent:</span></div>
  <p class="help" id="qhelp">Words must all match. <code>"exact phrase"</code> · <code>pump OR catheter</code> · <code>-exclude</code> · <code>batter*</code> for word starts. Choose <b>Full text</b> to search inside MAUDE event narratives and recall reasons.</p>
  <div class="srcs" id="srcs"></div>
  <p class="help"><a href="#feeds">RSS feeds and watchlists</a> · <a href="#validation">Data validation: check this tool against the source databases</a> · <span id="buildinfo">build loading…</span></p>
@@ -130,18 +147,24 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
   <select id="sev" aria-label="Severity filter" style="width:auto"><option value="">All severities</option><option value="death">Deaths</option><option value="injury">Injuries</option><option value="class i">Recall Class I / Type I</option></select>
   <button id="csv" type="button">Export CSV</button>
   <button id="copylink" type="button">Copy link to this search</button>
-  <span class="count" id="count"></span>
+  <span class="count" id="count" role="status" aria-live="polite"></span>
  </div>
+ <p id="printhdr" class="f" style="display:none"></p>
  <div class="scroll"><table class="stack" id="tbl" hidden>
   <thead><tr><th data-k="date">Date &#8595;</th><th data-k="src">Source</th><th data-k="severity">Type / severity</th><th data-k="title">Device / notice</th><th data-k="id">Reference</th></tr></thead>
   <tbody id="rows"></tbody></table></div>
- <div class="empty" id="empty">Type a device, brand or manufacturer and press Search. Results from every source appear in one list, newest first.</div>
+ <div class="empty" id="empty" role="status" aria-live="polite">
+  <h2 style="font-size:18px;margin:0 0 10px">One search across every medical-device authority</h2>
+  <p style="max-width:60ch;margin:0 auto 6px"><b>1.</b> Type a device, brand or manufacturer you monitor. <b>2.</b> Notices from FDA, MHRA, Health Canada, ANSM and Swissmedic arrive in one list, newest first. <b>3.</b> Every row links to the official record at its source.</p>
+  <p class="f">Or start from a watchlist above, such as HemoSphere, insulin pumps or Medtronic.</p>
+ </div>
  <div class="more" id="more"></div>
 
  <section id="feeds" class="val">
   <h2>RSS feeds and watchlists</h2>
   <p class="lead">Subscribe to get new notices without opening this page. Feeds are rebuilt every morning after the data refresh. Watchlist feeds cover the last 365 days and include FDA recalls, enforcement reports and MAUDE reports of deaths and injuries; source feeds hold each source's newest 100 notices.</p>
   <p class="f" id="feedsum">Loading the feed list…</p>
+ <p class="f" id="digestinfo">Email digest: the same watchlists as a daily email, deaths and Class I notices first, with the day's data-validation result. <span id="digestlast"></span>Subscribe by adding an address to <a href="https://github.com/florijan12/pms-global-search/edit/main/digest.json" target="_blank" rel="noopener">digest.json</a>; the archive of sent digests is at <a id="digestarch" href="feeds/digest.html" target="_blank" rel="noopener" hidden>feeds/digest.html</a>.</p>
   <h3>Watchlists</h3>
   <div class="scroll"><table class="stack" id="watchtbl"><thead><tr><th>Watchlist</th><th>Search</th><th>Notices</th><th>Newest</th><th>Feed</th></tr></thead><tbody></tbody></table></div>
   <p class="f">Add or change watchlists in <a href="https://github.com/florijan12/pms-global-search/edit/main/watchlist.json" target="_blank" rel="noopener">watchlist.json on GitHub</a>: a name, a search in this page's syntax, and a field (any, text, device or manufacturer). New feeds appear the next morning.</p>
@@ -477,10 +500,32 @@ $("key").value = store.get("pms_fda_key") || "";
 $("savekey").addEventListener("click", () => { store.set("pms_fda_key", $("key").value.trim()); $("keymsg").textContent = $("key").value.trim() ? "Saved." : "Key removed."; });
 
 $("f").addEventListener("submit", e => { e.preventDefault(); search(); });
+$("quick").addEventListener("click", e => {
+ const b = e.target.closest("button[data-d]"); if (!b) return;
+ if (Number(b.dataset.d)) { $("from").value = new Date(Date.now() - Number(b.dataset.d)*864e5).toISOString().slice(0,10); $("to").value = ""; }
+ else { $("from").value = ""; $("to").value = ""; }
+ syncQuick(b); if ($("q").value.trim()) search();
+});
+$("examples").addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (!b) return; $("q").value = b.dataset.q; search(); });
+function syncQuick(active){ document.querySelectorAll("#quick button[data-d]").forEach(b => b.setAttribute("aria-pressed", b === active ? "true" : "false")); }
+const RECENTS = () => { try { return JSON.parse(store.get("pms_recent") || "[]"); } catch(e){ return []; } };
+function addRecent(q){ const r = RECENTS().filter(x => x !== q); r.unshift(q); store.set("pms_recent", JSON.stringify(r.slice(0, 8))); renderRecent(); }
+function renderRecent(){
+ const el = $("recent"), r = RECENTS(); el.hidden = !r.length;
+ el.querySelectorAll("button").forEach(b => b.remove());
+ r.forEach(q => { const b = document.createElement("button"); b.type = "button"; b.textContent = q; b.addEventListener("click", () => { $("q").value = q; search(); }); el.appendChild(b); });
+ if (r.length){ const x = document.createElement("button"); x.type = "button"; x.title = "Clear recent searches"; x.textContent = "\u00d7"; x.addEventListener("click", () => { store.set("pms_recent", "[]"); renderRecent(); }); el.appendChild(x); }
+}
+renderRecent();
+document.addEventListener("keydown", e => {
+ if (e.key === "/" && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); $("q").focus(); }
+});
 
 async function search(){
  state.q = $("q").value.trim(); if (!state.q) return;
  state.scope = $("scope").value; state.from = $("from").value; state.to = $("to").value;
+ const qd = state.from && !state.to ? Math.round((Date.now() - new Date(state.from + "T00:00:00Z").getTime())/864e5) : (state.from || state.to) ? -1 : 0;
+ syncQuick(qd === 0 ? document.querySelector('#quick button[data-d="0"]') : [30,90,365].includes(qd) ? document.querySelector(`#quick button[data-d="${qd}"]`) : null);
  state.pq = parseQuery(state.q);
  if (!state.pq.groups.length){ $("empty").hidden = false; $("empty").textContent = "Add at least one word or phrase to search for. Exclusions (-word) only narrow a search."; return; }
  const terms = state.pq.groups.flat();
@@ -490,6 +535,7 @@ async function search(){
  [...sel].forEach(s => state.src[s] = {loading:true, page:0, got:0});
  renderStrip(); render(); renderLinks();
  store.set("pms_last", JSON.stringify({q:state.q,scope:state.scope,from:state.from,to:state.to}));
+ addRecent(state.q);
  history.replaceState(null, "", location.pathname + "?" + searchParams().toString());
  if (sel.has("fda_event")) stats(run); else { $("years").innerHTML = '<div class="f">MAUDE not selected.</div>'; $("types").innerHTML = ""; }
  await Promise.all([...sel].map(s => load(s, 0, run)));
@@ -530,10 +576,20 @@ function renderStrip(){
   const st = state.src[s], v = SRC[s];
   const n = st.loading && !st.got ? '<span class="spin"></span>' : (st.error ? "!" : (st.total||0).toLocaleString());
   const sub = st.error ? esc(st.error) : st.loading ? "searching…" : `${(st.got||0).toLocaleString()} loaded${st.excluded ? ` · ${st.excluded} excluded` : ""} · ${v.r}`;
-  return `<button type="button" class="card ${st.error?"err":""} ${state.hide.has(s)?"off":""}" data-s="${s}" title="Click to show or hide this source"><div class="l"><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</div><div class="n">${n}</div><div class="s">${sub}</div></button>`;
+  if (st.error) return `<div class="card err ${state.hide.has(s)?"off":""}" role="button" tabindex="0" data-s="${s}" title="Click to show or hide this source"><div class="l"><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</div><div class="n">${n}</div><div class="s">${sub}</div><button type="button" class="retry" data-s="${s}">Retry</button></div>`;
+ return `<button type="button" class="card ${state.hide.has(s)?"off":""}" data-s="${s}" title="Click to show or hide this source"><div class="l"><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</div><div class="n">${n}</div><div class="s">${sub}</div></button>`;
  }).join("");
 }
-$("strip").addEventListener("click", e => { const b = e.target.closest(".card"); if (!b) return; const s = b.dataset.s; state.hide.has(s) ? state.hide.delete(s) : state.hide.add(s); renderStrip(); render(); });
+$("strip").addEventListener("click", e => {
+ const rt = e.target.closest("button.retry");
+ if (rt){ const s = rt.dataset.s; if (state.src[s]){ state.src[s].error = ""; load(s, 0, state.run); } return; }
+ const b = e.target.closest(".card"); if (!b) return; const s = b.dataset.s; state.hide.has(s) ? state.hide.delete(s) : state.hide.add(s); renderStrip(); render();
+});
+$("strip").addEventListener("keydown", e => {
+ if (e.key !== "Enter" && e.key !== " ") return;
+ const b = e.target.closest(".card[role=button]"); if (!b) return; e.preventDefault();
+ const s = b.dataset.s; state.hide.has(s) ? state.hide.delete(s) : state.hide.add(s); renderStrip(); render();
+});
 
 function sevClass(s){ s = (s||"").toLowerCase(); if (s === "death") return "death"; if (s === "injury") return "inj"; if (/(class|type) i$/.test(s)) return "c1"; if (/(class|type) ii$/.test(s)) return "c2"; return ""; }
 
@@ -551,14 +607,19 @@ function visible(){
 function render(){
  const it = visible();
  $("count").textContent = `${it.length.toLocaleString()} shown of ${state.items.length.toLocaleString()} loaded`;
- if (!it.length){ $("rows").innerHTML = `<tr><td colspan="5" class="empty">${Object.values(state.src).some(s => s.loading) ? "Searching…" : "No results for this search and these filters."}</td></tr>`; return; }
+ $("printhdr").textContent = `PMS Global Search · search: ${state.q} · ${$("scope").selectedOptions[0].textContent} · ${state.from || state.to ? (state.from || "start") + " to " + (state.to || "today") : "all dates"} · printed ${new Date().toISOString().slice(0,10)} · ${it.length} results`;
+ if (!it.length){ if (Object.values(state.src).some(s => s.loading)){
+  $("rows").innerHTML = Array.from({length:3}, () => `<tr class="skel"><td class="d">2026-01-01</td><td>████ ████</td><td>████</td><td><div>████████ ███████</div><div class="f">██████ ████ ███ ████████</div></td><td>█████</td></tr>`).join("");
+  return;
+ }
+ $("rows").innerHTML = `<tr><td colspan="5" class="empty">No results for this search and these filters.</td></tr>`; return; }
  $("rows").innerHTML = it.slice(0, 1500).map(x => {
   const v = SRC[x.src], ex = Object.entries(x.extra||{}).filter(([,val]) => val);
   return `<tr>
    <td class="d" data-l="Date">${esc(x.date||"—")}</td>
-   <td data-l="Source"><span class="tag"><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</span><div class="f">${esc(x.kind)}</div></td>
+   <td data-l="Source"><span class="tag"><span class="dot" style="background:${v.c}"></span>${esc(v.n)} <span class="f">(${v.r})</span></span><div class="f">${esc(x.kind)}</div></td>
    <td data-l="Severity">${x.severity ? `<span class="sev ${sevClass(x.severity)}">${esc(x.severity)}</span>` : ""}</td>
-   <td data-l="Device"><div class="t">${hl(x.title)}</div>
+   <td data-l="Device"><div class="t">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${hl(x.title)}</a>` : hl(x.title)}</div>
     ${x.firm||x.product||x.code ? `<div class="f">${hl([x.firm,x.product,x.code?("Product code "+x.code):""].filter(Boolean).join(" · "))}</div>` : ""}
     ${x.summary ? `<div class="sum">${hl(x.summary)}</div>` : ""}
     ${ex.length ? `<details><summary>More detail</summary><dl>${ex.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${hl(b)}</dd>`).join("")}</dl></details>` : ""}</td>
@@ -658,6 +719,11 @@ fetch("version.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catc
  BUILD = v; $("buildinfo").textContent = v ? `build ${v.commit} (${v.built_at})` : (LOCAL ? "PC version" : "build information unavailable");
 });
 const stat = s => s === "pass" ? '<span class="ok">Pass</span>' : '<span class="bad">Fail</span>';
+fetch("data/digest_state.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+ if (!d) return;
+ $("digestlast").textContent = d.sent_at ? `Last sent ${d.sent_at}. ` : "";
+ const a = $("digestarch"); if (a) a.hidden = false;
+});
 fetch("data/validation.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(v => {
  VAL = v;
  if (!v){ $("valsum").textContent = "No reconciliation has been published yet; it runs after each daily data refresh."; return; }
