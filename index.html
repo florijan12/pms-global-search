@@ -38,6 +38,7 @@ input,select,button{font:inherit;font-size:16px;min-height:44px;border:1px solid
 input:hover,select:hover{border-color:var(--mute)}
 input:focus,select:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 button{cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
 button:hover{border-color:var(--acc)}
 .go{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600;padding:8px 22px;width:auto}
 .go:hover{filter:brightness(1.1)}
@@ -93,6 +94,7 @@ details dt{color:var(--mute)}details dd{margin:0;overflow-wrap:anywhere}
 .more button{width:auto;font-size:14px;min-height:38px}
 .empty{padding:40px 10px;text-align:center;color:var(--mute)}
 .scroll{overflow-x:auto}
+.stack thead th{position:sticky;top:var(--toolsh,56px);z-index:2;background:var(--bg);box-shadow:0 1px 0 var(--line)}
 footer{color:var(--mute);font-size:12.5px;padding:0 max(4vw,16px) 30px}
 @media(max-width:900px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.go{grid-column:1/-1;width:100%}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}}
@@ -593,8 +595,10 @@ async function search(){
  if (!state.pq.groups.length){ $("empty").hidden = false; $("empty").textContent = "Add at least one word or phrase to search for. Exclusions (-word) only narrow a search."; return; }
  const terms = state.pq.groups.flat();
  HL = state.scope === "code" ? null : new RegExp("(" + terms.map(termSrc).join("|") + ")", "giu");
- state.items = []; state.src = {}; state.hide = new Set(); const run = ++state.run;
+ state.items = []; state.src = {}; state.hide = new Set(); const gob = document.querySelector("form .go"); gob.disabled = true; gob.textContent = "Searching…";
+ const run = ++state.run;
  $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("insight").hidden = false; $("repform").hidden = false; if (store.get("pms_rp_open") !== "0") $("repform").open = true;
+ try { $("tools").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); } catch(e) {}
  [...sel].forEach(s => state.src[s] = {loading:true, page:0, got:0});
  renderStrip(); render(); renderLinks();
  store.set("pms_last", JSON.stringify({q:state.q,scope:state.scope,from:state.from,to:state.to}));
@@ -602,6 +606,7 @@ async function search(){
  history.replaceState(null, "", location.pathname + "?" + searchParams().toString());
  if (sel.has("fda_event")) stats(run); else { $("years").innerHTML = '<div class="f">MAUDE not selected.</div>'; $("types").innerHTML = ""; }
  await Promise.all([...sel].map(s => load(s, 0, run)));
+ gob.disabled = false; gob.textContent = "Search";
 }
 
 async function load(s, page, run){
@@ -760,6 +765,7 @@ function searchParams(){
  if (state.scope !== "any") p.set("scope", state.scope);
  if (state.from) p.set("from", state.from);
  if (state.to) p.set("to", state.to);
+ if ($("sev").value) p.set("sev", $("sev").value);
  if (sel.size !== Object.keys(SRC).length) p.set("src", [...sel].join(","));
  return p;
 }
@@ -873,11 +879,14 @@ $("spexport").addEventListener("click", () => {
 });
 try { const sp = JSON.parse(store.get("pms_spot")||"null"); if (sp && sp.items && sp.items.length){ SPOT = sp.items; $("spsrc").value = sp.src || "results"; $("spwho").value = sp.who || ""; renderSpot(); } } catch(e) {}
 
+const setTH = () => document.documentElement.style.setProperty("--toolsh", ($("tools").offsetHeight + 1) + "px");
+addEventListener("resize", setTH); setTH();
 const UP = new URLSearchParams(location.search);
 if (UP.get("q")){
  $("q").value = UP.get("q"); $("scope").value = UP.get("scope") || "any"; $("from").value = UP.get("from") || ""; $("to").value = UP.get("to") || "";
  if (!$("scope").value) $("scope").value = "any";
  if (UP.get("src")){ const want = UP.get("src").split(",").filter(x => SRC[x]); if (want.length){ sel.clear(); want.forEach(x => sel.add(x)); document.querySelectorAll("#srcs input[data-s]").forEach(i => i.checked = sel.has(i.dataset.s)); } }
+ if (UP.get("sev")) $("sev").value = UP.get("sev");
  search();
 } else {
  try { const l = JSON.parse(store.get("pms_last")||"null"); if (l) { $("q").value = l.q||""; $("scope").value = l.scope||"any"; $("from").value = l.from||""; $("to").value = l.to||""; } } catch(e) {}
