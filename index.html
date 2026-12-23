@@ -20,6 +20,7 @@ LAYOUT: search band on top, sources strip, trend + ledger below, filters inline
  --fda:#1d4ed8;--fda2:#6366f1;--fda3:#0891b2;--mhra:#7c3aed;--canada:#dc2626;--eudamed:#ca8a04;--link:#475569}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:20;background:var(--acc);color:#fff;padding:8px 12px;border-radius:8px}
 a{color:var(--acc)}
 header{padding:22px max(4vw,16px) 18px;border-bottom:1px solid var(--line);background:var(--panel)}
 h1{margin:0 0 4px;font-size:26px;line-height:1.1;font-weight:650}
@@ -61,6 +62,7 @@ main{padding:18px max(4vw,16px) 40px}
 .count{color:var(--mute);font-size:14px;margin-left:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-weight:600;font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line);padding:8px 8px;white-space:nowrap;cursor:pointer;user-select:none}
+th[data-k]:hover{color:var(--ink)}
 td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
 td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap}
@@ -113,6 +115,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
 </style>
 </head>
 <body>
+<a class="skip" href="#q">Skip to search</a>
 <header>
  <h1>PMS Global Search</h1>
  <p class="sub">One search across medical device post-market data from FDA, MHRA, Health Canada, ANSM and Swissmedic, with BfArM, EUDAMED, ANVISA and other authorities one click away.</p>
@@ -125,7 +128,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
   <div><label for="to">To</label><input id="to" type="date"></div>
   <button class="go" type="submit">Search</button>
  </form>
- <div class="quick" id="quick"><span class="lbl">Period:</span><button type="button" data-d="30">Last 30 days</button><button type="button" data-d="90">Last 90 days</button><button type="button" data-d="365">Last year</button><button type="button" data-d="0">All time</button></div>
+ <div class="quick" id="quick"><span class="lbl">Period:</span><button type="button" data-d="30" aria-pressed="false">Last 30 days</button><button type="button" data-d="90" aria-pressed="false">Last 90 days</button><button type="button" data-d="365" aria-pressed="false">Last year</button><button type="button" data-d="0" aria-pressed="false">All time</button></div>
  <div class="quick" id="examples"><span class="lbl">Try:</span><button type="button" data-q="HemoSphere">HemoSphere</button><button type="button" data-q='"battery depletion"'>"battery depletion"</button><button type="button" data-q="insulin pump death">insulin pump death</button></div>
  <div class="quick" id="recent" hidden><span class="lbl">Recent:</span></div>
  <p class="help" id="qhelp">Words must all match. <code>"exact phrase"</code> · <code>pump OR catheter</code> · <code>-exclude</code> · <code>batter*</code> for word starts. Choose <b>Full text</b> to search inside MAUDE event narratives and recall reasons.</p>
@@ -151,7 +154,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
  </div>
  <p id="printhdr" class="f" style="display:none"></p>
  <div class="scroll"><table class="stack" id="tbl" hidden>
-  <thead><tr><th data-k="date">Date &#8595;</th><th data-k="src">Source</th><th data-k="severity">Type / severity</th><th data-k="title">Device / notice</th><th data-k="id">Reference</th></tr></thead>
+  <thead><tr><th data-k="date" tabindex="0" aria-sort="descending">Date &#8595;</th><th data-k="src" tabindex="0" aria-sort="none">Source</th><th data-k="severity" tabindex="0" aria-sort="none">Type / severity</th><th data-k="title" tabindex="0" aria-sort="none">Device / notice</th><th data-k="id" tabindex="0" aria-sort="none">Reference</th></tr></thead>
   <tbody id="rows"></tbody></table></div>
  <div class="empty" id="empty" role="status" aria-live="polite">
   <h2 style="font-size:18px;margin:0 0 10px">One search across every medical-device authority</h2>
@@ -627,11 +630,21 @@ function render(){
  }).join("") + (it.length > 1500 ? `<tr><td colspan="5" class="f">Showing the first 1,500 rows; use the filter or Export CSV for all.</td></tr>` : "");
 }
 $("flt").addEventListener("input", render); $("sev").addEventListener("change", render);
-document.querySelector("#tbl thead").addEventListener("click", e => {
- const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k;
- state.sort = {k, d: state.sort.k === k ? -state.sort.d : (k === "date" ? -1 : 1)};
+function setSortUI(){
  document.querySelectorAll("#tbl th").forEach(h => h.textContent = h.textContent.replace(/ ?[↑↓]$/,""));
+ const th = document.querySelector(`#tbl th[data-k="${state.sort.k}"]`); if (!th) return;
  th.textContent += state.sort.d < 0 ? " ↓" : " ↑"; render();
+ document.querySelectorAll("#tbl th[data-k]").forEach(h => h.setAttribute("aria-sort", h.dataset.k === state.sort.k ? (state.sort.d < 0 ? "descending" : "ascending") : "none"));
+}
+function sortFrom(th){
+ const k = th.dataset.k;
+ state.sort = {k, d: state.sort.k === k ? -state.sort.d : (k === "date" ? -1 : 1)};
+ setSortUI();
+}
+document.querySelector("#tbl thead").addEventListener("click", e => { const th = e.target.closest("th[data-k]"); if (th) sortFrom(th); });
+document.querySelector("#tbl thead").addEventListener("keydown", e => {
+ if (e.key !== "Enter" && e.key !== " ") return;
+ const th = e.target.closest("th[data-k]"); if (!th) return; e.preventDefault(); sortFrom(th);
 });
 
 function renderMore(){
@@ -681,7 +694,7 @@ $("copylink").addEventListener("click", async () => {
 
 $("csv").addEventListener("click", () => {
  const it = visible(), cols = ["date","src","kind","severity","title","product","firm","code","id","summary","url"];
- const cell = v => '"' + String(v==null?"":v).replace(/"/g,'""') + '"';
+ const cell = v => { v = String(v==null?"":v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; };
  const row = (...v) => v.map(cell).join(",");
  const scopeLbl = $("scope").selectedOptions[0] ? $("scope").selectedOptions[0].textContent : state.scope;
  const filters = [$("flt").value.trim() ? `text "${$("flt").value.trim()}"` : "", $("sev").value ? `severity ${$("sev").selectedOptions[0].textContent}` : "", state.hide.size ? `hidden: ${[...state.hide].map(s => SRC[s].n).join(", ")}` : ""].filter(Boolean).join("; ");
@@ -765,7 +778,7 @@ $("splist").addEventListener("click", e => { const btn = e.target.closest("butto
 $("splist").addEventListener("change", e => { if (!e.target.matches("input[data-note]")) return; SPOT[Number(e.target.parentElement.dataset.i)].note = e.target.value; renderSpot(); });
 $("spwho").addEventListener("change", renderSpot);
 $("spexport").addEventListener("click", () => {
- const cell = v => '"' + String(v==null?"":v).replace(/"/g,'""') + '"', row = (...v) => v.map(cell).join(",");
+ const cell = v => { v = String(v==null?"":v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; }, row = (...v) => v.map(cell).join(",");
  const src = $("spsrc").selectedOptions[0].textContent, done = SPOT.filter(x => x.verdict);
  const lines = [row("PMS Global Search: data validation record"), row("Reviewer", $("spwho").value || "(not given)"), row("Exported at (UTC)", new Date().toISOString().replace("T"," ").slice(0,16)),
   row("Tool address", location.origin + location.pathname), row("Build", BUILD ? `${BUILD.commit} (built ${BUILD.built_at})` : (LOCAL ? "PC version" : "unknown")),
@@ -789,6 +802,8 @@ if (UP.get("q")){
  search();
 } else {
  try { const l = JSON.parse(store.get("pms_last")||"null"); if (l) { $("q").value = l.q||""; $("scope").value = l.scope||"any"; $("from").value = l.from||""; $("to").value = l.to||""; } } catch(e) {}
+ const qd0 = $("from").value && !$("to").value ? Math.round((Date.now() - new Date($("from").value + "T00:00:00Z").getTime())/864e5) : ($("from").value || $("to").value) ? -1 : 0;
+ syncQuick(qd0 === 0 ? document.querySelector('#quick button[data-d="0"]') : [30,90,365].includes(qd0) ? document.querySelector(`#quick button[data-d="${qd0}"]`) : null);
  $("q").focus();
 }
 }
