@@ -1,12 +1,12 @@
 {
- "built": "2026-12-23 12:55 UTC",
+ "built": "2026-12-23 12:59 UTC",
  "errors": [],
  "feeds": [
   {
    "slug": "all",
    "title": "PMS Global Search: all new safety notices (30 days)",
    "url": "https://florijan12.github.io/pms-global-search/feeds/all.xml",
-   "items": 323,
+   "items": 320,
    "newest": "2028-12-22"
   },
   {
@@ -35,7 +35,7 @@
    "title": "PMS Global Search: Health Canada device recalls and alerts",
    "url": "https://florijan12.github.io/pms-global-search/feeds/health-canada.xml",
    "items": 100,
-   "newest": "2026-12-22"
+   "newest": "2026-12-21"
   },
   {
    "slug": "ansm",
@@ -75,8 +75,8 @@
    "slug": "watch-medtronic-manufacturer",
    "title": "PMS watchlist: Medtronic (manufacturer)",
    "url": "https://florijan12.github.io/pms-global-search/feeds/watch-medtronic-manufacturer.xml",
-   "items": 257,
-   "newest": "2026-12-22",
+   "items": 256,
+   "newest": "2026-12-02",
    "watch": true,
    "query": "Medtronic",
    "scope": "manufacturer"

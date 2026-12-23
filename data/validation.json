@@ -1,14 +1,14 @@
 {
- "run_at": "2026-12-23 12:54 UTC",
- "commit": "ed5689ed1210",
+ "run_at": "2026-12-23 12:59 UTC",
+ "commit": "8546b658f1d3",
  "sample_size": 5,
- "failed": 1,
+ "failed": 2,
  "checks": [
   {
    "source": "Health Canada",
    "check": "completeness",
-   "expected": 9107,
-   "actual": 9110,
+   "expected": 9110,
+   "actual": 9107,
    "status": "fail",
    "detail": "medical-device notices in the live open data file vs the copy"
   },
@@ -16,9 +16,9 @@
    "source": "Health Canada",
    "check": "currency",
    "expected": 0,
-   "actual": 0,
-   "status": "pass",
-   "detail": "of the 20 most recently updated live notices, missing from the copy: none"
+   "actual": 3,
+   "status": "fail",
+   "detail": "of the 20 most recently updated live notices, missing from the copy: 82633, 83157, 83162"
   },
   {
    "source": "Health Canada",
@@ -80,10 +80,10 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "56478",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/abbvie-peg-peg-kit",
+   "ref": "56481",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/monaco",
    "copy": {
-    "title": "  AbbVie PEG - PEG Kit ",
+    "title": "  MONACO ",
     "recall class": "Type III",
     "last updated": "2016-12-05"
    },
@@ -92,22 +92,22 @@
   },
   {
    "source": "Health Canada",
-   "ref": "75202",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/raystation-2",
+   "ref": "75185",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/vantage-orian",
    "copy": {
-    "title": "Raystation",
+    "title": "Vantage Orian",
     "recall class": "Type II",
-    "last updated": "2024-03-08"
+    "last updated": "2024-03-07"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "75849",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/cadd-solis-ambulatory-infusion-pump-ac-adaptor",
+   "ref": "75852",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/heartstart-intrepid-monitordefibrillator-0",
    "copy": {
-    "title": "CADD-Solis Ambulatory Infusion Pump - AC Adaptor",
+    "title": "HeartStart Intrepid Monitor/Defibrillator",
     "recall class": "Type II",
     "last updated": "2024-07-22"
    },
@@ -116,24 +116,24 @@
   },
   {
    "source": "Health Canada",
-   "ref": "64561",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/xpert-ev-assay",
+   "ref": "64548",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/vitros-immunodiagnostic-products-hiv-combo-reagent-pack",
    "copy": {
-    "title": "Xpert EV Assay",
+    "title": "Vitros Immunodiagnostic Products HIV Combo Reagent Pack",
     "recall class": "Type II",
-    "last updated": "2022-09-20"
+    "last updated": "2022-09-14"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "61903",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/spectrum-iq-infusion-system-dose-iq-safety-software-2020-11-26",
+   "ref": "61881",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/yukon-anti-torque-alignment-tube-2020-10-28",
    "copy": {
-    "title": "  Spectrum IQ Infusion System with Dose IQ Safety Software (2020-11-26) ",
+    "title": "  YUKON ANTI TORQUE ALIGNMENT TUBE (2020-10-28) ",
     "recall class": "Type II",
-    "last updated": "2020-12-11"
+    "last updated": "2020-12-04"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
@@ -320,7 +320,7 @@
   }
  ],
  "data_versions": {
-  "canada_devices.json": "2026-12-23 12:49 UTC",
+  "canada_devices.json": "2026-12-23 12:59 UTC",
   "mhra_fsn.json": "2026-12-23 11:16 UTC",
   "ansm.json": "2026-12-23 11:16 UTC",
   "swissmedic.json": "2026-12-23 12:46 UTC"
