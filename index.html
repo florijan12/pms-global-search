@@ -554,6 +554,7 @@ function renderRecent(){
 renderRecent();
 ["rp-who","rp-dev","rp-class","rp-udi","rp-type","rp-sales","rp-concl","rp-actions"].forEach(id => { const el = $(id); el.value = store.get("pms_rp_" + id) || ""; el.addEventListener("input", () => store.set("pms_rp_" + id, el.value)); });
 document.querySelectorAll("#repform input[data-m]").forEach(c => { c.checked = store.get("pms_rp_m_" + c.dataset.m) === "1"; c.addEventListener("change", () => store.set("pms_rp_m_" + c.dataset.m, c.checked ? "1" : "0")); });
+document.getElementById("repform").addEventListener("toggle", () => store.set("pms_rp_open", document.getElementById("repform").open ? "1" : "0"));
 document.addEventListener("keydown", e => {
  if (e.key === "/" && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); $("q").focus(); }
 });
@@ -568,7 +569,7 @@ async function search(){
  const terms = state.pq.groups.flat();
  HL = state.scope === "code" ? null : new RegExp("(" + terms.map(termSrc).join("|") + ")", "giu");
  state.items = []; state.src = {}; state.hide = new Set(); const run = ++state.run;
- $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("insight").hidden = false; $("repform").hidden = false;
+ $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("insight").hidden = false; $("repform").hidden = false; if (store.get("pms_rp_open") !== "0") $("repform").open = true;
  [...sel].forEach(s => state.src[s] = {loading:true, page:0, got:0});
  renderStrip(); render(); renderLinks();
  store.set("pms_last", JSON.stringify({q:state.q,scope:state.scope,from:state.from,to:state.to}));
