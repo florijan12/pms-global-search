@@ -153,6 +153,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
   <input id="flt" placeholder="Filter these results (text)" aria-label="Filter results">
   <select id="sev" aria-label="Severity filter" style="width:auto"><option value="">All severities</option><option value="death">Deaths</option><option value="injury">Injuries</option><option value="class i">Recall Class I / Type I</option></select>
   <button id="csv" type="button">Export CSV</button>
+  <button id="printbtn" type="button">Print report</button>
   <button id="copylink" type="button">Copy link to this search</button>
   <span class="count" id="count" role="status" aria-live="polite"></span>
  </div>
@@ -707,6 +708,7 @@ $("copylink").addEventListener("click", async () => {
  setTimeout(() => b.textContent = "Copy link to this search", 2500);
 });
 
+$("printbtn").addEventListener("click", () => window.print());
 $("csv").addEventListener("click", () => {
  const it = visible(), cols = ["date","src","kind","severity","title","product","firm","code","id","summary","url"];
  const cell = v => { v = String(v==null?"":v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; };
