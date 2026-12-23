@@ -87,6 +87,8 @@ td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
 .t{font-weight:600}
 .f{color:var(--mute);font-size:13px}
 .sum{font-size:13.5px;margin-top:3px}
+.newb{display:inline-block;font-size:10.5px;font-weight:700;color:var(--onacc);background:var(--acc);border-radius:4px;padding:0 5px;margin-left:6px}
+.quick select{width:auto;min-height:30px;font-size:13px;padding:2px 8px;background:var(--panel)}
 details{margin-top:4px;font-size:13px}
 details dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:6px 0 0}
 details dt{color:var(--mute)}details dd{margin:0;overflow-wrap:anywhere}
@@ -167,6 +169,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
  </form>
  <div class="quick" id="quick"><span class="lbl">Period:</span><button type="button" data-d="30" aria-pressed="false">Last 30 days</button><button type="button" data-d="90" aria-pressed="false">Last 90 days</button><button type="button" data-d="365" aria-pressed="false">Last year</button><button type="button" data-d="0" aria-pressed="false">All time</button></div>
  <div class="quick" id="examples"><span class="lbl">Try:</span><button type="button" data-q="HemoSphere">HemoSphere</button><button type="button" data-q='"battery depletion"'>"battery depletion"</button><button type="button" data-q="insulin pump death">insulin pump death</button></div>
+ <div class="quick" id="viewsrow" style="margin-top:6px"><span class="lbl">Views:</span><select id="viewsel" aria-label="Saved views"><option value="">(choose a saved view)</option></select><button type="button" class="retry" id="viewsave" style="margin:0">Save current view</button><button type="button" class="retry" id="viewdel" style="margin:0" hidden>Delete view</button></div>
  <div class="quick" id="recent" hidden><span class="lbl">Recent:</span></div>
  <p class="help" id="qhelp">Words must all match. <code>"exact phrase"</code> · <code>pump OR catheter</code> · <code>-exclude</code> · <code>batter*</code> for word starts. Choose <b>Full text</b> to search inside MAUDE event narratives and recall reasons.</p>
  <div class="srcs" id="srcs"></div>
@@ -586,6 +589,8 @@ document.addEventListener("keydown", e => {
  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); $("q").focus(); }
 });
 
+const seenKey = () => "pms_seen_" + [state.q, state.scope, state.from, state.to, [...sel].join(",")].join("|");
+function seenFor(){ try { const v = JSON.parse(store.get(seenKey()) || "null"); return v ? new Set(v) : null; } catch(e){ return null; } }
 async function search(){
  state.q = $("q").value.trim(); if (!state.q) return;
  state.scope = $("scope").value; state.from = $("from").value; state.to = $("to").value;
@@ -595,7 +600,8 @@ async function search(){
  if (!state.pq.groups.length){ $("empty").hidden = false; $("empty").textContent = "Add at least one word or phrase to search for. Exclusions (-word) only narrow a search."; return; }
  const terms = state.pq.groups.flat();
  HL = state.scope === "code" ? null : new RegExp("(" + terms.map(termSrc).join("|") + ")", "giu");
- state.items = []; state.src = {}; state.hide = new Set(); const gob = document.querySelector("form .go"); gob.disabled = true; gob.textContent = "Searching…";
+ state.prevSeen = seenFor();
+state.items = []; state.src = {}; state.hide = new Set(); const gob = document.querySelector("form .go"); gob.disabled = true; gob.textContent = "Searching…";
  const run = ++state.run;
  $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("insight").hidden = false; $("repform").hidden = false; if (store.get("pms_rp_open") !== "0") $("repform").open = true;
  try { $("tools").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); } catch(e) {}
@@ -606,7 +612,8 @@ async function search(){
  history.replaceState(null, "", location.pathname + "?" + searchParams().toString());
  if (sel.has("fda_event")) stats(run); else { $("years").innerHTML = '<div class="f">MAUDE not selected.</div>'; $("types").innerHTML = ""; }
  await Promise.all([...sel].map(s => load(s, 0, run)));
- gob.disabled = false; gob.textContent = "Search";
+ gob.disabled = false; gob.textContent = "Search"; try { store.set(seenKey(), JSON.stringify(state.items.map(x => String(x.id || "")).slice(0, 2000))); } catch(e) {}
+
 }
 
 async function load(s, page, run){
@@ -685,7 +692,8 @@ function printReportHTML(){
   (rows ? `<table><tr><th>Source</th><th>Total matches</th><th>Loaded</th><th>Excluded by -terms</th><th>Status</th></tr>${rows}</table>` : "") +
   `<p>${esc(sev)}</p>` +
   `<p>Filters: ${esc(filters || "none")}. Link to this search: ${esc(location.href)}</p>` +
-  (manual.length ? `<p>Other public sources checked manually: ${esc(manual.join(", "))}.</p>` : "") + val +
+  (manual.length ? `<p>Other public sources checked manually: ${esc(manual.join(", "))}.</p>` : "") +
+  `<p>Data retrieved ${new Date().toISOString().replace("T"," ").slice(0,16)} UTC. FDA MAUDE and FDA recalls (openFDA API) and MHRA alerts (GOV.UK API) are queried live at the time of search; Health Canada, ANSM, Swissmedic and MHRA field safety notices are searched in daily data copies${VAL && VAL.run_at ? ` (last daily refresh ${esc(VAL.run_at)})` : ""}.</p>` + val +
   "<p>Scope: this report documents the review of public vigilance data (regulator databases and registers, and publicly available information on similar devices) as an input to the manufacturer's post-market surveillance process (EU MDR Article 86 / Annex III 5.1); it is not itself a PSUR.</p>" +
   "<p>Reports are unverified and do not establish causation; confirm each record on its source page. Not affiliated with any regulator.</p>";
 }
@@ -702,7 +710,7 @@ function render(){
  $("rows").innerHTML = it.slice(0, 1500).map(x => {
   const v = SRC[x.src], ex = Object.entries(x.extra||{}).filter(([,val]) => val);
   return `<tr>
-   <td class="d" data-l="Date">${esc(x.date||"—")}</td>
+   <td class="d" data-l="Date">${esc(x.date||"—")}${state.prevSeen && !state.prevSeen.has(x.id) ? '<span class="newb" title="New since your last review of this search">new</span>' : ""}</td>
    <td data-l="Source"><span class="tag"><span class="dot" style="background:${v.c}"></span>${esc(v.n)} <span class="f">(${v.r})</span></span><div class="f">${esc(x.kind)}</div></td>
    <td data-l="Severity">${x.severity ? `<span class="sev ${sevClass(x.severity)}">${esc(x.severity)}</span>` : ""}</td>
    <td data-l="Device"><div class="t">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${hl(x.title)}</a>` : hl(x.title)}</div>
@@ -879,6 +887,12 @@ $("spexport").addEventListener("click", () => {
 });
 try { const sp = JSON.parse(store.get("pms_spot")||"null"); if (sp && sp.items && sp.items.length){ SPOT = sp.items; $("spsrc").value = sp.src || "results"; $("spwho").value = sp.who || ""; renderSpot(); } } catch(e) {}
 
+function viewsGet(){ try { return JSON.parse(store.get("pms_views") || "[]"); } catch(e){ return []; } }
+function renderViews(){ const vs = viewsGet(); const s = $("viewsel"); const cur = s.value; s.innerHTML = '<option value="">(choose a saved view)</option>' + vs.map((v,i) => `<option value="${i}">${esc(v.name)}</option>`).join(""); if (cur && vs[Number(cur)]) s.value = cur; $("viewdel").hidden = !s.value; }
+$("viewsel").addEventListener("change", () => { const v = viewsGet()[Number($("viewsel").value)]; if (!v) { $("viewdel").hidden = true; return; } const p = new URLSearchParams(v.params); $("q").value = p.get("q") || ""; $("scope").value = p.get("scope") || "any"; if (!$("scope").value) $("scope").value = "any"; $("from").value = p.get("from") || ""; $("to").value = p.get("to") || ""; $("sev").value = p.get("sev") || ""; if (p.get("src")){ const want = p.get("src").split(",").filter(x => SRC[x]); if (want.length){ sel.clear(); want.forEach(x => sel.add(x)); document.querySelectorAll("#srcs input[data-s]").forEach(i => i.checked = sel.has(i.dataset.s)); } } $("viewdel").hidden = false; search(); });
+$("viewsave").addEventListener("click", () => { const name = prompt("Name this view (search, period, sources and severity are saved):"); if (!name || !name.trim()) return; const vs = viewsGet(); vs.push({name: name.trim().slice(0, 60), params: searchParams().toString()}); const keep = vs.slice(-20); store.set("pms_views", JSON.stringify(keep)); renderViews(); $("viewsel").value = String(keep.length - 1); $("viewdel").hidden = false; });
+$("viewdel").addEventListener("click", () => { const vs = viewsGet(); const i = Number($("viewsel").value); if (!vs[i]) return; vs.splice(i, 1); store.set("pms_views", JSON.stringify(vs)); renderViews(); });
+renderViews();
 const setTH = () => document.documentElement.style.setProperty("--toolsh", ($("tools").offsetHeight + 1) + "px");
 addEventListener("resize", setTH); setTH();
 const UP = new URLSearchParams(location.search);
