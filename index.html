@@ -89,6 +89,7 @@ td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
 .sum{font-size:13.5px;margin-top:3px}
 .newb{display:inline-block;font-size:10.5px;font-weight:700;color:var(--onacc);background:var(--acc);border-radius:4px;padding:0 5px;margin-left:6px}
 .quick select{width:auto;min-height:30px;font-size:13px;padding:2px 8px;background:var(--panel)}
+.statrow{display:grid;gap:4px;font-size:14px}
 details{margin-top:4px;font-size:13px}
 details dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:6px 0 0}
 details dt{color:var(--mute)}details dd{margin:0;overflow-wrap:anywhere}
@@ -185,6 +186,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
   <div class="box"><h2>MAUDE reports per year (all matches)</h2><div class="bars" id="years"></div><div class="pills" id="types" style="margin-top:10px"></div></div>
   <div class="box"><h2>Also check (no open search API)</h2><div class="links" id="links"></div><ul class="notes" id="notes"></ul></div>
  </div>
+  <div class="box" id="statbox" hidden style="margin-bottom:16px"><h2>Review statistics</h2><div id="stats" class="f">Run a search to see statistics.</div></div>
  <div class="tools" id="tools" hidden>
   <input id="flt" placeholder="Filter these results (text)" aria-label="Filter results">
   <select id="sev" aria-label="Severity filter" style="width:auto"><option value="">All severities</option><option value="death">Deaths</option><option value="injury">Injuries</option><option value="class i">Recall Class I / Type I</option></select>
@@ -603,7 +605,7 @@ async function search(){
  state.prevSeen = seenFor();
 state.items = []; state.src = {}; state.hide = new Set(); const gob = document.querySelector("form .go"); gob.disabled = true; gob.textContent = "Searching…";
  const run = ++state.run;
- $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("insight").hidden = false; $("repform").hidden = false; if (store.get("pms_rp_open") !== "0") $("repform").open = true;
+ $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("insight").hidden = false; $("statbox").hidden = false; $("repform").hidden = false; if (store.get("pms_rp_open") !== "0") $("repform").open = true;
  try { $("tools").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); } catch(e) {}
  [...sel].forEach(s => state.src[s] = {loading:true, page:0, got:0});
  renderStrip(); render(); renderLinks();
@@ -685,7 +687,8 @@ function printReportHTML(){
  const filters = [$("flt").value.trim() ? `text "${$("flt").value.trim()}"` : "", $("sev").value ? `severity ${$("sev").selectedOptions[0].textContent}` : "", state.hide.size ? `hidden: ${[...state.hide].map(s => SRC[s].n).join(", ")}` : ""].filter(Boolean).join("; ");
  const val = VAL ? `<p>Daily data reconciliation: run ${esc(VAL.run_at)}${VAL.commit ? `, build ${esc(VAL.commit)}` : ""} - <b>${VAL.checks.filter(c => c.status === "pass").length} of ${VAL.checks.length} checks passed</b>, ${VAL.samples.filter(x => x.status === "pass").length} of ${VAL.samples.length} sampled records matched the source.</p>` : "<p>Daily data reconciliation: not available.</p>";
  const vis = visible();
- const sev = `Severity summary: ${vis.filter(x => (x.severity||"").toLowerCase() === "death").length} death(s), ${vis.filter(x => (x.severity||"").toLowerCase() === "injury").length} injur(ies), ${vis.filter(x => /(class|type) i$/i.test(x.severity||"")).length} Class I / Type I recall(s), of ${vis.length} row(s) shown.`;
+ const salesN = Number(($("rp-sales").value||"").replace(/[^0-9.]/g, "")) || 0; const salesLine = salesN > 0 ? ` Reports per million units/population: ${(vis.length/salesN*1e6).toFixed(1)} (${vis.length} of ${salesN.toLocaleString()}).` : "";
+const sev = `Severity summary: ${vis.filter(x => (x.severity||"").toLowerCase() === "death").length} death(s), ${vis.filter(x => (x.severity||"").toLowerCase() === "injury").length} injur(ies), ${vis.filter(x => /(class|type) i$/i.test(x.severity||"")).length} Class I / Type I recall(s), of ${vis.length} row(s) shown.${salesLine}`;
  const det = [["Reviewer", $("rp-who").value], ["Device / model", $("rp-dev").value], ["Risk class", $("rp-class").value], ["Basic UDI-DI", $("rp-udi").value], ["Review type", $("rp-type").value], ["Units sold / population", $("rp-sales").value], ["Conclusions", $("rp-concl").value], ["Actions", $("rp-actions").value]].filter(p => String(p[1]||"").trim());
  const manual = [...document.querySelectorAll("#repform input[data-m]:checked")].map(c => c.dataset.m);
  return (det.length ? `<table><tr><th colspan="2">Review report details</th></tr>${det.map(([a,b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>` : "") +
@@ -697,8 +700,32 @@ function printReportHTML(){
   "<p>Scope: this report documents the review of public vigilance data (regulator databases and registers, and publicly available information on similar devices) as an input to the manufacturer's post-market surveillance process (EU MDR Article 86 / Annex III 5.1); it is not itself a PSUR.</p>" +
   "<p>Reports are unverified and do not establish causation; confirm each record on its source page. Not affiliated with any regulator.</p>";
 }
+function renderStats(){
+ const box = $("stats"); if (!box) return;
+ const items = state.items, n = items.length;
+ const death = items.filter(x => (x.severity||"").toLowerCase() === "death").length;
+ const inj = items.filter(x => (x.severity||"").toLowerCase() === "injury").length;
+ const c1 = items.filter(x => /(class|type) i$/i.test(x.severity||"")).length;
+ const byYear = {};
+ items.forEach(x => { const y = String(x.date||"").slice(0,4); if (/^\d{4}$/.test(y)) byYear[y] = (byYear[y]||0)+1; });
+ const years = Object.keys(byYear).sort();
+ const maxY = Math.max(1, ...years.map(y => byYear[y]));
+ const byTitle = {};
+ items.forEach(x => { const tt = String(x.title||"").trim(); if (tt) byTitle[tt] = (byTitle[tt]||0)+1; });
+ const tops = Object.entries(byTitle).filter(p => p[1] > 1).sort((a,b) => b[1]-a[1]).slice(0,5);
+ const byMfr = {};
+ items.forEach(x => { const ex = x.extra||{}; const m = Object.entries(ex).find(p => /manufactur|company|firm/i.test(p[0])); if (m && String(m[1]).trim()) byMfr[m[1]] = (byMfr[m[1]]||0)+1; });
+ const mfrs = Object.entries(byMfr).sort((a,b) => b[1]-a[1]).slice(0,5);
+ const sales = Number(($("rp-sales").value||"").replace(/[^0-9.]/g, "")) || 0;
+ box.innerHTML = `<div class="statrow"><div><b>${death.toLocaleString()}</b> death(s) · <b>${inj.toLocaleString()}</b> injur(ies) · <b>${c1.toLocaleString()}</b> Class I recall(s) · ${n.toLocaleString()} result(s) total</div>` +
+  (sales > 0 ? `<div>Reports per million units/population: <b>${(n/sales*1e6).toFixed(1)}</b> (${n.toLocaleString()} of ${sales.toLocaleString()})</div>` : `<div class="f">Enter "Units sold / population" in the review form to compute reports per million.</div>`) + `</div>` +
+  (years.length ? `<div class="bars" style="margin-top:10px">` + years.slice(-12).map(y => `<div class="r"><span>${y}</span><div class="b" style="width:${Math.max(2, byYear[y]/maxY*100)}%;background:var(--fda3)"></div><span class="v">${byYear[y]}</span></div>`).join("") + `</div>` : "") +
+  (tops.length ? `<div style="margin-top:10px"><b>Most reported:</b> ` + tops.map(p => `${esc(p[0])} (${p[1]})`).join(" · ") + `</div>` : "") +
+  (mfrs.length ? `<div style="margin-top:4px"><b>Top manufacturers:</b> ` + mfrs.map(p => `${esc(p[0])} (${p[1]})`).join(" · ") + `</div>` : "");
+}
 function render(){
  const it = visible();
+ renderStats();
  $("count").textContent = `${it.length.toLocaleString()} shown of ${state.items.length.toLocaleString()} loaded`;
  $("printhdr").textContent = `PMS Global Search · search: ${state.q} · ${$("scope").selectedOptions[0].textContent} · ${state.from || state.to ? (state.from || "start") + " to " + (state.to || "today") : "all dates"} · printed ${new Date().toISOString().slice(0,10)} · ${it.length} results`;
  $("printreport").innerHTML = printReportHTML();
