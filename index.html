@@ -90,11 +90,17 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
 .quick button{width:auto;min-height:30px;font-size:13px;padding:2px 12px;border-radius:999px;background:var(--panel)}
 .quick button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .retry{width:auto;min-height:30px;font-size:13px;padding:2px 12px;margin-top:4px}
-.rep{margin:6px 0 10px}
-.rep summary{cursor:pointer;font-weight:600;font-size:14px}
+.rep{margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 12px}
+.rep summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 2px;color:var(--acc)}
+.rep summary::-webkit-details-marker{display:none}
+.rep summary::before{content:"\25B6";font-size:11px;color:var(--mute);transition:transform .15s}
+.rep[open] summary::before{transform:rotate(90deg)}
+.rep summary:hover{color:var(--ink)}
+.rep summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
 .repgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
-.repgrid label{font-size:12.5px;color:var(--mute);display:block}
-.repgrid input,.repgrid select{min-height:36px;font-size:14px}
+.repgrid label{font-size:12.5px;color:var(--mute);display:grid;gap:4px;margin:0;font-weight:600}
+.repgrid input,.repgrid select{min-height:36px;font-size:14px;background:var(--bg)}
+.repgrid textarea{background:var(--bg)}
 .repgrid textarea{font:inherit;font-size:14px;width:100%}
 .repgrid .wide{grid-column:1/-1}
 .skel{opacity:.16;filter:grayscale(1);pointer-events:none}
@@ -167,7 +173,8 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
  </div>
  <p id="printhdr" class="f" style="display:none"></p>
  <div id="printreport" style="display:none"></div>
- <details id="repform" class="rep" hidden><summary>Review report details (printed with the report)</summary>
+ <details id="repform" class="rep" hidden><summary>Review report details</summary>
+  <p class="f" style="margin:2px 2px 0">Optional. Fill these in once; they are saved in this browser and printed with the report.</p>
   <div class="repgrid">
    <label>Reviewer<input id="rp-who" placeholder="Name, role"></label>
    <label>Device / model<input id="rp-dev" placeholder="Device name, model, manufacturer"></label>
