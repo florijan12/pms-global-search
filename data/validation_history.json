@@ -142,5 +142,15 @@
   "samples": 20,
   "failed": 0,
   "failures": []
+ },
+ {
+  "run_at": "2026-12-23 12:54 UTC",
+  "commit": "ed5689ed1210",
+  "checks": 9,
+  "samples": 20,
+  "failed": 1,
+  "failures": [
+   "Health Canada: completeness"
+  ]
  }
 ]
