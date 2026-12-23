@@ -1,24 +1,24 @@
 {
- "run_at": "2026-12-23 13:00 UTC",
- "commit": "d6aebaa54358",
+ "run_at": "2026-12-23 14:13 UTC",
+ "commit": "237c03027435",
  "sample_size": 5,
- "failed": 2,
+ "failed": 0,
  "checks": [
   {
    "source": "Health Canada",
    "check": "completeness",
    "expected": 9110,
-   "actual": 9107,
-   "status": "fail",
+   "actual": 9110,
+   "status": "pass",
    "detail": "medical-device notices in the live open data file vs the copy"
   },
   {
    "source": "Health Canada",
    "check": "currency",
    "expected": 0,
-   "actual": 3,
-   "status": "fail",
-   "detail": "of the 20 most recently updated live notices, missing from the copy: 82633, 83157, 83162"
+   "actual": 0,
+   "status": "pass",
+   "detail": "of the 20 most recently updated live notices, missing from the copy: none"
   },
   {
    "source": "Health Canada",
@@ -39,7 +39,7 @@
   {
    "source": "ANSM (France)",
    "check": "currency",
-   "expected": "20 device notice(s) on page 1",
+   "expected": "19 device notice(s) on page 1",
    "actual": "0 missing, 0 different",
    "status": "pass",
    "detail": "newest ANSM page vs the copy"
@@ -80,10 +80,10 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "56481",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/monaco",
+   "ref": "56478",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/abbvie-peg-peg-kit",
    "copy": {
-    "title": "  MONACO ",
+    "title": "  AbbVie PEG - PEG Kit ",
     "recall class": "Type III",
     "last updated": "2016-12-05"
    },
@@ -92,22 +92,22 @@
   },
   {
    "source": "Health Canada",
-   "ref": "75185",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/vantage-orian",
+   "ref": "75202",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/raystation-2",
    "copy": {
-    "title": "Vantage Orian",
+    "title": "Raystation",
     "recall class": "Type II",
-    "last updated": "2024-03-07"
+    "last updated": "2024-03-08"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "75852",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/heartstart-intrepid-monitordefibrillator-0",
+   "ref": "75849",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/cadd-solis-ambulatory-infusion-pump-ac-adaptor",
    "copy": {
-    "title": "HeartStart Intrepid Monitor/Defibrillator",
+    "title": "CADD-Solis Ambulatory Infusion Pump - AC Adaptor",
     "recall class": "Type II",
     "last updated": "2024-07-22"
    },
@@ -116,24 +116,24 @@
   },
   {
    "source": "Health Canada",
-   "ref": "64548",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/vitros-immunodiagnostic-products-hiv-combo-reagent-pack",
+   "ref": "64561",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/xpert-ev-assay",
    "copy": {
-    "title": "Vitros Immunodiagnostic Products HIV Combo Reagent Pack",
+    "title": "Xpert EV Assay",
     "recall class": "Type II",
-    "last updated": "2022-09-14"
+    "last updated": "2022-09-20"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "61881",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/yukon-anti-torque-alignment-tube-2020-10-28",
+   "ref": "61903",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/spectrum-iq-infusion-system-dose-iq-safety-software-2020-11-26",
    "copy": {
-    "title": "  YUKON ANTI TORQUE ALIGNMENT TUBE (2020-10-28) ",
+    "title": "  Spectrum IQ Infusion System with Dose IQ Safety Software (2020-11-26) ",
     "recall class": "Type II",
-    "last updated": "2020-12-04"
+    "last updated": "2020-12-11"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
@@ -200,60 +200,60 @@
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/reactif-urea-fs-diasys-diagnostic-systems",
-   "url": "https://ansm.sante.fr/informations-de-securite/reactif-urea-fs-diasys-diagnostic-systems",
+   "ref": "/informations-de-securite/fauteuil-roulant-electrique-scoot-control-commande-de-conduite-pour-accompagnateur-mo-vis-bv",
+   "url": "https://ansm.sante.fr/informations-de-securite/fauteuil-roulant-electrique-scoot-control-commande-de-conduite-pour-accompagnateur-mo-vis-bv",
    "copy": {
-    "title": "Réactif Urea FS – DiaSys Diagnostic Systems",
-    "date": "2023-11-24",
-    "reference": "/informations-de-securite/reactif-urea-fs-diasys-diagnostic-systems"
+    "title": "Fauteuil roulant électrique – Scoot Control (commande de conduite pour accompagnateur) – Mo-vis BV",
+    "date": "2023-11-28",
+    "reference": "/informations-de-securite/fauteuil-roulant-electrique-scoot-control-commande-de-conduite-pour-accompagnateur-mo-vis-bv"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics",
-   "url": "https://ansm.sante.fr/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics",
+   "ref": "/informations-de-securite/automate-cardiac-pipette-pour-cobas-h-232-roche-diagnostics",
+   "url": "https://ansm.sante.fr/informations-de-securite/automate-cardiac-pipette-pour-cobas-h-232-roche-diagnostics",
    "copy": {
-    "title": "Automate - Analyseur Atellica CH 930 - Siemens Healthcare Diagnostics",
+    "title": "Automate - Cardiac Pipette pour cobas h 232 - Roche Diagnostics",
     "date": "2019-10-31",
-    "reference": "/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics"
+    "reference": "/informations-de-securite/automate-cardiac-pipette-pour-cobas-h-232-roche-diagnostics"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/dispositif-de-telemetrie-apexpro-telemetry-system-ge-medical-systems",
-   "url": "https://ansm.sante.fr/informations-de-securite/dispositif-de-telemetrie-apexpro-telemetry-system-ge-medical-systems",
+   "ref": "/informations-de-securite/dispositif-intra-uterin-sethygyn-kit-complet-de-pose-et-sterilet-sterilet-seul-ancora-375-cu-normal-gold-t-r-et-novaplus-t-380-ag-maxi-t-380-ag-mini-t-380-ag-normal-t-380-cu-mini-t-380-cu-normal-eurogine-euromedial",
+   "url": "https://ansm.sante.fr/informations-de-securite/dispositif-intra-uterin-sethygyn-kit-complet-de-pose-et-sterilet-sterilet-seul-ancora-375-cu-normal-gold-t-r-et-novaplus-t-380-ag-maxi-t-380-ag-mini-t-380-ag-normal-t-380-cu-mini-t-380-cu-normal-eurogine-euromedial",
    "copy": {
-    "title": "Dispositif de télémétrie - ApexPro Telemetry System - GE Medical Systems",
+    "title": "Dispositif intra-utérin - Sethygyn (kit complet de pose et stérilet) - Stérilet seul Ancora 375 Cu Normal, Gold T® et Novaplus : T 380 Ag Maxi, T 380 Ag Mini, T 380 Ag Normal, T 380 Cu Mini, T 380 Cu Normal - Eurogine - Euromedial",
     "date": "2019-11-14",
-    "reference": "/informations-de-securite/dispositif-de-telemetrie-apexpro-telemetry-system-ge-medical-systems"
+    "reference": "/informations-de-securite/dispositif-intra-uterin-sethygyn-kit-complet-de-pose-et-sterilet-sterilet-seul-ancora-375-cu-normal-gold-t-r-et-novaplus-t-380-ag-maxi-t-380-ag-mini-t-380-ag-normal-t-380-cu-mini-t-380-cu-normal-eurogine-euromedial"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/materiel-dentaire-drill-extension-dentsply-sirona-france",
-   "url": "https://ansm.sante.fr/informations-de-securite/materiel-dentaire-drill-extension-dentsply-sirona-france",
+   "ref": "/informations-de-securite/pompe-a-insuline-externe-cartouche-a-insuline-kaleido-diabeloop-vicentra-bv-diabeloop-vicentra-bv",
+   "url": "https://ansm.sante.fr/informations-de-securite/pompe-a-insuline-externe-cartouche-a-insuline-kaleido-diabeloop-vicentra-bv-diabeloop-vicentra-bv",
    "copy": {
-    "title": "Matériel dentaire - Drill Extension - Dentsply Sirona France",
-    "date": "2020-08-12",
-    "reference": "/informations-de-securite/materiel-dentaire-drill-extension-dentsply-sirona-france"
+    "title": "Pompe à insuline externe - Cartouche à insuline Kaleido, Diabeloop, ViCentra BV - Diabeloop, ViCentra BV",
+    "date": "2020-08-13",
+    "reference": "/informations-de-securite/pompe-a-insuline-externe-cartouche-a-insuline-kaleido-diabeloop-vicentra-bv-diabeloop-vicentra-bv"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2536663",
-   "url": "https://ansm.sante.fr/informations-de-securite/centrale-de-surveillance-systemes-pic-ix-et-pic-ix-expand-philips",
+   "ref": "R2535693",
+   "url": "https://ansm.sante.fr/informations-de-securite/implantologie-dentaire-nexxzr-t-multi-a-3-5-w98-16-mm-sagemax-bioceramics-inc",
    "copy": {
-    "title": "Centrale de surveillance – Systèmes PIC iX et PIC iX Expand – Philips",
-    "date": "2026-01-06",
-    "reference": "R2536663"
+    "title": "Implantologie dentaire – NexxZr T Multi A.3.5 W98 -16 mm – Sagemax Bioceramics, Inc.",
+    "date": "2026-01-08",
+    "reference": "R2535693"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
@@ -320,9 +320,9 @@
   }
  ],
  "data_versions": {
-  "canada_devices.json": "2026-12-23 12:59 UTC",
+  "canada_devices.json": "2026-12-23 14:13 UTC",
   "mhra_fsn.json": "2026-12-23 11:16 UTC",
-  "ansm.json": "2026-12-23 11:16 UTC",
+  "ansm.json": "2026-12-23 14:13 UTC",
   "swissmedic.json": "2026-12-23 12:46 UTC"
  }
 }

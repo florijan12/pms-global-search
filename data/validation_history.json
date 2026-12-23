@@ -174,5 +174,13 @@
    "Health Canada: completeness",
    "Health Canada: currency"
   ]
+ },
+ {
+  "run_at": "2026-12-23 14:13 UTC",
+  "commit": "237c03027435",
+  "checks": 9,
+  "samples": 20,
+  "failed": 0,
+  "failures": []
  }
 ]
