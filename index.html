@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="One search across FDA MAUDE, FDA recalls, MHRA alerts and Health Canada medical device recalls.">
+<meta name="description" content="One search across FDA MAUDE, FDA recalls, MHRA alerts, Health Canada, ANSM and Swissmedic medical device safety notices.">
 <title>PMS Global Search</title>
 <link rel="alternate" type="application/rss+xml" title="PMS Global Search: all new safety notices" href="feeds/all.xml">
 <style>
@@ -104,6 +104,8 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
 .repgrid textarea{font:inherit;font-size:14px;width:100%}
 .repgrid .wide{grid-column:1/-1}
 .skel{opacity:.16;filter:grayscale(1);pointer-events:none}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(pointer:coarse){.chk{min-height:44px;padding:8px 16px 8px 10px}}
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0}
 .val{margin-top:36px;border-top:2px solid var(--line);padding-top:18px}
 .val h2{font-size:22px;margin:0 0 6px}.val h3{font-size:16px;margin:22px 0 6px}.val .lead{max-width:75ch;margin:0 0 10px}
@@ -133,6 +135,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
 </style>
 </head>
 <body>
+<noscript><p style="padding:12px 16px;background:#ffedd5;color:#9a3412">PMS Global Search needs JavaScript to query the regulator databases. Please enable JavaScript.</p></noscript>
 <a class="skip" href="#q">Skip to search</a>
 <header>
  <h1>PMS Global Search</h1>
@@ -193,6 +196,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
   </div>
  </details>
  <div class="scroll"><table class="stack" id="tbl" hidden>
+  <caption class="vh">Search results: date, source, type or severity, device or notice, and reference</caption>
   <thead><tr><th data-k="date" tabindex="0" aria-sort="descending">Date &#8595;</th><th data-k="src" tabindex="0" aria-sort="none">Source</th><th data-k="severity" tabindex="0" aria-sort="none">Type / severity</th><th data-k="title" tabindex="0" aria-sort="none">Device / notice</th><th data-k="id" tabindex="0" aria-sort="none">Reference</th></tr></thead>
   <tbody id="rows"></tbody></table></div>
  <div class="empty" id="empty" role="status" aria-live="polite">
@@ -563,7 +567,7 @@ renderRecent();
 document.querySelectorAll("#repform input[data-m]").forEach(c => { c.checked = store.get("pms_rp_m_" + c.dataset.m) === "1"; c.addEventListener("change", () => store.set("pms_rp_m_" + c.dataset.m, c.checked ? "1" : "0")); });
 document.getElementById("repform").addEventListener("toggle", () => store.set("pms_rp_open", document.getElementById("repform").open ? "1" : "0"));
 document.addEventListener("keydown", e => {
- if (e.key === "/" && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); $("q").focus(); }
+ if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); $("q").focus(); }
 });
 
 async function search(){
@@ -672,7 +676,7 @@ function render(){
  $("printhdr").textContent = `PMS Global Search · search: ${state.q} · ${$("scope").selectedOptions[0].textContent} · ${state.from || state.to ? (state.from || "start") + " to " + (state.to || "today") : "all dates"} · printed ${new Date().toISOString().slice(0,10)} · ${it.length} results`;
  $("printreport").innerHTML = printReportHTML();
  if (!it.length){ if (Object.values(state.src).some(s => s.loading)){
-  $("rows").innerHTML = Array.from({length:3}, () => `<tr class="skel"><td class="d">2026-01-01</td><td>████ ████</td><td>████</td><td><div>████████ ███████</div><div class="f">██████ ████ ███ ████████</div></td><td>█████</td></tr>`).join("");
+  $("rows").innerHTML = Array.from({length:3}, () => `<tr class="skel" aria-hidden="true"><td class="d">2026-01-01</td><td>████ ████</td><td>████</td><td><div>████████ ███████</div><div class="f">██████ ████ ███ ████████</div></td><td>█████</td></tr>`).join("");
   return;
  }
  $("rows").innerHTML = `<tr><td colspan="5" class="empty">No results for this search and these filters.</td></tr>`; return; }
@@ -689,7 +693,7 @@ function render(){
    <td data-l="Reference">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.id||"Open")}</a>` : esc(x.id)}</td></tr>`;
  }).join("") + (it.length > 1500 ? `<tr><td colspan="5" class="f">Showing the first 1,500 rows; use the filter or Export CSV for all.</td></tr>` : "");
 }
-$("flt").addEventListener("input", render); $("sev").addEventListener("change", render);
+let fltT; $("flt").addEventListener("input", () => { clearTimeout(fltT); fltT = setTimeout(render, 150); }); $("sev").addEventListener("change", render);
 function setSortUI(){
  document.querySelectorAll("#tbl th").forEach(h => h.textContent = h.textContent.replace(/ ?[↑↓]$/,""));
  const th = document.querySelector(`#tbl th[data-k="${state.sort.k}"]`); if (!th) return;
