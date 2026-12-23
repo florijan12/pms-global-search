@@ -1,14 +1,14 @@
 {
- "run_at": "2026-12-23 12:40 UTC",
- "commit": "1753a1dc4c79",
+ "run_at": "2026-12-23 12:46 UTC",
+ "commit": "5c4d7721e8fd",
  "sample_size": 5,
  "failed": 0,
  "checks": [
   {
    "source": "Health Canada",
    "check": "completeness",
-   "expected": 9110,
-   "actual": 9110,
+   "expected": 9107,
+   "actual": 9107,
    "status": "pass",
    "detail": "medical-device notices in the live open data file vs the copy"
   },
@@ -47,8 +47,8 @@
   {
    "source": "Swissmedic",
    "check": "completeness",
-   "expected": 11230,
-   "actual": 11230,
+   "expected": 11231,
+   "actual": 11231,
    "status": "pass",
    "detail": "publications reported by the Swissmedic list vs records in the copy"
   },
@@ -80,10 +80,10 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "56478",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/abbvie-peg-peg-kit",
+   "ref": "56481",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/monaco",
    "copy": {
-    "title": "  AbbVie PEG - PEG Kit ",
+    "title": "  MONACO ",
     "recall class": "Type III",
     "last updated": "2016-12-05"
    },
@@ -92,22 +92,22 @@
   },
   {
    "source": "Health Canada",
-   "ref": "75202",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/raystation-2",
+   "ref": "75185",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/vantage-orian",
    "copy": {
-    "title": "Raystation",
+    "title": "Vantage Orian",
     "recall class": "Type II",
-    "last updated": "2024-03-08"
+    "last updated": "2024-03-07"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "75849",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/cadd-solis-ambulatory-infusion-pump-ac-adaptor",
+   "ref": "75852",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/heartstart-intrepid-monitordefibrillator-0",
    "copy": {
-    "title": "CADD-Solis Ambulatory Infusion Pump - AC Adaptor",
+    "title": "HeartStart Intrepid Monitor/Defibrillator",
     "recall class": "Type II",
     "last updated": "2024-07-22"
    },
@@ -116,24 +116,24 @@
   },
   {
    "source": "Health Canada",
-   "ref": "64561",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/xpert-ev-assay",
+   "ref": "64548",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/vitros-immunodiagnostic-products-hiv-combo-reagent-pack",
    "copy": {
-    "title": "Xpert EV Assay",
+    "title": "Vitros Immunodiagnostic Products HIV Combo Reagent Pack",
     "recall class": "Type II",
-    "last updated": "2022-09-20"
+    "last updated": "2022-09-14"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "61903",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/spectrum-iq-infusion-system-dose-iq-safety-software-2020-11-26",
+   "ref": "61881",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/yukon-anti-torque-alignment-tube-2020-10-28",
    "copy": {
-    "title": "  Spectrum IQ Infusion System with Dose IQ Safety Software (2020-11-26) ",
+    "title": "  YUKON ANTI TORQUE ALIGNMENT TUBE (2020-10-28) ",
     "recall class": "Type II",
-    "last updated": "2020-12-11"
+    "last updated": "2020-12-04"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
@@ -260,11 +260,11 @@
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20210518_20",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210518_20/documents/3",
+   "ref": "Vk_20210520_01",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210520_01/documents/2",
    "copy": {
-    "manufacturer": "Laboratorium Dr. G. Bichsel AG",
-    "device": "Kaliumzusatzlösung für Hämodialysekonzentrate",
+    "manufacturer": "Angiomed GmbH & Co. Medizintechnik KG",
+    "device": "Venovo Venous Stent System",
     "date": "2021-05-25"
    },
    "status": "pass",
@@ -272,11 +272,11 @@
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20171227_03",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20171227_03/documents/3",
+   "ref": "Vk_20171229_05",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20171229_05/documents/0",
    "copy": {
-    "manufacturer": "Covidien LLC",
-    "device": "Signia Power Handle",
+    "manufacturer": "TORNIER SAS",
+    "device": "Salto Talaris Tibial Components",
     "date": "2018-01-03"
    },
    "status": "pass",
@@ -284,11 +284,11 @@
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20060206_02",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20060206_02/documents/0",
+   "ref": "Vk_20060207_02",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20060207_02/documents/0",
    "copy": {
-    "manufacturer": "BioMérieux ",
-    "device": "Campylosel Agar; Columbia ANC Agar with 5% Sheepblood; Mueller Hinton 2 + 5 % Sheepblood",
+    "manufacturer": "Baxter Healthcare Corporation ",
+    "device": "Amicus cell separator",
     "date": "2006-02-15"
    },
    "status": "pass",
@@ -296,11 +296,11 @@
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20161123_06",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20161123_06/documents/2",
+   "ref": "Vk_20161123_07",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20161123_07/documents/2",
    "copy": {
-    "manufacturer": "Siemens Healthcare GmbH",
-    "device": "Artis Zee",
+    "manufacturer": "Haag-Streit AG",
+    "device": "EyeSuite DICOM Option / DICOM Lizenz",
     "date": "2016-12-05"
    },
    "status": "pass",
@@ -308,11 +308,11 @@
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20210901_10",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210901_10/documents/0",
+   "ref": "Vk_20210903_21",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210903_21/documents/1",
    "copy": {
-    "manufacturer": "Datex-Ohmeda, Inc (GE Healthcare)",
-    "device": "Flow Sensors used in the GEHC anesthesia machines",
+    "manufacturer": "Agilent Technologies Singapore Pte Ltd.",
+    "device": "EnVision FLEX Hematoxylin (Link)",
     "date": "2021-09-08"
    },
    "status": "pass",
@@ -320,9 +320,9 @@
   }
  ],
  "data_versions": {
-  "canada_devices.json": "2026-12-23 12:40 UTC",
+  "canada_devices.json": "2026-12-23 12:46 UTC",
   "mhra_fsn.json": "2026-12-23 11:16 UTC",
   "ansm.json": "2026-12-23 11:16 UTC",
-  "swissmedic.json": "2026-12-23 11:16 UTC"
+  "swissmedic.json": "2026-12-23 12:46 UTC"
  }
 }
