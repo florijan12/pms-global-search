@@ -90,6 +90,13 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
 .quick button{width:auto;min-height:30px;font-size:13px;padding:2px 12px;border-radius:999px;background:var(--panel)}
 .quick button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .retry{width:auto;min-height:30px;font-size:13px;padding:2px 12px;margin-top:4px}
+.rep{margin:6px 0 10px}
+.rep summary{cursor:pointer;font-weight:600;font-size:14px}
+.repgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
+.repgrid label{font-size:12.5px;color:var(--mute);display:block}
+.repgrid input,.repgrid select{min-height:36px;font-size:14px}
+.repgrid textarea{font:inherit;font-size:14px;width:100%}
+.repgrid .wide{grid-column:1/-1}
 .skel{opacity:.16;filter:grayscale(1);pointer-events:none}
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0}
 .val{margin-top:36px;border-top:2px solid var(--line);padding-top:18px}
@@ -160,6 +167,24 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
  </div>
  <p id="printhdr" class="f" style="display:none"></p>
  <div id="printreport" style="display:none"></div>
+ <details id="repform" class="rep" hidden><summary>Review report details (printed with the report)</summary>
+  <div class="repgrid">
+   <label>Reviewer<input id="rp-who" placeholder="Name, role"></label>
+   <label>Device / model<input id="rp-dev" placeholder="Device name, model, manufacturer"></label>
+   <label>Risk class<select id="rp-class"><option value="">(not stated)</option><option>Class I</option><option>Class IIa</option><option>Class IIb</option><option>Class III</option><option>IVD</option><option>Unknown</option></select></label>
+   <label>Basic UDI-DI<input id="rp-udi" placeholder="Basic UDI-DI or reference"></label>
+   <label>Review type<select id="rp-type"><option>Periodic review</option><option>Quarterly</option><option>Annual</option><option>PSUR input</option><option>Event-driven</option></select></label>
+   <label>Units sold / population (optional)<input id="rp-sales" placeholder="Manufacturer-internal data"></label>
+   <label class="wide">Conclusions<textarea id="rp-concl" rows="2" placeholder="Benefit-risk commentary, signals identified, comparison with previous period"></textarea></label>
+   <label class="wide">Actions<textarea id="rp-actions" rows="2" placeholder="Actions taken (CAPA), or justification that none was required"></textarea></label>
+  </div>
+  <div class="f" style="margin-top:8px">Other public sources checked manually:
+   <label class="chk"><input type="checkbox" data-m="BfArM (DE)">BfArM (DE)</label>
+   <label class="chk"><input type="checkbox" data-m="EUDAMED device search">EUDAMED</label>
+   <label class="chk"><input type="checkbox" data-m="ANVISA (BR)">ANVISA</label>
+   <label class="chk"><input type="checkbox" data-m="Literature search">Literature</label>
+  </div>
+ </details>
  <div class="scroll"><table class="stack" id="tbl" hidden>
   <thead><tr><th data-k="date" tabindex="0" aria-sort="descending">Date &#8595;</th><th data-k="src" tabindex="0" aria-sort="none">Source</th><th data-k="severity" tabindex="0" aria-sort="none">Type / severity</th><th data-k="title" tabindex="0" aria-sort="none">Device / notice</th><th data-k="id" tabindex="0" aria-sort="none">Reference</th></tr></thead>
   <tbody id="rows"></tbody></table></div>
@@ -527,6 +552,8 @@ function renderRecent(){
  if (r.length){ const x = document.createElement("button"); x.type = "button"; x.title = "Clear recent searches"; x.textContent = "\u00d7"; x.addEventListener("click", () => { store.set("pms_recent", "[]"); renderRecent(); }); el.appendChild(x); }
 }
 renderRecent();
+["rp-who","rp-dev","rp-class","rp-udi","rp-type","rp-sales","rp-concl","rp-actions"].forEach(id => { const el = $(id); el.value = store.get("pms_rp_" + id) || ""; el.addEventListener("input", () => store.set("pms_rp_" + id, el.value)); });
+document.querySelectorAll("#repform input[data-m]").forEach(c => { c.checked = store.get("pms_rp_m_" + c.dataset.m) === "1"; c.addEventListener("change", () => store.set("pms_rp_m_" + c.dataset.m, c.checked ? "1" : "0")); });
 document.addEventListener("keydown", e => {
  if (e.key === "/" && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); $("q").focus(); }
 });
@@ -541,7 +568,7 @@ async function search(){
  const terms = state.pq.groups.flat();
  HL = state.scope === "code" ? null : new RegExp("(" + terms.map(termSrc).join("|") + ")", "giu");
  state.items = []; state.src = {}; state.hide = new Set(); const run = ++state.run;
- $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("insight").hidden = false;
+ $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("insight").hidden = false; $("repform").hidden = false;
  [...sel].forEach(s => state.src[s] = {loading:true, page:0, got:0});
  renderStrip(); render(); renderLinks();
  store.set("pms_last", JSON.stringify({q:state.q,scope:state.scope,from:state.from,to:state.to}));
@@ -619,8 +646,16 @@ function printReportHTML(){
   return `<tr><td>${esc(SRC[s].n)} (${SRC[s].r})</td><td>${(st.total||0).toLocaleString()}</td><td>${(st.got||0).toLocaleString()}</td><td>${st.excluded||0}</td><td>${st.error ? "source error" : "ok"}</td></tr>`; }).join("");
  const filters = [$("flt").value.trim() ? `text "${$("flt").value.trim()}"` : "", $("sev").value ? `severity ${$("sev").selectedOptions[0].textContent}` : "", state.hide.size ? `hidden: ${[...state.hide].map(s => SRC[s].n).join(", ")}` : ""].filter(Boolean).join("; ");
  const val = VAL ? `<p>Daily data reconciliation: run ${esc(VAL.run_at)}${VAL.commit ? `, build ${esc(VAL.commit)}` : ""} - <b>${VAL.checks.filter(c => c.status === "pass").length} of ${VAL.checks.length} checks passed</b>, ${VAL.samples.filter(x => x.status === "pass").length} of ${VAL.samples.length} sampled records matched the source.</p>` : "<p>Daily data reconciliation: not available.</p>";
- return (rows ? `<table><tr><th>Source</th><th>Total matches</th><th>Loaded</th><th>Excluded by -terms</th><th>Status</th></tr>${rows}</table>` : "") +
-  `<p>Filters: ${esc(filters || "none")}. Link to this search: ${esc(location.href)}</p>` + val +
+ const vis = visible();
+ const sev = `Severity summary: ${vis.filter(x => (x.severity||"").toLowerCase() === "death").length} death(s), ${vis.filter(x => (x.severity||"").toLowerCase() === "injury").length} injur(ies), ${vis.filter(x => /(class|type) i$/i.test(x.severity||"")).length} Class I / Type I recall(s), of ${vis.length} row(s) shown.`;
+ const det = [["Reviewer", $("rp-who").value], ["Device / model", $("rp-dev").value], ["Risk class", $("rp-class").value], ["Basic UDI-DI", $("rp-udi").value], ["Review type", $("rp-type").value], ["Units sold / population", $("rp-sales").value], ["Conclusions", $("rp-concl").value], ["Actions", $("rp-actions").value]].filter(p => String(p[1]||"").trim());
+ const manual = [...document.querySelectorAll("#repform input[data-m]:checked")].map(c => c.dataset.m);
+ return (det.length ? `<table><tr><th colspan="2">Review report details</th></tr>${det.map(([a,b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>` : "") +
+  (rows ? `<table><tr><th>Source</th><th>Total matches</th><th>Loaded</th><th>Excluded by -terms</th><th>Status</th></tr>${rows}</table>` : "") +
+  `<p>${esc(sev)}</p>` +
+  `<p>Filters: ${esc(filters || "none")}. Link to this search: ${esc(location.href)}</p>` +
+  (manual.length ? `<p>Other public sources checked manually: ${esc(manual.join(", "))}.</p>` : "") + val +
+  "<p>Scope: this report documents the review of public vigilance data (regulator databases and registers, and publicly available information on similar devices) as an input to the manufacturer's post-market surveillance process (EU MDR Article 86 / Annex III 5.1); it is not itself a PSUR.</p>" +
   "<p>Reports are unverified and do not establish causation; confirm each record on its source page. Not affiliated with any regulator.</p>";
 }
 function render(){
