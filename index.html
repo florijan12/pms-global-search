@@ -108,6 +108,10 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
 @media print{
  header,form,.srcs,.tools,.more,#feeds,#validation,footer,details{display:none!important}
  #printhdr{display:block!important}
+ #printreport{display:block!important}
+ #printreport table{width:100%;border-collapse:collapse;font-size:10px;margin:6px 0}
+ #printreport th,#printreport td{border:1px solid #999;padding:3px 5px;text-align:left}
+ #printreport p{font-size:10px;margin:4px 0}
  body{font:12px/1.4 Georgia,serif}
  table{font-size:11px}td,th{padding:4px 6px}
  td.d{white-space:normal}
@@ -153,6 +157,7 @@ mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padd
   <span class="count" id="count" role="status" aria-live="polite"></span>
  </div>
  <p id="printhdr" class="f" style="display:none"></p>
+ <div id="printreport" style="display:none"></div>
  <div class="scroll"><table class="stack" id="tbl" hidden>
   <thead><tr><th data-k="date" tabindex="0" aria-sort="descending">Date &#8595;</th><th data-k="src" tabindex="0" aria-sort="none">Source</th><th data-k="severity" tabindex="0" aria-sort="none">Type / severity</th><th data-k="title" tabindex="0" aria-sort="none">Device / notice</th><th data-k="id" tabindex="0" aria-sort="none">Reference</th></tr></thead>
   <tbody id="rows"></tbody></table></div>
@@ -607,10 +612,20 @@ function visible(){
  return it.sort((a,b) => { const A = a[k]||"", B = b[k]||""; return A < B ? -d : A > B ? d : 0; });
 }
 
+function printReportHTML(){
+ const rows = Object.keys(state.src).map(s => { const st = state.src[s] || {};
+  return `<tr><td>${esc(SRC[s].n)} (${SRC[s].r})</td><td>${(st.total||0).toLocaleString()}</td><td>${(st.got||0).toLocaleString()}</td><td>${st.excluded||0}</td><td>${st.error ? "source error" : "ok"}</td></tr>`; }).join("");
+ const filters = [$("flt").value.trim() ? `text "${$("flt").value.trim()}"` : "", $("sev").value ? `severity ${$("sev").selectedOptions[0].textContent}` : "", state.hide.size ? `hidden: ${[...state.hide].map(s => SRC[s].n).join(", ")}` : ""].filter(Boolean).join("; ");
+ const val = VAL ? `<p>Daily data reconciliation: run ${esc(VAL.run_at)}${VAL.commit ? `, build ${esc(VAL.commit)}` : ""} - <b>${VAL.checks.filter(c => c.status === "pass").length} of ${VAL.checks.length} checks passed</b>, ${VAL.samples.filter(x => x.status === "pass").length} of ${VAL.samples.length} sampled records matched the source.</p>` : "<p>Daily data reconciliation: not available.</p>";
+ return (rows ? `<table><tr><th>Source</th><th>Total matches</th><th>Loaded</th><th>Excluded by -terms</th><th>Status</th></tr>${rows}</table>` : "") +
+  `<p>Filters: ${esc(filters || "none")}. Link to this search: ${esc(location.href)}</p>` + val +
+  "<p>Reports are unverified and do not establish causation; confirm each record on its source page. Not affiliated with any regulator.</p>";
+}
 function render(){
  const it = visible();
  $("count").textContent = `${it.length.toLocaleString()} shown of ${state.items.length.toLocaleString()} loaded`;
  $("printhdr").textContent = `PMS Global Search · search: ${state.q} · ${$("scope").selectedOptions[0].textContent} · ${state.from || state.to ? (state.from || "start") + " to " + (state.to || "today") : "all dates"} · printed ${new Date().toISOString().slice(0,10)} · ${it.length} results`;
+ $("printreport").innerHTML = printReportHTML();
  if (!it.length){ if (Object.values(state.src).some(s => s.loading)){
   $("rows").innerHTML = Array.from({length:3}, () => `<tr class="skel"><td class="d">2026-01-01</td><td>████ ████</td><td>████</td><td><div>████████ ███████</div><div class="f">██████ ████ ███ ████████</div></td><td>█████</td></tr>`).join("");
   return;
