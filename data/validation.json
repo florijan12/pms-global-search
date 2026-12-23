@@ -1,14 +1,14 @@
 {
- "run_at": "2026-12-22 11:43 UTC",
- "commit": "e859f7bb2b25",
+ "run_at": "2026-12-23 11:16 UTC",
+ "commit": "f491e7ccad4a",
  "sample_size": 5,
  "failed": 0,
  "checks": [
   {
    "source": "Health Canada",
    "check": "completeness",
-   "expected": 9106,
-   "actual": 9106,
+   "expected": 9110,
+   "actual": 9110,
    "status": "pass",
    "detail": "medical-device notices in the live open data file vs the copy"
   },
@@ -31,15 +31,15 @@
   {
    "source": "MHRA FSN notices",
    "check": "completeness",
-   "expected": 630,
-   "actual": 630,
+   "expected": 631,
+   "actual": 631,
    "status": "pass",
-   "detail": "weekly FSN lists on GOV.UK vs lists in the copy (8197 notices split out of them)"
+   "detail": "weekly FSN lists on GOV.UK vs lists in the copy (8218 notices split out of them)"
   },
   {
    "source": "ANSM (France)",
    "check": "currency",
-   "expected": "19 device notice(s) on page 1",
+   "expected": "20 device notice(s) on page 1",
    "actual": "0 missing, 0 different",
    "status": "pass",
    "detail": "newest ANSM page vs the copy"
@@ -47,8 +47,8 @@
   {
    "source": "Swissmedic",
    "check": "completeness",
-   "expected": 11225,
-   "actual": 11225,
+   "expected": 11230,
+   "actual": 11230,
    "status": "pass",
    "detail": "publications reported by the Swissmedic list vs records in the copy"
   },
@@ -72,7 +72,7 @@
    "source": "MHRA alerts",
    "check": "live query",
    "expected": "> 0",
-   "actual": 1486,
+   "actual": 1488,
    "status": "pass",
    "detail": "searched live by the page through the GOV.UK search API"
   }
@@ -80,249 +80,249 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "82380",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/heartsiner-samaritanr-pad-sam-350psam-360psam-500p-membrane-tail",
+   "ref": "56478",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/abbvie-peg-peg-kit",
    "copy": {
-    "title": "HeartSine® Samaritan® PAD SAM 350P/SAM 360P/SAM 500P - Membrane Tail",
-    "recall class": "Type II",
-    "last updated": "2026-07-23"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "74923",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/sofsilktm-braided-silk-sutures",
-   "copy": {
-    "title": "Sofsilk™ Braided Silk Sutures",
-    "recall class": "Type I",
-    "last updated": "2024-01-17"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "55767",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/varian-head-frame",
-   "copy": {
-    "title": "  Varian Head Frame ",
-    "recall class": "Type II",
-    "last updated": "2016-11-18"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "47989",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/python-over-wire-embolectomy-catheters-2019-10-24",
-   "copy": {
-    "title": "  Python Over-The-Wire Embolectomy Catheters (2019-10-24) ",
-    "recall class": "Type II",
-    "last updated": "2019-12-06"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "57885",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/philips-sonicare-easyclean-electric-toothbrush-2017-11-03",
-   "copy": {
-    "title": "  PHILIPS SONICARE EASYCLEAN ELECTRIC TOOTHBRUSH (2017-11-03) ",
+    "title": "  AbbVie PEG - PEG Kit ",
     "recall class": "Type III",
-    "last updated": "2017-11-22"
+    "last updated": "2016-12-05"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "75202",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/raystation-2",
+   "copy": {
+    "title": "Raystation",
+    "recall class": "Type II",
+    "last updated": "2024-03-08"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "75849",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/cadd-solis-ambulatory-infusion-pump-ac-adaptor",
+   "copy": {
+    "title": "CADD-Solis Ambulatory Infusion Pump - AC Adaptor",
+    "recall class": "Type II",
+    "last updated": "2024-07-22"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "64561",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/xpert-ev-assay",
+   "copy": {
+    "title": "Xpert EV Assay",
+    "recall class": "Type II",
+    "last updated": "2022-09-20"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "61903",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/spectrum-iq-infusion-system-dose-iq-safety-software-2020-11-26",
+   "copy": {
+    "title": "  Spectrum IQ Infusion System with Dose IQ Safety Software (2020-11-26) ",
+    "recall class": "Type II",
+    "last updated": "2020-12-11"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2019/002/028/487/026",
-   "url": "https://mhra-gov.filecamp.com/s/qYMom4lZYcFb1E0O/d",
+   "ref": "31369249",
+   "url": "https://mhra-gov.filecamp.com/s/d/akkd8JSkZ4Kyo3Dc",
    "copy": {
-    "manufacturer": "Luminex",
-    "device": "ARIES products, see attached FSN",
-    "MHRA reference": "2019/002/028/487/026"
+    "manufacturer": "Laborie",
+    "device": "Flowstar",
+    "MHRA reference": "31369249"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2016/011/001/291/015",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-31-october-4-november-2016",
+   "ref": "2021/008/003/601/002",
+   "url": "https://mhra-gov.filecamp.com/s/yS2ognbdRMZez4fw/d",
    "copy": {
-    "manufacturer": "Gambro",
-    "device": "115244: AK 98, 230V, Efficient 115248: AK 98,230V, Bio Version, 115250: AK 98, 230V, Self-Care 955403: AK 98, 230V Bio, v2",
-    "MHRA reference": "2016/011/001/291/015"
+    "manufacturer": "B Braun",
+    "device": "MONOSYN UNDYED 5/0 (1) 45CM DGMP13",
+    "MHRA reference": "2021/008/003/601/002"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2018/008/009/601/004",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-13-august-to-17-august",
+   "ref": "2017/011/022/601/016",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-20-to-24-november-2017",
    "copy": {
-    "manufacturer": "Siemens",
-    "device": "YSIO Systems",
-    "MHRA reference": "2018/008/009/601/004"
+    "manufacturer": "Iris Diagnostics (a Division of Iris International Inc.)",
+    "device": "iQ200 Series Urine Microscopy Analyzer",
+    "MHRA reference": "2017/011/022/601/016"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "35504362 2025/005/006/601/088",
-   "url": "https://mhra-gov.filecamp.com/s/d/JT7lJCp46EqxKUqQ",
+   "ref": "2020/005/014/601/004",
+   "url": "https://mhra-gov.filecamp.com/s/xGDiO7ckjLPRiCQd/d",
    "copy": {
     "manufacturer": "Beckman Coulter",
-    "device": "DxI 9000 Access Immunoassay Analyzer",
-    "MHRA reference": "35504362 2025/005/006/601/088"
+    "device": "Remisol Advance",
+    "MHRA reference": "2020/005/014/601/004"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "38594015 2026/002/020/601/102",
-   "url": "https://mhra-gov.filecamp.com/s/d/xtOOJgnl8odRzbp5",
+   "ref": "2017/012/019/291/016",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-18-to-22-december-2017",
    "copy": {
-    "manufacturer": "IMACTIS",
-    "device": "CT-Navigation System",
-    "MHRA reference": "38594015 2026/002/020/601/102"
+    "manufacturer": "Boston Scientific",
+    "device": "ACCOLADE, ALTRUA 2, ESSENTIO, PROPONENT, VALITUDE, VISIONIST",
+    "MHRA reference": "2017/012/019/291/016"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2604373",
-   "url": "https://ansm.sante.fr/informations-de-securite/automates-systemes-danalyse-chimique-vitros-plusieurs-references-quidelortho",
+   "ref": "/informations-de-securite/reactif-urea-fs-diasys-diagnostic-systems",
+   "url": "https://ansm.sante.fr/informations-de-securite/reactif-urea-fs-diasys-diagnostic-systems",
    "copy": {
-    "title": "Automates systèmes d'analyse chimique Vitros (plusieurs références*) – Quidelortho",
-    "date": "2026-02-19",
-    "reference": "R2604373"
+    "title": "Réactif Urea FS – DiaSys Diagnostic Systems",
+    "date": "2023-11-24",
+    "reference": "/informations-de-securite/reactif-urea-fs-diasys-diagnostic-systems"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2529574",
-   "url": "https://ansm.sante.fr/informations-de-securite/accessoire-rx-supports-ch-200-et-ch-200m-pour-systems-radspeed-safire-et-radspeed-pro-shimadzu",
+   "ref": "/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics",
+   "url": "https://ansm.sante.fr/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics",
    "copy": {
-    "title": "Accessoire RX – Supports CH-200 et CH-200M pour systems RADspeed safire et RADspeed Pro – Shimadzu",
-    "date": "2025-10-30",
-    "reference": "R2529574"
+    "title": "Automate - Analyseur Atellica CH 930 - Siemens Healthcare Diagnostics",
+    "date": "2019-10-31",
+    "reference": "/informations-de-securite/automate-analyseur-atellica-ch-930-siemens-healthcare-diagnostics"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/reactif-colorant-de-giemsa-pour-automate-sp-ral-diagnostics-1",
-   "url": "https://ansm.sante.fr/informations-de-securite/reactif-colorant-de-giemsa-pour-automate-sp-ral-diagnostics-1",
+   "ref": "/informations-de-securite/dispositif-de-telemetrie-apexpro-telemetry-system-ge-medical-systems",
+   "url": "https://ansm.sante.fr/informations-de-securite/dispositif-de-telemetrie-apexpro-telemetry-system-ge-medical-systems",
    "copy": {
-    "title": "Réactif Colorant de Giemsa pour automate SP - Ral Diagnostics",
-    "date": "2019-10-10",
-    "reference": "/informations-de-securite/reactif-colorant-de-giemsa-pour-automate-sp-ral-diagnostics-1"
+    "title": "Dispositif de télémétrie - ApexPro Telemetry System - GE Medical Systems",
+    "date": "2019-11-14",
+    "reference": "/informations-de-securite/dispositif-de-telemetrie-apexpro-telemetry-system-ge-medical-systems"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2518880",
-   "url": "https://ansm.sante.fr/informations-de-securite/lap-logiciel-daide-a-la-prescription-maincare-ic-module-prescription-maincare-solutions-4",
+   "ref": "/informations-de-securite/materiel-dentaire-drill-extension-dentsply-sirona-france",
+   "url": "https://ansm.sante.fr/informations-de-securite/materiel-dentaire-drill-extension-dentsply-sirona-france",
    "copy": {
-    "title": "LAP : logiciel d'aide à la prescription – Maincare IC module prescription – Maincare Solutions",
-    "date": "2025-08-07",
-    "reference": "R2518880"
+    "title": "Matériel dentaire - Drill Extension - Dentsply Sirona France",
+    "date": "2020-08-12",
+    "reference": "/informations-de-securite/materiel-dentaire-drill-extension-dentsply-sirona-france"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2607971",
-   "url": "https://ansm.sante.fr/informations-de-securite/biochimie-reactif-vitros-microslide-mg-quidelortho",
+   "ref": "R2536663",
+   "url": "https://ansm.sante.fr/informations-de-securite/centrale-de-surveillance-systemes-pic-ix-et-pic-ix-expand-philips",
    "copy": {
-    "title": "Biochimie – Réactif Vitros MicroSlide Mg – QuidelOrtho",
-    "date": "2026-03-23",
-    "reference": "R2607971"
+    "title": "Centrale de surveillance – Systèmes PIC iX et PIC iX Expand – Philips",
+    "date": "2026-01-06",
+    "reference": "R2536663"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20241101_22",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20241101_22/documents/0",
+   "ref": "Vk_20210518_20",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210518_20/documents/3",
    "copy": {
-    "manufacturer": "Biomet Sports Medical llc",
-    "device": "JuggerLoc Drill Guide",
-    "date": "2024-11-06"
+    "manufacturer": "Laboratorium Dr. G. Bichsel AG",
+    "device": "Kaliumzusatzlösung für Hämodialysekonzentrate",
+    "date": "2021-05-25"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20190410_09",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20190410_09/documents/3",
+   "ref": "Vk_20171227_03",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20171227_03/documents/3",
    "copy": {
-    "manufacturer": "Berchtold GmbH & Co. KG",
-    "device": "Light Head Cover, Printed, F 528 / F628",
-    "date": "2019-04-16"
+    "manufacturer": "Covidien LLC",
+    "device": "Signia Power Handle",
+    "date": "2018-01-03"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20170313_08",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20170313_08/documents/0",
+   "ref": "Vk_20060206_02",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20060206_02/documents/0",
    "copy": {
-    "manufacturer": "Storz Karl GmbH & Co",
-    "device": "FLIPPTACK, Fixationsbutton",
-    "date": "2017-03-20"
+    "manufacturer": "BioMérieux ",
+    "device": "Campylosel Agar; Columbia ANC Agar with 5% Sheepblood; Mueller Hinton 2 + 5 % Sheepblood",
+    "date": "2006-02-15"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20240430_02",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20240430_02/documents/3",
+   "ref": "Vk_20161123_06",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20161123_06/documents/2",
    "copy": {
-    "manufacturer": "Gyrus ACMI Inc.",
-    "device": "INSTACLEAR SHEATH",
-    "date": "2024-05-03"
+    "manufacturer": "Siemens Healthcare GmbH",
+    "device": "Artis Zee",
+    "date": "2016-12-05"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20211007_26",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20211007_26/documents/3",
+   "ref": "Vk_20210901_10",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210901_10/documents/0",
    "copy": {
-    "manufacturer": "3M Company",
-    "device": "3M Lingual Retainer Wire",
-    "date": "2021-10-18"
+    "manufacturer": "Datex-Ohmeda, Inc (GE Healthcare)",
+    "device": "Flow Sensors used in the GEHC anesthesia machines",
+    "date": "2021-09-08"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   }
  ],
  "data_versions": {
-  "canada_devices.json": "2026-12-19 10:07 UTC",
-  "mhra_fsn.json": "2026-12-16 00:28 UTC",
-  "ansm.json": "2026-12-22 11:43 UTC",
-  "swissmedic.json": "2026-12-22 11:43 UTC"
+  "canada_devices.json": "2026-12-23 11:16 UTC",
+  "mhra_fsn.json": "2026-12-23 11:16 UTC",
+  "ansm.json": "2026-12-23 11:16 UTC",
+  "swissmedic.json": "2026-12-23 11:16 UTC"
  }
 }
