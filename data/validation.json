@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-23 14:31 UTC",
- "commit": "53741b6d4865",
+ "run_at": "2026-12-24 11:38 UTC",
+ "commit": "b2ae417de114",
  "sample_size": 5,
  "failed": 0,
  "checks": [
@@ -39,7 +39,7 @@
   {
    "source": "ANSM (France)",
    "check": "currency",
-   "expected": "19 device notice(s) on page 1",
+   "expected": "18 device notice(s) on page 1",
    "actual": "0 missing, 0 different",
    "status": "pass",
    "detail": "newest ANSM page vs the copy"
@@ -80,240 +80,240 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "56478",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/abbvie-peg-peg-kit",
+   "ref": "51174",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/syngo-imaging-system-luk-2014-04-17",
    "copy": {
-    "title": "  AbbVie PEG - PEG Kit ",
+    "title": "  Syngo Imaging - System Luk (2014-04-17) ",
+    "recall class": "Type II",
+    "last updated": "2014-05-05"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "61847",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/mayfield-a2000-skull-clamp-instruction-manual-2020-11-11",
+   "copy": {
+    "title": "  Mayfield A2000 Skull Clamp Instruction Manual (2020-11-11) ",
+    "recall class": "Type II",
+    "last updated": "2020-11-20"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "50204",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/philips-intellispace-pacs-2013-10-14",
+   "copy": {
+    "title": "  Philips Intellispace PACS (2013-10-14) ",
+    "recall class": "Type II",
+    "last updated": "2013-11-07"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "75025",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/medline-packs-sofsilktm-braided-silk-sutures-and-ti-crontm-coated-braided-polyester",
+   "copy": {
+    "title": "Medline Packs with Sofsilk™ Braided Silk Sutures and Ti-Cron™ Coated Braided Polyester Suture",
+    "recall class": "Type I",
+    "last updated": "2024-02-07"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "63376",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/azurion-7-m20-2020-04-03",
+   "copy": {
+    "title": "  AZURION 7 M20 (2020-04-03) ",
     "recall class": "Type III",
-    "last updated": "2016-12-05"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "75202",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/raystation-2",
-   "copy": {
-    "title": "Raystation",
-    "recall class": "Type II",
-    "last updated": "2024-03-08"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "75849",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/cadd-solis-ambulatory-infusion-pump-ac-adaptor",
-   "copy": {
-    "title": "CADD-Solis Ambulatory Infusion Pump - AC Adaptor",
-    "recall class": "Type II",
-    "last updated": "2024-07-22"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "64561",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/xpert-ev-assay",
-   "copy": {
-    "title": "Xpert EV Assay",
-    "recall class": "Type II",
-    "last updated": "2022-09-20"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "61903",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/spectrum-iq-infusion-system-dose-iq-safety-software-2020-11-26",
-   "copy": {
-    "title": "  Spectrum IQ Infusion System with Dose IQ Safety Software (2020-11-26) ",
-    "recall class": "Type II",
-    "last updated": "2020-12-11"
+    "last updated": "2020-05-01"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "31369249",
-   "url": "https://mhra-gov.filecamp.com/s/d/akkd8JSkZ4Kyo3Dc",
+   "ref": "38862317 2023/009/015/601/035",
+   "url": "https://mhra-gov.filecamp.com/s/d/9sAwmRqepHCqNxiH",
    "copy": {
-    "manufacturer": "Laborie",
-    "device": "Flowstar",
-    "MHRA reference": "31369249"
+    "manufacturer": "Datascope",
+    "device": "Cardiosave Intra-Aortic Balloon Pumps",
+    "MHRA reference": "38862317 2023/009/015/601/035"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2021/008/003/601/002",
-   "url": "https://mhra-gov.filecamp.com/s/yS2ognbdRMZez4fw/d",
+   "ref": "2022/009/016/599/008",
+   "url": "https://mhra-gov.filecamp.com/s/DxUViteucMXvRvjB/d",
    "copy": {
-    "manufacturer": "B Braun",
-    "device": "MONOSYN UNDYED 5/0 (1) 45CM DGMP13",
-    "MHRA reference": "2021/008/003/601/002"
+    "manufacturer": "Philips",
+    "device": "MR Patient Care Portal 5000",
+    "MHRA reference": "2022/009/016/599/008"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2017/011/022/601/016",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-20-to-24-november-2017",
+   "ref": "2021/003/023/487/006",
+   "url": "https://mhra-gov.filecamp.com/s/fJxN9a7khFO5dVvL/d",
    "copy": {
-    "manufacturer": "Iris Diagnostics (a Division of Iris International Inc.)",
-    "device": "iQ200 Series Urine Microscopy Analyzer",
-    "MHRA reference": "2017/011/022/601/016"
+    "manufacturer": "Medtronic",
+    "device": "Surgiwand II suction and irrigation devices",
+    "MHRA reference": "2021/003/023/487/006"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2020/005/014/601/004",
-   "url": "https://mhra-gov.filecamp.com/s/xGDiO7ckjLPRiCQd/d",
+   "ref": "37458768 2025/010/004/601/002",
+   "url": "https://mhra-gov.filecamp.com/s/d/nfxzREWJKnOXMmDi",
    "copy": {
-    "manufacturer": "Beckman Coulter",
-    "device": "Remisol Advance",
-    "MHRA reference": "2020/005/014/601/004"
+    "manufacturer": "Rocialle Healthcare",
+    "device": "Specimen Container 30ml double wrapped",
+    "MHRA reference": "37458768 2025/010/004/601/002"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2017/012/019/291/016",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-18-to-22-december-2017",
+   "ref": ": 2016/002/017/291/001",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-15-to-19-february-2016",
    "copy": {
-    "manufacturer": "Boston Scientific",
-    "device": "ACCOLADE, ALTRUA 2, ESSENTIO, PROPONENT, VALITUDE, VISIONIST",
-    "MHRA reference": "2017/012/019/291/016"
+    "manufacturer": "Caesarea Medical Electronics",
+    "device": "CME BodyGuard Infusion Sets",
+    "MHRA reference": ": 2016/002/017/291/001"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/fauteuil-roulant-electrique-scoot-control-commande-de-conduite-pour-accompagnateur-mo-vis-bv",
-   "url": "https://ansm.sante.fr/informations-de-securite/fauteuil-roulant-electrique-scoot-control-commande-de-conduite-pour-accompagnateur-mo-vis-bv",
+   "ref": "/informations-de-securite/pompe-a-perfusion-tubulure-sapphire-administration-sets-icu-medical-inc",
+   "url": "https://ansm.sante.fr/informations-de-securite/pompe-a-perfusion-tubulure-sapphire-administration-sets-icu-medical-inc",
    "copy": {
-    "title": "Fauteuil roulant électrique – Scoot Control (commande de conduite pour accompagnateur) – Mo-vis BV",
-    "date": "2023-11-28",
-    "reference": "/informations-de-securite/fauteuil-roulant-electrique-scoot-control-commande-de-conduite-pour-accompagnateur-mo-vis-bv"
+    "title": "Pompe à perfusion (tubulure) - Sapphire administration Sets - ICU Medical Inc",
+    "date": "2019-03-04",
+    "reference": "/informations-de-securite/pompe-a-perfusion-tubulure-sapphire-administration-sets-icu-medical-inc"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/automate-cardiac-pipette-pour-cobas-h-232-roche-diagnostics",
-   "url": "https://ansm.sante.fr/informations-de-securite/automate-cardiac-pipette-pour-cobas-h-232-roche-diagnostics",
+   "ref": "R2109654",
+   "url": "https://ansm.sante.fr/informations-de-securite/prothese-totale-de-hanche-tige-femorale-orthopedie-harmony-symbios-orthopedie",
    "copy": {
-    "title": "Automate - Cardiac Pipette pour cobas h 232 - Roche Diagnostics",
-    "date": "2019-10-31",
-    "reference": "/informations-de-securite/automate-cardiac-pipette-pour-cobas-h-232-roche-diagnostics"
+    "title": "Prothèse totale de hanche – Tige fémorale (orthopédie) - Harmony - Symbios Orthopédie",
+    "date": "2021-06-23",
+    "reference": "R2109654"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/dispositif-intra-uterin-sethygyn-kit-complet-de-pose-et-sterilet-sterilet-seul-ancora-375-cu-normal-gold-t-r-et-novaplus-t-380-ag-maxi-t-380-ag-mini-t-380-ag-normal-t-380-cu-mini-t-380-cu-normal-eurogine-euromedial",
-   "url": "https://ansm.sante.fr/informations-de-securite/dispositif-intra-uterin-sethygyn-kit-complet-de-pose-et-sterilet-sterilet-seul-ancora-375-cu-normal-gold-t-r-et-novaplus-t-380-ag-maxi-t-380-ag-mini-t-380-ag-normal-t-380-cu-mini-t-380-cu-normal-eurogine-euromedial",
+   "ref": "R2531142",
+   "url": "https://ansm.sante.fr/informations-de-securite/dispositif-de-ligature-a-usage-unique-olympus-medical-systems-corp",
    "copy": {
-    "title": "Dispositif intra-utérin - Sethygyn (kit complet de pose et stérilet) - Stérilet seul Ancora 375 Cu Normal, Gold T® et Novaplus : T 380 Ag Maxi, T 380 Ag Mini, T 380 Ag Normal, T 380 Cu Mini, T 380 Cu Normal - Eurogine - Euromedial",
+    "title": "Dispositif de ligature à usage unique Polyloop – Olympus Medical Systems corp.",
+    "date": "2025-11-14",
+    "reference": "R2531142"
+   },
+   "status": "pass",
+   "detail": "title and reference found on the ANSM page"
+  },
+  {
+   "source": "ANSM (France)",
+   "ref": "/informations-de-securite/gaine-dacces-transeptal-rythmologie-torflex-transseptal-guiding-sheath-baylis-medical-company-inc",
+   "url": "https://ansm.sante.fr/informations-de-securite/gaine-dacces-transeptal-rythmologie-torflex-transseptal-guiding-sheath-baylis-medical-company-inc",
+   "copy": {
+    "title": "Gaine d’accès transeptal ( rythmologie ) - TorFlex Transseptal Guiding Sheath - Baylis Medical Company, Inc.",
     "date": "2019-11-14",
-    "reference": "/informations-de-securite/dispositif-intra-uterin-sethygyn-kit-complet-de-pose-et-sterilet-sterilet-seul-ancora-375-cu-normal-gold-t-r-et-novaplus-t-380-ag-maxi-t-380-ag-mini-t-380-ag-normal-t-380-cu-mini-t-380-cu-normal-eurogine-euromedial"
+    "reference": "/informations-de-securite/gaine-dacces-transeptal-rythmologie-torflex-transseptal-guiding-sheath-baylis-medical-company-inc"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/pompe-a-insuline-externe-cartouche-a-insuline-kaleido-diabeloop-vicentra-bv-diabeloop-vicentra-bv",
-   "url": "https://ansm.sante.fr/informations-de-securite/pompe-a-insuline-externe-cartouche-a-insuline-kaleido-diabeloop-vicentra-bv-diabeloop-vicentra-bv",
+   "ref": "R2534606",
+   "url": "https://ansm.sante.fr/informations-de-securite/appareil-de-radiologie-interventionnelle-rx-azurion-r3-0-philips-medical-systems-nederland-bv",
    "copy": {
-    "title": "Pompe à insuline externe - Cartouche à insuline Kaleido, Diabeloop, ViCentra BV - Diabeloop, ViCentra BV",
-    "date": "2020-08-13",
-    "reference": "/informations-de-securite/pompe-a-insuline-externe-cartouche-a-insuline-kaleido-diabeloop-vicentra-bv-diabeloop-vicentra-bv"
-   },
-   "status": "pass",
-   "detail": "title and reference found on the ANSM page"
-  },
-  {
-   "source": "ANSM (France)",
-   "ref": "R2535693",
-   "url": "https://ansm.sante.fr/informations-de-securite/implantologie-dentaire-nexxzr-t-multi-a-3-5-w98-16-mm-sagemax-bioceramics-inc",
-   "copy": {
-    "title": "Implantologie dentaire – NexxZr T Multi A.3.5 W98 -16 mm – Sagemax Bioceramics, Inc.",
-    "date": "2026-01-08",
-    "reference": "R2535693"
+    "title": "Appareil de radiologie interventionnelle RX Azurion R3.0 – Philips Medical Systems Nederland BV",
+    "date": "2026-02-17",
+    "reference": "R2534606"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20210520_01",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210520_01/documents/2",
+   "ref": "Vk_20250520_01",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250520_01/documents/2",
    "copy": {
-    "manufacturer": "Angiomed GmbH & Co. Medizintechnik KG",
-    "device": "Venovo Venous Stent System",
-    "date": "2021-05-25"
+    "manufacturer": "Becton, Dickinson and Company",
+    "device": "BD BACTEC MGIT 960 PZA Kit",
+    "date": "2025-05-20"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20171229_05",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20171229_05/documents/0",
+   "ref": "Vk_20220511_08",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20220511_08/documents/1",
    "copy": {
-    "manufacturer": "TORNIER SAS",
-    "device": "Salto Talaris Tibial Components",
-    "date": "2018-01-03"
+    "manufacturer": "Löwenstein Medical Technology GmbH + Co. KG",
+    "device": "prisma VENT30(-C), prisma VENT40, TIVAN 30(40)",
+    "date": "2022-05-18"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20060207_02",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20060207_02/documents/0",
+   "ref": "Vk_20260305_040",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20260305_040/documents/2",
    "copy": {
-    "manufacturer": "Baxter Healthcare Corporation ",
-    "device": "Amicus cell separator",
-    "date": "2006-02-15"
+    "manufacturer": "Derma Sciences Inc.",
+    "device": "MediHoney Antibacterial Wound Gel",
+    "date": "2026-03-17"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20161123_07",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20161123_07/documents/2",
+   "ref": "Vk_20240429_09",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20240429_09/documents/1",
    "copy": {
-    "manufacturer": "Haag-Streit AG",
-    "device": "EyeSuite DICOM Option / DICOM Lizenz",
-    "date": "2016-12-05"
+    "manufacturer": "B. Braun Melsungen AG",
+    "device": "ARTERIOFIX ART.-KATH.-SET 20G/80MM",
+    "date": "2024-04-30"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20210903_21",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210903_21/documents/1",
+   "ref": "Vk_20201112_10",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20201112_10/documents/4",
    "copy": {
-    "manufacturer": "Agilent Technologies Singapore Pte Ltd.",
-    "device": "EnVision FLEX Hematoxylin (Link)",
-    "date": "2021-09-08"
+    "manufacturer": "Respironics California, LLC",
+    "device": "V60 Ventilator; V60 Plus Ventilator; V680 Ventilator",
+    "date": "2020-11-17"
    },
    "status": "pass",
    "detail": "FSN document link answers"
