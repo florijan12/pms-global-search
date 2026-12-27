@@ -1,12 +1,12 @@
 {
- "built": "2026-12-26 11:03 UTC",
+ "built": "2026-12-27 11:46 UTC",
  "errors": [],
  "feeds": [
   {
    "slug": "all",
    "title": "PMS Global Search: all new safety notices (30 days)",
    "url": "https://florijan12.github.io/pms-global-search/feeds/all.xml",
-   "items": 285,
+   "items": 278,
    "newest": "2028-12-22"
   },
   {
@@ -20,7 +20,7 @@
    "slug": "mhra-alerts",
    "title": "PMS Global Search: MHRA device alerts",
    "url": "https://florijan12.github.io/pms-global-search/feeds/mhra-alerts.xml",
-   "items": 6,
+   "items": 5,
    "newest": "2026-12-22"
   },
   {

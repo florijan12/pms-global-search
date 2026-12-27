@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-26 11:03 UTC",
- "commit": "90ad09100ab3",
+ "run_at": "2026-12-27 11:45 UTC",
+ "commit": "43218444544f",
  "sample_size": 5,
  "failed": 0,
  "checks": [
@@ -80,240 +80,240 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "52800",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/instrumentation-ivory-and-ivory-reamers-2015-01-20",
+   "ref": "62430",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/safescraper-micross-2021-05-12",
    "copy": {
-    "title": "  Instrumentation Ivory and Ivory Reamers (2015-01-20) ",
+    "title": "  SafeScraper & Micross (2021-05-12) ",
     "recall class": "Type II",
-    "last updated": "2015-01-28"
+    "last updated": "2021-05-20"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "64558",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/artis-q-icono-and-pheno-systems",
+   "ref": "55440",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/abx-pentra-400-clinical-chemistry-system-2016-02-19",
    "copy": {
-    "title": "Artis Q, Icono and Pheno Systems",
+    "title": "  ABX PENTRA 400 CLINICAL CHEMISTRY SYSTEM (2016-02-19) ",
     "recall class": "Type II",
-    "last updated": "2022-09-20"
+    "last updated": "2016-05-31"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "53075",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/fusion-omni-tome-preloaded-sphincterotome-2015-01-28",
+   "ref": "44391",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/lifepak-15-monitordefibrillator-1",
    "copy": {
-    "title": "  Fusion OMNI Tome Preloaded Sphincterotome (2015-01-28) ",
+    "title": "  Lifepak 15 Monitor/Defibrillator ",
     "recall class": "Type II",
-    "last updated": "2015-02-16"
+    "last updated": "2017-01-25"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "75002",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/butterfly-iq-ultrasound-system-usb-c-coo-taiwan",
+   "ref": "75793",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/infinitytm-adaptis-tibial-tray",
    "copy": {
-    "title": "Butterfly iQ+ Ultrasound System (USB-C) COO Taiwan",
+    "title": "INFINITY™ ADAPTIS Tibial Tray",
     "recall class": "Type II",
-    "last updated": "2024-02-02"
+    "last updated": "2024-07-08"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "73329",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/durasul-modular-head",
+   "ref": "63511",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/power-processor-3k-and-3k-high-speed-refrigerated-stockyards-2021-08-18",
    "copy": {
-    "title": "Durasul Modular Head",
+    "title": "  Power Processor 3K and 3K High Speed Refrigerated Stockyards (2021-08-18) ",
     "recall class": "Type II",
-    "last updated": "2023-03-15"
+    "last updated": "2021-09-10"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2018/008/010/601/012",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-13-august-to-17-august",
+   "ref": "2016/003/010/292/016",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-4-april-to-8-april-2016",
    "copy": {
-    "manufacturer": "Vision RT",
-    "device": "AlignRT/AlignRT Plus/OSMS",
-    "MHRA reference": "2018/008/010/601/012"
+    "manufacturer": "Maquet",
+    "device": "Extensionsansteckgerät zum OP-Tisch-Systems MAGNUS; 1180.19A0 / 1180.19A0",
+    "MHRA reference": "2016/003/010/292/016"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "34112764 2024/012/003/601/017",
-   "url": "https://mhra-gov.filecamp.com/s/d/NB8eKALduVbmXM00",
+   "ref": "2022/005/026/599/006",
+   "url": "https://mhra-gov.filecamp.com/s/M2eOkEKsf2pmTQ0i/d",
    "copy": {
-    "manufacturer": "ELITech Group",
-    "device": "ELITe InGenius Consumable Set",
-    "MHRA reference": "34112764 2024/012/003/601/017"
+    "manufacturer": "Medline",
+    "device": "Soft suction liner",
+    "MHRA reference": "2022/005/026/599/006"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2019/011/010/291/018",
-   "url": "https://mhra-gov.filecamp.com/s/6PI2SlMv34F63SKg/d",
+   "ref": "35797711 2025/006/003/601/040",
+   "url": "https://mhra-gov.filecamp.com/s/d/qy2rlhr7GGCIBsvu",
    "copy": {
-    "manufacturer": "Medisoft",
-    "device": "Medisoft Ophthalmology",
-    "MHRA reference": "2019/011/010/291/018"
+    "manufacturer": "Given Imaging Inc",
+    "device": "FGS-0635 (Bravo CF capsule delivery device, 5-pk)",
+    "MHRA reference": "35797711 2025/006/003/601/040"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2020/011/011/487/013",
-   "url": "https://mhra-gov.filecamp.com/s/xzehgr0k9tSxTT6J/d",
+   "ref": "36496358 2025/008/018/601/035",
+   "url": "https://mhra-gov.filecamp.com/s/d/2jluLOk37Xs5ZOoM",
    "copy": {
-    "manufacturer": "Helena BioSciences",
-    "device": "APTT Si L Minus / APTT (SILICA)",
-    "MHRA reference": "2020/011/011/487/013"
+    "manufacturer": "Spinal Kinetics LLC",
+    "device": "M6-C Artificial Cervical Disc",
+    "MHRA reference": "36496358 2025/008/018/601/035"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2017/010/027/601/010",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-30-october-to-3-november-2017",
+   "ref": "2018/004/018/701/016",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-16-to-20-april-2018",
    "copy": {
-    "manufacturer": "Fukuda Densh UK",
-    "device": "Dynascope",
-    "MHRA reference": "2017/010/027/601/010"
+    "manufacturer": "IBL International",
+    "device": "Progesterone Luminescence Immunoassay",
+    "MHRA reference": "2018/004/018/701/016"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2109937",
-   "url": "https://ansm.sante.fr/informations-de-securite/materiel-ancillaire-rachis-poincon-rebellion-taille-2mm-morpheus-ag",
+   "ref": "/informations-de-securite/materiel-dentaire-digues-dentaires-non-latex-r-s-conception-fabrication-de-produits-medicaux-et-paramedicaux-rappel",
+   "url": "https://ansm.sante.fr/informations-de-securite/materiel-dentaire-digues-dentaires-non-latex-r-s-conception-fabrication-de-produits-medicaux-et-paramedicaux-rappel",
    "copy": {
-    "title": "Materiel ancillaire (rachis) – Poinçon Rebellion, taille 2mm - Morpheus AG",
-    "date": "2021-06-02",
-    "reference": "R2109937"
+    "title": "Matériel dentaire - Digues dentaires non latex R&S - Conception Fabrication de Produits Médicaux et Paramédicaux - Rappel",
+    "date": "2018-03-14",
+    "reference": "/informations-de-securite/materiel-dentaire-digues-dentaires-non-latex-r-s-conception-fabrication-de-produits-medicaux-et-paramedicaux-rappel"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2308152",
-   "url": "https://ansm.sante.fr/informations-de-securite/medecine-nucleaire-logiciel-venus-calc-nicesoft-segami",
+   "ref": "/informations-de-securite/appareil-de-radiologie-interventionnelle-artis-q-artis-pheno-siemens",
+   "url": "https://ansm.sante.fr/informations-de-securite/appareil-de-radiologie-interventionnelle-artis-q-artis-pheno-siemens",
    "copy": {
-    "title": "Médecine nucléaire - logiciel – Venus Calc – NiceSoft - Segami",
-    "date": "2023-05-23",
-    "reference": "R2308152"
+    "title": "Appareil de radiologie interventionnelle - Artis Q & Artis pheno - Siemens",
+    "date": "2018-08-20",
+    "reference": "/informations-de-securite/appareil-de-radiologie-interventionnelle-artis-q-artis-pheno-siemens"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/automate-vitros-5-1-fs-chemistry-system-ortho-clinical-diagnostics",
-   "url": "https://ansm.sante.fr/informations-de-securite/automate-vitros-5-1-fs-chemistry-system-ortho-clinical-diagnostics",
+   "ref": "R2122723",
+   "url": "https://ansm.sante.fr/informations-de-securite/lap-logiciel-aide-a-la-prescription-osiris-corwin-3",
    "copy": {
-    "title": "Automate Vitros 5,1 FS Chemistry System - Ortho-Clinical Diagnostics",
-    "date": "2019-01-04",
-    "reference": "/informations-de-securite/automate-vitros-5-1-fs-chemistry-system-ortho-clinical-diagnostics"
+    "title": "LAP : Logiciel aide a la prescription – Osiris - Corwin",
+    "date": "2021-11-24",
+    "reference": "R2122723"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2309560",
-   "url": "https://ansm.sante.fr/informations-de-securite/pharmaco-toxicologie-reactifs-advia-chemistry-toxammonia-calibrator-atellica-ch-toxicology-calibrator-tox-cal-siemens-healthcare-diagnostics",
+   "ref": "/informations-de-securite/systeme-de-regulation-temperature-corporelle-systeme-de-rechauffement-des-patients-uniquetemp-geratherm-medical-ag",
+   "url": "https://ansm.sante.fr/informations-de-securite/systeme-de-regulation-temperature-corporelle-systeme-de-rechauffement-des-patients-uniquetemp-geratherm-medical-ag",
    "copy": {
-    "title": "Pharmaco-Toxicologie- Réactifs Advia Chemistry ToxAmmonia Calibrator & Atellica CH Toxicology Calibrator (TOX Cal) - Siemens Healthcare Diagnostics",
-    "date": "2023-04-26",
-    "reference": "R2309560"
+    "title": "Systeme de régulation température corporelle- Système de réchauffement des patients, UniqueTemp Geratherm Medical AG",
+    "date": "2021-01-19",
+    "reference": "/informations-de-securite/systeme-de-regulation-temperature-corporelle-systeme-de-rechauffement-des-patients-uniquetemp-geratherm-medical-ag"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/reactifs-therascreen-egfr-plasma-rgq-pcr-kit-24-therascreen-egfr-rgq-pcr-kit-24-qiagen",
-   "url": "https://ansm.sante.fr/informations-de-securite/reactifs-therascreen-egfr-plasma-rgq-pcr-kit-24-therascreen-egfr-rgq-pcr-kit-24-qiagen",
+   "ref": "/informations-de-securite/bistouri-electrique-anse-de-resection-anse-de-polypectomie-pol1-x1-series-fujifilm-medwork-gmbh",
+   "url": "https://ansm.sante.fr/informations-de-securite/bistouri-electrique-anse-de-resection-anse-de-polypectomie-pol1-x1-series-fujifilm-medwork-gmbh",
    "copy": {
-    "title": "Réactifs Therascreen EGFR Plasma RGQ PCR Kit (24) & Therascreen EGFR RGQ PCR Kit (24) - Qiagen",
-    "date": "2020-04-14",
-    "reference": "/informations-de-securite/reactifs-therascreen-egfr-plasma-rgq-pcr-kit-24-therascreen-egfr-rgq-pcr-kit-24-qiagen"
+    "title": "Bistouri électrique (anse de résection) – Anse de polypectomie (POL1-X1-Series) – Fujifilm medwork GmbH",
+    "date": "2024-01-30",
+    "reference": "/informations-de-securite/bistouri-electrique-anse-de-resection-anse-de-polypectomie-pol1-x1-series-fujifilm-medwork-gmbh"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20250603_02",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250603_02/documents/3",
+   "ref": "Vk_20200120_03",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20200120_03/documents/0",
    "copy": {
-    "manufacturer": "Becton, Dickinson and Company, BD Biosciences",
-    "device": "BD FACS 7-Color Setup Beads",
-    "date": "2025-06-12"
+    "manufacturer": "SOPRO",
+    "device": "PSPIX",
+    "date": "2020-01-24"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20180327_14",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180327_14/documents/3",
+   "ref": "Vk_20210329_06",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210329_06/documents/1",
    "copy": {
-    "manufacturer": "Kimal Plc",
-    "device": "Altius Central Venous Catheter Kit",
-    "date": "2018-04-03"
+    "manufacturer": "Greiner Bio-One GmbH",
+    "device": "VACUETTE 9NC Coagulation Tube",
+    "date": "2021-03-31"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20140218_06",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20140218_06/documents/0",
+   "ref": "Vk_20100929_03",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20100929_03/documents/0",
    "copy": {
-    "manufacturer": "BioMérieux SA",
-    "device": "Etest ERTAPENEM ETP 32",
-    "date": "2014-02-24"
+    "manufacturer": "AngioDynamics Inc.",
+    "device": "Habib 4X Kit Bipolar Resection Device",
+    "date": "2010-10-04"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20110524_02",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20110524_02/documents/3",
+   "ref": "Vk_20060607_04",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20060607_04/documents/0",
    "copy": {
-    "manufacturer": "Leica Biosystems Newcastle Ltd",
-    "device": "Bond Oracle HER2 IHC System",
-    "date": "2011-05-30"
+    "manufacturer": "Becton Dickinson Diagnostic Systems ",
+    "device": "BD Difco Salmonella O Antiserum Factor 2; BD Difco Salmonella O Antiserum Factor 9; BD Difco Salmonella O Antiserum Group A; BD Difco Salmonella O Antiserum Group B, Factors 1/4/12/27; BD Difco Salmonella O Antiserum Group D1; BD Difco Salmonella O Antiserum Group E; BD Difco Salmonella O Antiserum ",
+    "date": "2006-06-14"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20050915_03",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20050915_03/documents/0",
+   "ref": "Vk_20170725_11",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20170725_11/documents/2",
    "copy": {
-    "manufacturer": "Medtronic Powered Medical Solutions",
-    "device": "Midas Rex Classic, GS and Legend (Dissection Instrument",
-    "date": "2005-09-27"
+    "manufacturer": "Qiagen GmbH",
+    "device": "ipsogen BCR-ABL1 Mbcr IS-MMR Kit (24); ipsogen BCR-ABL1 Mbcr IS-MMR DX Kit; ipsogen BCR-ABL1 Mbcr RGQ RTPCR Kit (24); IS-MMR Calibrator",
+    "date": "2017-08-07"
    },
    "status": "pass",
    "detail": "FSN document link answers"
