@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-27 11:45 UTC",
- "commit": "43218444544f",
+ "run_at": "2026-12-28 13:18 UTC",
+ "commit": "67ec7e33100b",
  "sample_size": 5,
  "failed": 0,
  "checks": [
@@ -47,8 +47,8 @@
   {
    "source": "Swissmedic",
    "check": "completeness",
-   "expected": 11232,
-   "actual": 11232,
+   "expected": 11233,
+   "actual": 11233,
    "status": "pass",
    "detail": "publications reported by the Swissmedic list vs records in the copy"
   },
@@ -80,240 +80,240 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "62430",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/safescraper-micross-2021-05-12",
+   "ref": "58367",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/ambu-aura40-standard-reusable-laryngeal-mask-2018-08-08",
    "copy": {
-    "title": "  SafeScraper & Micross (2021-05-12) ",
+    "title": "  Ambu Aura40 Standard Reusable Laryngeal Mask (2018-08-08) ",
     "recall class": "Type II",
-    "last updated": "2021-05-20"
+    "last updated": "2018-09-07"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "55440",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/abx-pentra-400-clinical-chemistry-system-2016-02-19",
+   "ref": "25711",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/epicardial-pacemaker-leads-risk-cardiac-strangulation-pediatric-patients-implants",
    "copy": {
-    "title": "  ABX PENTRA 400 CLINICAL CHEMISTRY SYSTEM (2016-02-19) ",
-    "recall class": "Type II",
-    "last updated": "2016-05-31"
+    "title": "  Epicardial Pacemaker Leads - Risk of Cardiac Strangulation in Pediatric Patients with Implants - Notice to Hospitals ",
+    "recall class": "",
+    "last updated": "2012-10-17"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "44391",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/lifepak-15-monitordefibrillator-1",
+   "ref": "63875",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/acuson-sequoia-diagnostic-ultrasound-system-0",
    "copy": {
-    "title": "  Lifepak 15 Monitor/Defibrillator ",
+    "title": "Acuson Sequoia Diagnostic Ultrasound System",
     "recall class": "Type II",
-    "last updated": "2017-01-25"
+    "last updated": "2022-01-31"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "75793",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/infinitytm-adaptis-tibial-tray",
+   "ref": "56758",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/advia-centaur-systems-br-2729-asssays-2017-03-14",
    "copy": {
-    "title": "INFINITY™ ADAPTIS Tibial Tray",
-    "recall class": "Type II",
-    "last updated": "2024-07-08"
+    "title": "  Advia Centaur Systems - Br (27.29) Asssays (2017-03-14) ",
+    "recall class": "Type III",
+    "last updated": "2017-04-04"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "63511",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/power-processor-3k-and-3k-high-speed-refrigerated-stockyards-2021-08-18",
+   "ref": "59454",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/eva-mobile-lifts-2019-04-15",
    "copy": {
-    "title": "  Power Processor 3K and 3K High Speed Refrigerated Stockyards (2021-08-18) ",
+    "title": "  Eva Mobile Lifts (2019-04-15) ",
     "recall class": "Type II",
-    "last updated": "2021-09-10"
+    "last updated": "2019-05-10"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2016/003/010/292/016",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-4-april-to-8-april-2016",
+   "ref": "27519669",
+   "url": "https://mhra-gov.filecamp.com/s/d/1lfkvEcZ8VTZGOw0",
    "copy": {
-    "manufacturer": "Maquet",
-    "device": "Extensionsansteckgerät zum OP-Tisch-Systems MAGNUS; 1180.19A0 / 1180.19A0",
-    "MHRA reference": "2016/003/010/292/016"
+    "manufacturer": "Cepheid",
+    "device": "Xpert Xpress CoV-2/Flu/RSV plus",
+    "MHRA reference": "27519669"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2022/005/026/599/006",
-   "url": "https://mhra-gov.filecamp.com/s/M2eOkEKsf2pmTQ0i/d",
+   "ref": "2019/010/003/487/013",
+   "url": "https://mhra-gov.filecamp.com/s/Uq4ED8VB54rkDZkH/d",
    "copy": {
-    "manufacturer": "Medline",
-    "device": "Soft suction liner",
-    "MHRA reference": "2022/005/026/599/006"
+    "manufacturer": "Medtronic",
+    "device": "Various",
+    "MHRA reference": "2019/010/003/487/013"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "35797711 2025/006/003/601/040",
-   "url": "https://mhra-gov.filecamp.com/s/d/qy2rlhr7GGCIBsvu",
+   "ref": "37684145 2025/010/023/601/088",
+   "url": "https://mhra-gov.filecamp.com/s/d/eBRHHaNF3q9LHYlY",
    "copy": {
-    "manufacturer": "Given Imaging Inc",
-    "device": "FGS-0635 (Bravo CF capsule delivery device, 5-pk)",
-    "MHRA reference": "35797711 2025/006/003/601/040"
+    "manufacturer": "Rocket Medical",
+    "device": "Rocket Seldinger Chest Drain Kit",
+    "MHRA reference": "37684145 2025/010/023/601/088"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "36496358 2025/008/018/601/035",
-   "url": "https://mhra-gov.filecamp.com/s/d/2jluLOk37Xs5ZOoM",
+   "ref": "2020/006/010/487/003",
+   "url": "https://mhra-gov.filecamp.com/s/5BhbIhi9TpR5qjb2/d",
    "copy": {
-    "manufacturer": "Spinal Kinetics LLC",
-    "device": "M6-C Artificial Cervical Disc",
-    "MHRA reference": "36496358 2025/008/018/601/035"
+    "manufacturer": "Biotronik AG",
+    "device": "Passeo-18 Lux",
+    "MHRA reference": "2020/006/010/487/003"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2018/004/018/701/016",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-16-to-20-april-2018",
+   "ref": "2022/003/018/601/006",
+   "url": "https://mhra-gov.filecamp.com/s/m4WPo0Gg4SfD4i84/d",
    "copy": {
-    "manufacturer": "IBL International",
-    "device": "Progesterone Luminescence Immunoassay",
-    "MHRA reference": "2018/004/018/701/016"
+    "manufacturer": "B Braun",
+    "device": "COREHIP PRIMARY",
+    "MHRA reference": "2022/003/018/601/006"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/materiel-dentaire-digues-dentaires-non-latex-r-s-conception-fabrication-de-produits-medicaux-et-paramedicaux-rappel",
-   "url": "https://ansm.sante.fr/informations-de-securite/materiel-dentaire-digues-dentaires-non-latex-r-s-conception-fabrication-de-produits-medicaux-et-paramedicaux-rappel",
+   "ref": "/informations-de-securite/automate-atellica-ch-930-analyzer-siemens-healthcare-diagnostics-2",
+   "url": "https://ansm.sante.fr/informations-de-securite/automate-atellica-ch-930-analyzer-siemens-healthcare-diagnostics-2",
    "copy": {
-    "title": "Matériel dentaire - Digues dentaires non latex R&S - Conception Fabrication de Produits Médicaux et Paramédicaux - Rappel",
-    "date": "2018-03-14",
-    "reference": "/informations-de-securite/materiel-dentaire-digues-dentaires-non-latex-r-s-conception-fabrication-de-produits-medicaux-et-paramedicaux-rappel"
+    "title": "Automate - Atellica CH 930 Analyzer - Siemens Healthcare Diagnostics",
+    "date": "2020-03-27",
+    "reference": "/informations-de-securite/automate-atellica-ch-930-analyzer-siemens-healthcare-diagnostics-2"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/appareil-de-radiologie-interventionnelle-artis-q-artis-pheno-siemens",
-   "url": "https://ansm.sante.fr/informations-de-securite/appareil-de-radiologie-interventionnelle-artis-q-artis-pheno-siemens",
+   "ref": "R2116901",
+   "url": "https://ansm.sante.fr/informations-de-securite/reactif-vitros-chemistry-products-ckmb-slides-ortho-clinical-diagnostics-1",
    "copy": {
-    "title": "Appareil de radiologie interventionnelle - Artis Q & Artis pheno - Siemens",
-    "date": "2018-08-20",
-    "reference": "/informations-de-securite/appareil-de-radiologie-interventionnelle-artis-q-artis-pheno-siemens"
+    "title": "Réactif Vitros Chemistry Products CKMB Slides - Ortho-Clinical Diagnostics",
+    "date": "2021-09-03",
+    "reference": "R2116901"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2122723",
-   "url": "https://ansm.sante.fr/informations-de-securite/lap-logiciel-aide-a-la-prescription-osiris-corwin-3",
+   "ref": "R2605614",
+   "url": "https://ansm.sante.fr/informations-de-securite/ligne-a-sang-dhemodialyse-raccord-de-dialyse-hemodia",
    "copy": {
-    "title": "LAP : Logiciel aide a la prescription – Osiris - Corwin",
-    "date": "2021-11-24",
-    "reference": "R2122723"
+    "title": "Ligne à sang d’hémodialyse – Raccord de dialyse – Hemodia",
+    "date": "2026-03-02",
+    "reference": "R2605614"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/systeme-de-regulation-temperature-corporelle-systeme-de-rechauffement-des-patients-uniquetemp-geratherm-medical-ag",
-   "url": "https://ansm.sante.fr/informations-de-securite/systeme-de-regulation-temperature-corporelle-systeme-de-rechauffement-des-patients-uniquetemp-geratherm-medical-ag",
+   "ref": "R2115448",
+   "url": "https://ansm.sante.fr/informations-de-securite/appareil-de-radiologie-fixe-rx-combidiagnost-r90-philips-medical-systems-dmc-gmbh-4",
    "copy": {
-    "title": "Systeme de régulation température corporelle- Système de réchauffement des patients, UniqueTemp Geratherm Medical AG",
-    "date": "2021-01-19",
-    "reference": "/informations-de-securite/systeme-de-regulation-temperature-corporelle-systeme-de-rechauffement-des-patients-uniquetemp-geratherm-medical-ag"
+    "title": "Appareil de radiologie fixe - RX- CombiDiagnost R90, Philips Medical Systems DMC GmbH",
+    "date": "2021-08-19",
+    "reference": "R2115448"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/bistouri-electrique-anse-de-resection-anse-de-polypectomie-pol1-x1-series-fujifilm-medwork-gmbh",
-   "url": "https://ansm.sante.fr/informations-de-securite/bistouri-electrique-anse-de-resection-anse-de-polypectomie-pol1-x1-series-fujifilm-medwork-gmbh",
+   "ref": "R2232787",
+   "url": "https://ansm.sante.fr/informations-de-securite/automate-phadia-200-phadia-ab-2",
    "copy": {
-    "title": "Bistouri électrique (anse de résection) – Anse de polypectomie (POL1-X1-Series) – Fujifilm medwork GmbH",
-    "date": "2024-01-30",
-    "reference": "/informations-de-securite/bistouri-electrique-anse-de-resection-anse-de-polypectomie-pol1-x1-series-fujifilm-medwork-gmbh"
+    "title": "Automate Phadia 200 – Phadia AB",
+    "date": "2022-12-14",
+    "reference": "R2232787"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20200120_03",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20200120_03/documents/0",
+   "ref": "Vk_20100706_09",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20100706_09/documents/1",
    "copy": {
-    "manufacturer": "SOPRO",
-    "device": "PSPIX",
-    "date": "2020-01-24"
+    "manufacturer": "Terumo Medical Corporation",
+    "device": "Destination Carotid Guiding Sheath",
+    "date": "2010-07-12"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20210329_06",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210329_06/documents/1",
+   "ref": "Vk_20180507_05",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180507_05/documents/3",
    "copy": {
-    "manufacturer": "Greiner Bio-One GmbH",
-    "device": "VACUETTE 9NC Coagulation Tube",
-    "date": "2021-03-31"
+    "manufacturer": "FHC, Inc.",
+    "device": "microTargeting Depth Stop Adapter",
+    "date": "2018-05-08"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20100929_03",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20100929_03/documents/0",
+   "ref": "Vk_20140219_07",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20140219_07/documents/1",
    "copy": {
-    "manufacturer": "AngioDynamics Inc.",
-    "device": "Habib 4X Kit Bipolar Resection Device",
-    "date": "2010-10-04"
+    "manufacturer": "RaySearch Laboratories AB",
+    "device": "RayStation",
+    "date": "2014-02-24"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20060607_04",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20060607_04/documents/0",
+   "ref": "Vk_20070828_08",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20070828_08/documents/0",
    "copy": {
-    "manufacturer": "Becton Dickinson Diagnostic Systems ",
-    "device": "BD Difco Salmonella O Antiserum Factor 2; BD Difco Salmonella O Antiserum Factor 9; BD Difco Salmonella O Antiserum Group A; BD Difco Salmonella O Antiserum Group B, Factors 1/4/12/27; BD Difco Salmonella O Antiserum Group D1; BD Difco Salmonella O Antiserum Group E; BD Difco Salmonella O Antiserum ",
-    "date": "2006-06-14"
+    "manufacturer": "Medtronic Inc. ",
+    "device": "LIFEPAK CR Plus; Lifepak Express; -",
+    "date": "2007-09-18"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20170725_11",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20170725_11/documents/2",
+   "ref": "Vk_20190624_17",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20190624_17/documents/3",
    "copy": {
-    "manufacturer": "Qiagen GmbH",
-    "device": "ipsogen BCR-ABL1 Mbcr IS-MMR Kit (24); ipsogen BCR-ABL1 Mbcr IS-MMR DX Kit; ipsogen BCR-ABL1 Mbcr RGQ RTPCR Kit (24); IS-MMR Calibrator",
-    "date": "2017-08-07"
+    "manufacturer": "Stöpler Instrumenten & Apparaten B.V.",
+    "device": "COCUNE - Feuchte Waschhandschuhe (parfümiert/unparfümiert)",
+    "date": "2019-06-25"
    },
    "status": "pass",
    "detail": "FSN document link answers"
@@ -322,7 +322,7 @@
  "data_versions": {
   "canada_devices.json": "2026-12-25 11:37 UTC",
   "mhra_fsn.json": "2026-12-23 11:16 UTC",
-  "ansm.json": "2026-12-23 14:13 UTC",
-  "swissmedic.json": "2026-12-25 11:37 UTC"
+  "ansm.json": "2026-12-28 13:18 UTC",
+  "swissmedic.json": "2026-12-28 13:18 UTC"
  }
 }
