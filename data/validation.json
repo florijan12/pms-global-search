@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-29 12:43 UTC",
- "commit": "1851f8eceed9",
+ "run_at": "2026-12-30 11:58 UTC",
+ "commit": "06b46ecc8ad2",
  "sample_size": 5,
  "failed": 0,
  "checks": [
@@ -47,8 +47,8 @@
   {
    "source": "Swissmedic",
    "check": "completeness",
-   "expected": 11235,
-   "actual": 11235,
+   "expected": 11236,
+   "actual": 11236,
    "status": "pass",
    "detail": "publications reported by the Swissmedic list vs records in the copy"
   },
@@ -80,240 +80,240 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "52220",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/embryoscope-es-2014-04-24",
+   "ref": "48186",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/jasmine-full-body-patient-lift",
    "copy": {
-    "title": "  Embryoscope ES-D (2014-04-24) ",
-    "recall class": "Type III",
-    "last updated": "2014-10-27"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "64473",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/vanta-clinician-programmer-application",
-   "copy": {
-    "title": "Vanta Clinician Programmer Application",
+    "title": "  Jasmine Full Body (Patient) Lift ",
     "recall class": "Type II",
-    "last updated": "2022-08-15"
+    "last updated": "2013-01-07"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "54099",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/advia-centaur-systems-2015-11-13",
+   "ref": "56531",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/equinoxe-reverse-shoulder-fixed-angle-torque-defining-screw-kit",
    "copy": {
-    "title": "  ADVIA CENTAUR SYSTEMS (2015-11-13) ",
-    "recall class": "Type III",
-    "last updated": "2015-11-13"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "54146",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/endoeye-hd-ii-video-telescope-2015-11-19",
-   "copy": {
-    "title": "  EndoEye HD II Video Telescope (2015-11-19) ",
+    "title": "  Equinoxe Reverse Shoulder Fixed Angle Torque Defining Screw Kit ",
     "recall class": "Type II",
-    "last updated": "2015-11-19"
+    "last updated": "2016-12-13"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "51991",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/2008t-hemodialysis-machine-2014-05-28",
+   "ref": "62470",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/baylis-v4c-560-ventilator-2021-05-20",
    "copy": {
-    "title": "  2008T Hemodialysis Machine (2014-05-28) ",
-    "recall class": "Type III",
-    "last updated": "2014-07-03"
+    "title": "  BAYLIS V4C-560 VENTILATOR (2021-05-20) ",
+    "recall class": "Type II",
+    "last updated": "2021-06-03"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "58074",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/somatom-emotion-16-slice-configuration-and-somatom-perspective-ct-scanner-2018-02-05",
+   "copy": {
+    "title": "  Somatom Emotion 16-Slice Configuration and Somatom Perspective - CT Scanner (2018-02-05) ",
+    "recall class": "Type II",
+    "last updated": "2018-03-13"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "54419",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/irma-trupoint-cartridges-2015-09-16",
+   "copy": {
+    "title": "  IRMA TRUpoint Cartridges (2015-09-16) ",
+    "recall class": "Type II",
+    "last updated": "2015-10-22"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "31876559 2024/009/011/601/067 (Reply form)",
-   "url": "https://mhra-gov.filecamp.com/s/d/27oc2tgk2CDQXwjQ",
+   "ref": "34086177",
+   "url": "https://mhra-gov.filecamp.com/s/d/Gj4OymtG8cNCy4XT",
    "copy": {
-    "manufacturer": "Getinge",
-    "device": "MEERA operating table (see 8. Comments)",
-    "MHRA reference": "31876559 2024/009/011/601/067 (Reply form)"
+    "manufacturer": "Becton Dickinson",
+    "device": "Refer to FSN",
+    "MHRA reference": "34086177"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2021/007/029/291/003",
-   "url": "https://mhra-gov.filecamp.com/s/gMNhruTiawbzIFxV/d",
+   "ref": "2018/005/023/701/014",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-21-25-may-2018",
    "copy": {
-    "manufacturer": "Philips",
-    "device": "EPIQ Ultrasound system",
-    "MHRA reference": "2021/007/029/291/003"
+    "manufacturer": "Surgical Innovations",
+    "device": "Quick Dissect",
+    "MHRA reference": "2018/005/023/701/014"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "41202279 2026/010/017/601/006",
-   "url": "https://mhra-gov.filecamp.com/s/d/P6qFLDyqDyOjyqy8",
+   "ref": "2016/008/030/291/023",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-5-9-september-2016",
    "copy": {
-    "manufacturer": "Unisurge",
-    "device": "Custom Made Procedure Packs",
-    "MHRA reference": "41202279 2026/010/017/601/006"
+    "manufacturer": "Shenzhen",
+    "device": "Dryline II Water Trap",
+    "MHRA reference": "2016/008/030/291/023"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2017/005/015/291/011",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-15-to-19-may-2017",
+   "ref": "4617979",
+   "url": "https://mhra-gov.filecamp.com/s/wGicgrcssuQo03uq/d",
    "copy": {
-    "manufacturer": "Covidien",
-    "device": "Endo Peanut Auto Suture Blunt Dissector 5mm",
-    "MHRA reference": "2017/005/015/291/011"
+    "manufacturer": "Medtronic",
+    "device": "Vanta LT Clinician Programmer Application",
+    "MHRA reference": "4617979"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2018/002/005/601/008",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-5-to-9-february-2018",
+   "ref": "2016/003/009/291/002",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-16-may-20-may-2016",
    "copy": {
-    "manufacturer": "Inova Diagnostics",
-    "device": "QUANTA Lyser® 240",
-    "MHRA reference": "2018/002/005/601/008"
+    "manufacturer": "Eastbourne Pharmaceuticals",
+    "device": "Bone Wax (St Georges Hospital formula) Sterile 10G",
+    "MHRA reference": "2016/003/009/291/002"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2602810",
-   "url": "https://ansm.sante.fr/informations-de-securite/materiel-ancillaire-orthopedie-poignee-dimpacteur-ergo-exactech",
+   "ref": "R2528552",
+   "url": "https://ansm.sante.fr/informations-de-securite/implantologie-dentaire-pilier-provisoire-implants-diffusion-international",
    "copy": {
-    "title": "Matériel ancillaire (orthopédie) – Poignée d’impacteur Ergo – Exactech",
-    "date": "2026-02-25",
-    "reference": "R2602810"
+    "title": "Implantologie dentaire – Pilier provisoire – Implants Diffusion International",
+    "date": "2025-10-22",
+    "reference": "R2528552"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/orthopedie-epiphyse-metaphyse-monobloc-et-vis-de-serrage-de-la-prothese-de-hanche-extreme-amplitude",
-   "url": "https://ansm.sante.fr/informations-de-securite/orthopedie-epiphyse-metaphyse-monobloc-et-vis-de-serrage-de-la-prothese-de-hanche-extreme-amplitude",
+   "ref": "R2512094",
+   "url": "https://ansm.sante.fr/informations-de-securite/chirurgie-assistee-par-ordinateur-systeme-ras-hugo-covidien-llc-medtronic",
    "copy": {
-    "title": "Orthopédie - Epiphyse-métaphyse monobloc et vis de serrage de la prothèse de hanche Extrême - Amplitude",
-    "date": "2020-02-27",
-    "reference": "/informations-de-securite/orthopedie-epiphyse-metaphyse-monobloc-et-vis-de-serrage-de-la-prothese-de-hanche-extreme-amplitude"
+    "title": "Chirurgie assistée par ordinateur – Système (RAS) Hugo – Covidien LLC / Medtronic",
+    "date": "2025-05-15",
+    "reference": "R2512094"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/sous-ensemble-de-stimulateurs-cardiaques-implantables-mri-dr-el-essentio-l131-proponent-l231-accolade-l331-boston-scientific",
-   "url": "https://ansm.sante.fr/informations-de-securite/sous-ensemble-de-stimulateurs-cardiaques-implantables-mri-dr-el-essentio-l131-proponent-l231-accolade-l331-boston-scientific",
+   "ref": "/informations-de-securite/sonde-dintubation-endotracheale-lasertube-caoutchouc-sonde-tracheale-resistante-au-laser-a-ballonnet-sonde-endotracheale-pour-la-chirurgie-au-laser-teleflex",
+   "url": "https://ansm.sante.fr/informations-de-securite/sonde-dintubation-endotracheale-lasertube-caoutchouc-sonde-tracheale-resistante-au-laser-a-ballonnet-sonde-endotracheale-pour-la-chirurgie-au-laser-teleflex",
    "copy": {
-    "title": "Sous-ensemble de stimulateurs cardiaques implantables MRI DR El Essentio (L131), Proponent (L231), Accolade (L331) – Boston Scientific",
-    "date": "2024-09-30",
-    "reference": "/informations-de-securite/sous-ensemble-de-stimulateurs-cardiaques-implantables-mri-dr-el-essentio-l131-proponent-l231-accolade-l331-boston-scientific"
+    "title": "Sonde d'intubation endotrachéale - Lasertube (caoutchouc) - Sonde trachéale résistante au laser, à ballonnet ; sonde endotrachéale pour la chirurgie au laser - Teleflex",
+    "date": "2020-10-28",
+    "reference": "/informations-de-securite/sonde-dintubation-endotracheale-lasertube-caoutchouc-sonde-tracheale-resistante-au-laser-a-ballonnet-sonde-endotracheale-pour-la-chirurgie-au-laser-teleflex"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/mobile-de-radiologie-drx-revolution-mobile-x-ray-system-carestream-health-inc",
-   "url": "https://ansm.sante.fr/informations-de-securite/mobile-de-radiologie-drx-revolution-mobile-x-ray-system-carestream-health-inc",
+   "ref": "R2534285",
+   "url": "https://ansm.sante.fr/informations-de-securite/systemes-irm-equipes-des-versions-r11-1-et-r12-1-philips",
    "copy": {
-    "title": "Mobile de radiologie - DRX-Revolution Mobile X-Ray System – Carestream Health Inc",
-    "date": "2023-10-23",
-    "reference": "/informations-de-securite/mobile-de-radiologie-drx-revolution-mobile-x-ray-system-carestream-health-inc"
+    "title": "Systèmes IRM équipés des versions R11.1 et R12.1 – Philips",
+    "date": "2025-12-15",
+    "reference": "R2534285"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2620365",
-   "url": "https://ansm.sante.fr/informations-de-securite/set-de-perfusion-sets-dadministration-iv-par-gravite-icu-medical-inc",
+   "ref": "/informations-de-securite/reactif-rhd-beadchip-kit-lot-18-329-c-bioarray-immucor-rappel",
+   "url": "https://ansm.sante.fr/informations-de-securite/reactif-rhd-beadchip-kit-lot-18-329-c-bioarray-immucor-rappel",
    "copy": {
-    "title": "Set de perfusion – Sets d'administration IV par gravité – ICU Medical Inc",
-    "date": "2026-07-27",
-    "reference": "R2620365"
+    "title": "Réactif Rhd BeadChip Kit – Lot 18-329-C - Bioarray / Immucor - Rappel",
+    "date": "2018-10-31",
+    "reference": "/informations-de-securite/reactif-rhd-beadchip-kit-lot-18-329-c-bioarray-immucor-rappel"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20211025_23",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20211025_23/documents/0",
+   "ref": "Vk_20141210_05",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20141210_05/documents/3",
    "copy": {
-    "manufacturer": "Össur hf",
-    "device": "Miami J Select",
-    "date": "2021-11-04"
+    "manufacturer": "Oculentis GmbH",
+    "device": "Lentis<Model>All models starting with L-, LS-, LU-",
+    "date": "2014-12-15"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20080123_08",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20080123_08/documents/0",
+   "ref": "Vk_20211008_28",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20211008_28/documents/3",
    "copy": {
-    "manufacturer": "Philips Medizinsysteme GmbH",
-    "device": "Digital Diagnost",
-    "date": "2008-01-28"
+    "manufacturer": "Integra LifeSciences Corporation",
+    "device": "AccuDrain, Hermetic, Limitorr, Monitorr",
+    "date": "2021-10-11"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20240527_02",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20240527_02/documents/0",
+   "ref": "Vk_20140506_01",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20140506_01/documents/3",
    "copy": {
-    "manufacturer": "LumiraDX UK Ltd",
-    "device": "LumiraDx Platform Instrument",
-    "date": "2024-05-28"
+    "manufacturer": "Ethicon Inc.",
+    "device": "GYNECARE X-Tract Tissue Morcellator; MORCELLEX Sigma Generator; GYNECARE MORCELLEX Tissue Morcellator",
+    "date": "2014-05-12"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20170628_11",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20170628_11/documents/0",
+   "ref": "Vk_20051013_01",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20051013_01/documents/0",
    "copy": {
-    "manufacturer": "Orthofix SRL",
-    "device": "POWER DRILL TORQUE LIMITER",
-    "date": "2017-07-10"
+    "manufacturer": "HeartSine Technologies",
+    "device": "HeartSine samaritan",
+    "date": "2005-10-25"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20130814_03",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20130814_03/documents/0",
+   "ref": "Vk_20191115_26",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20191115_26/documents/2",
    "copy": {
-    "manufacturer": "MAQUET Cardiopulmonary AG",
-    "device": "Maquet Oxygenators",
-    "date": "2013-08-19"
+    "manufacturer": "Olympus Medical Systems Corp.",
+    "device": "OLYMPUS DUODENOVIDEOSCOPES & DUODENOFIBERSCOPES",
+    "date": "2019-11-19"
    },
    "status": "pass",
    "detail": "FSN document link answers"
@@ -322,7 +322,7 @@
  "data_versions": {
   "canada_devices.json": "2026-12-25 11:37 UTC",
   "mhra_fsn.json": "2026-12-23 11:16 UTC",
-  "ansm.json": "2026-12-29 12:43 UTC",
-  "swissmedic.json": "2026-12-29 12:43 UTC"
+  "ansm.json": "2026-12-30 11:57 UTC",
+  "swissmedic.json": "2026-12-30 11:58 UTC"
  }
 }
