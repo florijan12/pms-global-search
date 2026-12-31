@@ -238,7 +238,7 @@ async function mhraFsnFetch(q, scope, from, to, page){
   title:n.device||"(device not named)", product:"", firm:n.manufacturer||"", code:"", id:(n.ref||"").split(" ")[0] || "FSN list",
   summary:snip(n.info, 600), extra:{"FSN dated":n.date||"","MHRA reference":n.ref||"","Published in":n.list||""},
   url:n.ref_url || n.list_url || ""}));
- let note = `Searched ${fmt(rows.length)} notices split out of ${fmt(data.list_count||0)} weekly MHRA FSN lists since 2015 (copy last changed ${data.fetched||"?"}; checked daily). Date = when MHRA published the list; the link opens the notice.`;
+ let note = `Searched ${fmt(rows.length)} notices split out of ${fmt(data.list_count||0)} weekly MHRA FSN lists since 2012 (copy last changed ${data.fetched||"?"}; checked daily). Date = when MHRA published the list; the link opens the notice.`;
  if (scope === "code") note = "MHRA notices carry no FDA product codes. " + note;
  return {total:hits.length, items, query_url:data.source||"", note};
 }
@@ -918,11 +918,11 @@ fetch("data/validation.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : nu
  const nS = v.samples.length, fS = v.samples.filter(x => x.status !== "pass").length, fC = v.checks.filter(x => x.status !== "pass").length;
  $("valsum").innerHTML = `Last run ${esc(v.run_at)}${v.commit ? ` · build ${esc(v.commit)}` : ""} · ` + (v.failed ? '<span class="bad">Differences found</span>' : '<span class="ok">No differences found</span>');
  $("valstats").innerHTML = [
-  ["Checks passed", `${v.checks.length - fC}/${v.checks.length}`, "daily reconciliation"],
-  ["Records matched", `${nS - fS}/${nS}`, "sampled at the source"],
-  ["Last run", esc(String(v.run_at||"").slice(0,10)), esc(String(v.run_at||"").slice(11))],
-  ["Daily copies", Object.keys(v.data_versions||{}).length || "0", "refreshed each morning"]
- ].map(([k,val,s]) => `<div class="stat${fC||fS?" alert":""}"><div class="k">${esc(k)}</div><div class="v">${val}</div><div class="s">${s}</div></div>`).join("");
+  ["Checks passed", `${v.checks.length - fC}/${v.checks.length}`, "daily reconciliation", fC > 0],
+  ["Records matched", `${nS - fS}/${nS}`, "sampled at the source", fS > 0],
+  ["Last run", esc(String(v.run_at||"").slice(0,10)), esc(String(v.run_at||"").slice(11)), false],
+  ["Daily copies", Object.keys(v.data_versions||{}).length || "0", "refreshed each morning", false]
+ ].map(([k,val,s,alert]) => `<div class="stat${alert?" alert":""}"><div class="k">${esc(k)}</div><div class="v">${val}</div><div class="s">${s}</div></div>`).join("");
  $("valchecks").querySelector("tbody").innerHTML = v.checks.map(c => `<tr><td data-l="Source"><b>${esc(c.source)}</b></td><td data-l="Check">${esc(c.check)}</td><td data-l="Source says" class="tnum">${esc(c.expected)}</td><td data-l="Copy has" class="tnum">${esc(c.actual)}</td><td data-l="Result">${stat(c.status)}</td><td data-l="Compared" class="small muted">${esc(c.detail)}</td></tr>`).join("");
  $("valsampsum").textContent = `Records re-checked at the source (${nS}, drawn at random each day)`;
  $("valsamples").querySelector("tbody").innerHTML = v.samples.map(x => `<tr><td data-l="Source">${esc(x.source)}</td><td data-l="Reference">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.ref || "Open")}</a>` : esc(x.ref)}</td><td data-l="Copy shows" class="small">${Object.entries(x.copy||{}).map(([k,val]) => `<b>${esc(k)}:</b> ${esc(val)}`).join("<br>")}</td><td data-l="Result">${stat(x.status)}</td><td data-l="Detail" class="small muted">${esc(x.detail)}</td></tr>`).join("");

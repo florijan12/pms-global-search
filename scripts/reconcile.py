@@ -192,7 +192,7 @@ def date_plausibility():
     today = NOW.strftime("%Y-%m-%d")
     for label, name, key, floors in (
             ("Health Canada", "canada_devices.json", "date", "1990-01-01"),
-            ("MHRA FSN notices", "mhra_fsn.json", "list_date", "2015-01-01"),
+            ("MHRA FSN notices", "mhra_fsn.json", "list_date", "2000-01-01"),
             ("ANSM (France)", "ansm.json", "date", "2000-01-01"),
             ("Swissmedic", "swissmedic.json", "date", "2000-01-01")):
         d = load(name)
