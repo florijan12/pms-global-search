@@ -1,14 +1,14 @@
 {
- "run_at": "2026-12-31 12:07 UTC",
- "commit": "004f24e6b92e",
+ "run_at": "2026-12-31 12:12 UTC",
+ "commit": "b131dd332849",
  "sample_size": 5,
- "failed": 1,
+ "failed": 0,
  "checks": [
   {
    "source": "Health Canada",
    "check": "completeness",
-   "expected": 9113,
-   "actual": 9113,
+   "expected": 9118,
+   "actual": 9118,
    "status": "pass",
    "detail": "medical-device notices in the live open data file vs the copy"
   },
@@ -72,9 +72,9 @@
    "source": "MHRA FSN notices",
    "check": "date plausibility",
    "expected": "no future or implausible dates",
-   "actual": "7 implausible",
-   "status": "fail",
-   "detail": "records dated after 2026-12-31 or before 2015-01-01: 8915142 (2012-08-14), 8914808 (2012-08-14), 8915163 (2012-08-14)"
+   "actual": "0 implausible",
+   "status": "pass",
+   "detail": "records dated after 2026-12-31 or before 2000-01-01"
   },
   {
    "source": "ANSM (France)",
@@ -112,10 +112,10 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "63637",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/somatom-definition-edge",
+   "ref": "63616",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/kn95-mask",
    "copy": {
-    "title": "SOMATOM Definition Edge",
+    "title": "KN95 mask",
     "recall class": "Type II",
     "last updated": "2021-11-19"
    },
@@ -124,11 +124,11 @@
   },
   {
    "source": "Health Canada",
-   "ref": "51986",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/intelepacs-main-unit-2014-06-13",
+   "ref": "51976",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/behring-nephelometer-system-n-latex-ige-2014-06-16",
    "copy": {
-    "title": "  Intelepacs - Main Unit (2014-06-13) ",
-    "recall class": "Type II",
+    "title": "  Behring Nephelometer System - N Latex IGE (2014-06-16) ",
+    "recall class": "Type III",
     "last updated": "2014-07-03"
    },
    "status": "pass",
@@ -136,22 +136,22 @@
   },
   {
    "source": "Health Canada",
-   "ref": "74411",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/rapidpointr-500e-blood-gas-system",
+   "ref": "74426",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/alinity-c-iron-reagent-kit",
    "copy": {
-    "title": "RAPIDPoint® 500e Blood Gas System",
+    "title": "Alinity C Iron Reagent Kit",
     "recall class": "Type II",
-    "last updated": "2023-10-12"
+    "last updated": "2023-10-16"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "55899",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/deluxe-3-wheel-rollator-2016-05-23",
+   "ref": "55884",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/vidas-toxo-igg-avidity-2016-08-09",
    "copy": {
-    "title": "  DELUXE 3-WHEEL ROLLATOR (2016-05-23) ",
+    "title": "  VIDAS TOXO IGG AVIDITY (2016-08-09) ",
     "recall class": "Type III",
     "last updated": "2016-08-26"
    },
@@ -160,12 +160,12 @@
   },
   {
    "source": "Health Canada",
-   "ref": "63047",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/bililux-2019-08-21",
+   "ref": "63079",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/mckesson-cardiology-hemo-2020-01-03",
    "copy": {
-    "title": "  BiliLux (2019-08-21) ",
-    "recall class": "Type II",
-    "last updated": "2020-01-10"
+    "title": "  McKesson Cardiology Hemo (2020-01-03) ",
+    "recall class": "Type III",
+    "last updated": "2020-01-20"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
@@ -352,7 +352,7 @@
   }
  ],
  "data_versions": {
-  "canada_devices.json": "2026-12-25 11:37 UTC",
+  "canada_devices.json": "2026-12-31 12:12 UTC",
   "mhra_fsn.json": "2026-12-31 12:07 UTC",
   "ansm.json": "2026-12-31 12:07 UTC",
   "swissmedic.json": "2026-12-31 12:07 UTC"

@@ -280,5 +280,13 @@
   "failures": [
    "MHRA FSN notices: date plausibility"
   ]
+ },
+ {
+  "run_at": "2026-12-31 12:12 UTC",
+  "commit": "b131dd332849",
+  "checks": 13,
+  "samples": 20,
+  "failed": 0,
+  "failures": []
  }
 ]
