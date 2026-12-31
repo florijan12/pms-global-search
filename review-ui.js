@@ -844,7 +844,7 @@ document.addEventListener("submit", async e => {
     if (lg["rp-actions"]) r.actions.push({id:C.uid("act"), text:lg["rp-actions"], owner:"", due:"", type:"Other", status:"open"});
     r.manualPlan.forEach(src => { if ((lg.markers || []).includes(src)) r.manual.push({id:C.uid("man"), source:src, searchedAt:today(), by:fv("reviewer"), terms:"(imported from previous version)", outcome:"relevant", relevant:1, note:"Migrated from the earlier report form; complete the details."}); });
     if (fv("prev")) r.baseline = {reviewId:fv("prev"), firstReviewReason:""};
-    await saveReview(r); closeDialog(); go(`#/reviews/${r.id}/scope`); setMsg("Review created. Add or run a strategy to capture evidence."); break;
+    await C.saveReview(r); closeDialog(); go(`#/reviews/${r.id}/scope`); setMsg("Review created. Add or run a strategy to capture evidence."); break;
    }
    case "edit-review": if (guard()){ closeDialog(); break; } Object.assign(cur, {name:fv("name"), type:fv("type"), reviewer:fv("reviewer"), periodFrom:fv("from"), periodTo:fv("to"), inclusion:fv("inclusion"), exclusion:fv("exclusion"), scopeNote:fv("scopeNote")}); await save(); closeDialog(); renderReview(); setMsg("Details saved."); break;
    case "strategy": {
