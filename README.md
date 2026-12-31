@@ -13,7 +13,7 @@ One search box for medical device post-market surveillance (PMS) data from sever
 | FDA (US) | Enforcement reports (recall Class I/II/III) | Live: openFDA `device/enforcement` |
 | MHRA (UK) | Device Safety Information and other device alerts | Live: GOV.UK search API (medicines-only alerts are hidden) |
 | MHRA (UK) | Field Safety Notices, one row per notice (manufacturer, device, MHRA reference, link), since 2012 | `data/mhra_fsn.json`, split out of the weekly GOV.UK FSN lists daily by `scripts/update_mhra_fsn.py` |
-| Health Canada | Recalls & safety alerts for medical devices | Copy of the open data feed in `data/canada_devices.json`, refreshed daily by GitHub Actions |
+| Health Canada | Recalls & safety alerts for medical devices | Copy of the open data feed in `data/canada_devices.json`, refreshed daily by GitHub Actions. The fetch appends a cache-busting parameter: Health Canada's CDN otherwise serves a day-old copy of the file |
 | BfArM (Germany) | Field safety notices since December 2004 (about 17,000) | Live search in the PC version; on the website, a link that runs the search on BfArM. BfArM answers HTTP 403 to cloud servers, so no daily copy is kept |
 | ANSM (France) | Informations de sécurité for medical devices and IVDs: device, manufacturer, type, ANSM reference (R…), link | `data/ansm.json`, daily, `scripts/update_eu.py` |
 | Swissmedic | FSCAs and recalls (about 11,000): every device with model, lot, serial, software version; updates with reason; link to the FSN | `data/swissmedic.json`, daily, `scripts/update_eu.py` |

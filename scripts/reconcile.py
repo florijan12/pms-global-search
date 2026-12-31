@@ -81,7 +81,7 @@ def guarded(source, fn):
 def health_canada():
     import update_canada
     copy = load("canada_devices.json")["rows"]
-    live = get(update_canada.SOURCE, as_json=True)
+    live = get(update_canada.source_url(), as_json=True)  # cache-busted: the bare URL is often a day stale
     live = [r for r in live if "medical device" in (str(r.get("Organization", "")) + " " + str(r.get("Category", ""))).lower()]
     add("Health Canada", "completeness", len(live), len(copy), len(live) == len(copy),
         "medical-device notices in the live open data file vs the copy")

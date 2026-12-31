@@ -21,18 +21,29 @@ def ymd(s):
     return "%s-%s-%s" % m.groups() if m else ""
 
 
-def main():
-    rows = None
+def source_url():
+    """Health Canada's CDN caches this file for more than a day (x-cache TCP_HIT).
+
+    Requesting the bare URL can therefore return yesterday's feed while reconciliation,
+    on a different edge, sees today's. The changing query string forces a fresh object.
+    """
+    return SOURCE + "?v=" + str(int(time.time()))
+
+
+def download():
     for i in range(3):  # the 16 MB feed is sometimes cut off mid-transfer
         try:
-            req = urllib.request.Request(SOURCE, headers={"User-Agent": "pms-global-search/1.0 (+github.com/florijan12/pms-global-search)"})
+            req = urllib.request.Request(source_url(), headers={"User-Agent": "pms-global-search/1.0 (+github.com/florijan12/pms-global-search)",
+                                                                "Cache-Control": "no-cache"})
             with urllib.request.urlopen(req, timeout=180) as r:
-                rows = json.loads(r.read().decode("utf-8-sig"))
-            break
+                return json.loads(r.read().decode("utf-8-sig"))
         except Exception:
             if i == 2:
                 raise
             time.sleep(10 * (i + 1))
+
+
+def parse(rows):
     if isinstance(rows, dict):
         rows = next((v for v in rows.values() if isinstance(v, list)), [])
     out = []
@@ -52,10 +63,10 @@ def main():
             "archived": str(r.get("Archived", "0")) == "1",
             "url": r.get("URL", ""),
         })
-    if len(out) < 100:
-        sys.exit("Only %d medical-device rows found; feed format may have changed. Not overwriting." % len(out))
-    out.sort(key=lambda x: x["date"], reverse=True)
+    return out
 
+
+def main():
     old_rows = None
     if os.path.exists(OUT):
         try:
@@ -63,6 +74,20 @@ def main():
                 old_rows = json.load(f).get("rows")
         except Exception:
             old_rows = None
+
+    out = parse(download())
+    # A stale CDN edge can return fewer notices than the copy already holds; ask again.
+    if old_rows and len(out) < len(old_rows):
+        print("Feed returned %d rows, copy has %d: refetching." % (len(out), len(old_rows)))
+        time.sleep(3)
+        fresher = parse(download())
+        if len(fresher) > len(out):
+            out = fresher
+
+    if len(out) < 100:
+        sys.exit("Only %d medical-device rows found; feed format may have changed. Not overwriting." % len(out))
+    out.sort(key=lambda x: x["date"], reverse=True)
+
     if old_rows == out:
         print("No change in %d medical-device notices." % len(out))
         return
