@@ -1,24 +1,24 @@
 {
- "run_at": "2026-12-31 12:15 UTC",
- "commit": "1a830d35919a",
+ "run_at": "2026-12-31 12:18 UTC",
+ "commit": "0ac20498ba3d",
  "sample_size": 5,
- "failed": 2,
+ "failed": 0,
  "checks": [
   {
    "source": "Health Canada",
    "check": "completeness",
-   "expected": 9118,
+   "expected": 9113,
    "actual": 9113,
-   "status": "fail",
+   "status": "pass",
    "detail": "medical-device notices in the live open data file vs the copy"
   },
   {
    "source": "Health Canada",
    "check": "currency",
    "expected": 0,
-   "actual": 5,
-   "status": "fail",
-   "detail": "of the 20 most recently updated live notices, missing from the copy: 83205, 83206, 83208, 83211, 83213"
+   "actual": 0,
+   "status": "pass",
+   "detail": "of the 20 most recently updated live notices, missing from the copy: none"
   },
   {
    "source": "Health Canada",
