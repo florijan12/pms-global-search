@@ -57,6 +57,62 @@ def parse_date(s):
         return ""
 
 
+def today():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def plausible(d):
+    """A notice date must be a real date between 2004 (BfArM/MHRA lists start) and today.
+
+    GOV.UK metadata occasionally carries a typo (e.g. issued_date 2028-12-22 for a list
+    published 2026-12-22). No record can be dated in the future, so such values are
+    replaced by a date derived from the list title or its publication stamp.
+    """
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", d or ""):
+        return False
+    return "2004-01-01" <= d <= today()
+
+
+def title_date(title, fallback=""):
+    """Last date in a list title: 'Field Safety Notices: 14 to 18 December 2026' -> 2026-12-18."""
+    hits = re.findall(r"(?:(\d{1,2})\s+)?(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})", title or "", re.I)
+    for day, month, year in reversed(hits):
+        try:
+            d = datetime(int(year), MONTHS[month.lower()], int(day or 1)).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+        if plausible(d):
+            return d
+    return fallback
+
+
+def list_dates(title, stamp, issued):
+    """Return (list_date, raw_value, source_of_date) for one weekly list."""
+    raw = (issued or (stamp or "")[:10] or "")
+    cand = (issued or "")[:10]
+    if plausible(cand) and cand <= today():
+        return cand, raw, "metadata"
+    derived = title_date(title, "")
+    if derived:
+        return derived, raw, "title"
+    alt = (stamp or "")[:10]
+    if plausible(alt):
+        return alt, raw, "published"
+    return derived or "", raw, "unknown"
+
+
+def notice_date(parsed, list_date):
+    """Keep a parsed notice date unless it is impossible (future, pre-2004 or decades off).
+
+    A notice dated a few days after the weekly list it appears in is normal (the FSN
+    carries the manufacturer's own date), so the list date is not an upper bound.
+    """
+    raw = parsed or ""
+    if plausible(raw) and (not list_date or raw >= str(int(list_date[:4]) - 2) + list_date[4:]):
+        return raw, ""
+    return list_date, ("source date %s implausible" % raw if raw and raw != list_date else "")
+
+
 def parse_list(body, list_title, list_url, list_date):
     notices = []
     parts = re.split(r"<h[23][^>]*>(.*?)</h[23]>", body, flags=re.S | re.I)
@@ -84,16 +140,19 @@ def parse_list(body, list_title, list_url, list_date):
                     info.append("Manufacturer ref: " + extra)
             else:
                 info.append(pt)
+        d, flag = notice_date(date, list_date)
         notices.append({
             "manufacturer": manufacturer,
             "device": device,
-            "date": date or list_date,
+            "date": d,
             "info": " | ".join(info)[:600],
             "ref": ref[:80],
             "ref_url": ref_url,
             "list": list_title,
             "list_url": list_url,
             "list_date": list_date,
+            "date_raw": date if flag else "",
+            "date_flag": flag,
         })
     return notices
 
@@ -114,13 +173,30 @@ def main():
     if len(found) < 100:
         sys.exit("Only %d FSN lists found on GOV.UK; not overwriting." % len(found))
 
-    lists, fetched = {}, 0
+    lists, fetched, repaired = {}, 0, 0
     for r in found:
         link, stamp = r.get("link", ""), r.get("public_timestamp", "")
         if not link.startswith("/"):
             continue
         prev = old_lists.get(link)
         if prev and prev.get("stamp") == stamp:
+            # Re-derive implausible dates from the stored title and stamp, without a refetch.
+            # The list's own date lives on its notices, not on the list entry.
+            title = prev.get("title", "")
+            notices = prev.get("notices", [])
+            stored = prev.get("date_raw") or prev.get("list_date") or (notices[0].get("list_date") if notices else "") or ""
+            ld, raw, src = list_dates(title, stamp, stored)
+            changed = bool(prev.get("list_date") != ld)
+            for n in notices:
+                nd, flag = notice_date(n.get("date_raw") or n.get("date", ""), ld)
+                if nd != n.get("date") or flag != n.get("date_flag", "") or n.get("list_date") != ld:
+                    n["date"] = nd
+                    n["date_flag"] = flag
+                    n["list_date"] = ld
+                    changed = True
+            if changed:
+                repaired += 1
+                prev = dict(prev, list_date=ld, date_source=src, notices=notices)
             lists[link] = prev
             continue
         try:
@@ -132,17 +208,19 @@ def main():
             continue
         fetched += 1
         details = doc.get("details", {})
-        list_date = (details.get("metadata", {}) or {}).get("issued_date") or (stamp or "")[:10]
         title = doc.get("title", r.get("title", ""))
+        issued = (details.get("metadata", {}) or {}).get("issued_date") or ""
+        list_date, date_raw, date_src = list_dates(title, stamp, issued)
         url = "https://www.gov.uk" + link
-        lists[link] = {"stamp": stamp, "title": title,
+        lists[link] = {"stamp": stamp, "title": title, "list_date": list_date,
+                       "date_raw": date_raw if date_src != "metadata" else "", "date_source": date_src,
                        "notices": parse_list(details.get("body", ""), title, url, list_date)}
         time.sleep(0.15)  # be polite to GOV.UK
 
     total = sum(len(v["notices"]) for v in lists.values())
     if total < 500:
         sys.exit("Only %d notices parsed; format may have changed. Not overwriting." % total)
-    if fetched == 0 and set(lists) == set(old_lists):
+    if fetched == 0 and repaired == 0 and set(lists) == set(old_lists):
         print("No new or changed FSN lists (%d notices)." % total)
         return
     payload = {
@@ -155,7 +233,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
-    print("Wrote %d notices from %d lists (%d downloaded)." % (total, len(lists), fetched))
+    print("Wrote %d notices from %d lists (%d downloaded, %d date-repaired)." % (total, len(lists), fetched, repaired))
 
 
 if __name__ == "__main__":

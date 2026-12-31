@@ -3,939 +3,363 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
-<meta name="description" content="One search across FDA MAUDE, FDA recalls, MHRA alerts, Health Canada, ANSM and Swissmedic medical device safety notices.">
-<title>PMS Global Search</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f2a5c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+<title>PMS Global Search — medical device safety data</title>
+<meta name="description" content="Search FDA MAUDE and recalls, MHRA alerts and field safety notices, Health Canada, ANSM and Swissmedic in one place. Every result links to the official record.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2a5c'/%3E%3Cpath d='M7 17h4l2.4-6 3.2 12 2.6-6H25' fill='none' stroke='%237dd3fc' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="PMS Global Search: all new safety notices" href="feeds/all.xml">
-<style>
-/*
-DESIGN SYSTEM (ui-ux-pro-max, synthesized from datasets)
-PRODUCT MATCH: Medical Clinic (#58) + Data-Dense Dashboard  ->  Accessible & Ethical + Minimalism & Swiss Style
-PALETTE: Medical trust blue #0284C7 primary, #0891B2 secondary, calm green #16A34A accent (colors.csv #58/#182)
-TYPE: Corporate Trust pairing - Lexend (headings) + Source Sans 3 (body), for enterprise/government/healthcare
-EFFECTS: 200ms hovers, 3px focus rings, row hover highlight, tabular numerals, reduced-motion safe
-LAYOUT: search band on top, sources strip, trend + ledger below, filters inline (unchanged mechanics)
-*/
-:root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#0b1220);--panel:light-dark(#f1f5f9,#131c2b);--ink:light-dark(#0f172a,#e2e8f0);
- --mute:light-dark(#475569,#94a3b3);--line:light-dark(#e2e8f0,#263445);--acc:light-dark(#0284C7,#38bdf8);
- --acc2:light-dark(#0369A1,#0c4a6e);--onacc:light-dark(#ffffff,#0b1220);--ok:light-dark(#16A34A,#4ade80);
- --fda:#1d4ed8;--fda2:#6366f1;--fda3:#0891b2;--mhra:#7c3aed;--canada:#dc2626;--eudamed:#ca8a04;--link:light-dark(#475569,#94a3b3);
- --fh:"Lexend","Segoe UI",system-ui,sans-serif;--fb:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
-.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:20;background:var(--acc);color:var(--onacc);padding:8px 12px;border-radius:8px}
-a{color:var(--acc)}
-h1,h2,h3{font-family:var(--fh)}
-header{padding:24px max(4vw,16px) 20px;border-bottom:1px solid var(--line);background:var(--panel);box-shadow:inset 0 -3px 0 var(--acc)}
-h1{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:650;letter-spacing:-.01em}
-.sub{color:var(--mute);margin:0 0 14px;font-size:14.5px}
-form{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
-label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px;font-weight:600}
-input,select,button{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s,background-color .2s,box-shadow .2s}
-input:hover,select:hover{border-color:var(--mute)}
-input:focus,select:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
-button{cursor:pointer}
-button:disabled{opacity:.6;cursor:default}
-button:hover{border-color:var(--acc)}
-.go{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600;padding:8px 22px;width:auto}
-.go:hover{filter:brightness(1.1)}
-.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin:0;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 8px;min-height:36px;cursor:pointer;transition:border-color .2s,background-color .2s}
-.chk:hover{border-color:var(--acc)}
-.chk input{width:auto;min-height:0;margin:0;accent-color:var(--acc)}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-main{padding:18px max(4vw,16px) 40px}
-.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:16px}
-.card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);cursor:pointer;text-align:left;min-height:0;transition:border-color .2s,box-shadow .2s,transform .2s}
-.card:hover{border-color:var(--acc);box-shadow:0 1px 6px light-dark(rgba(2,132,199,.12),rgba(0,0,0,.5))}
-.card.off{opacity:.45}
-.card .n{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--fh)}
-.card .l{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
-.card .s{font-size:12px;color:var(--mute);margin-top:2px}
-.card.err .s{color:light-dark(#b91c1c,#f87171)}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
-@keyframes sp{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}.card,.chk,button,input,select{transition:none}}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-bottom:16px}
-.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
-.box h2{font-size:15px;margin:0 0 8px;font-weight:650}
-.bars .r{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
-.bars .b{height:14px;background:var(--fda);border-radius:3px;min-width:1px}
-.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
-.links a{display:inline-block;margin:0 10px 6px 0;font-size:14px}
-.notes{font-size:13px;color:var(--mute);margin:0;padding-left:18px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
-.tools input{max-width:320px}
-.tools button{width:auto}
-.count{color:var(--mute);font-size:14px;margin-left:auto;font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-weight:600;font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line);padding:8px;white-space:nowrap;cursor:pointer;user-select:none}
-th[data-k]:hover{color:var(--ink)}
-td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
-tbody tr{transition:background-color .15s}
-tbody tr:hover{background:var(--panel)}
-td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap}
-.sev{font-size:12px;border-radius:5px;padding:1px 6px;background:var(--panel);white-space:nowrap;font-weight:600}
-.sev.death,.sev.c1{background:light-dark(#fee2e2,#451a1a);color:light-dark(#991b1b,#fca5a5)}
-.sev.inj,.sev.c2{background:light-dark(#ffedd5,#451a05);color:light-dark(#9a3412,#fdba74)}
-.t{font-weight:600}
-.f{color:var(--mute);font-size:13px}
-.sum{font-size:13.5px;margin-top:3px}
-.newb{display:inline-block;font-size:10.5px;font-weight:700;color:var(--onacc);background:var(--acc);border-radius:4px;padding:0 5px;margin-left:6px}
-.quick select{width:auto;min-height:30px;font-size:13px;padding:2px 8px;background:var(--panel)}
-.statrow{display:grid;gap:4px;font-size:14px}
-details{margin-top:4px;font-size:13px}
-details dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:6px 0 0}
-details dt{color:var(--mute)}details dd{margin:0;overflow-wrap:anywhere}
-.more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.more button{width:auto;font-size:14px;min-height:38px}
-.empty{padding:40px 10px;text-align:center;color:var(--mute)}
-.scroll{overflow-x:auto}
-.stack thead th{position:sticky;top:var(--toolsh,56px);z-index:2;background:var(--bg);box-shadow:0 1px 0 var(--line)}
-footer{color:var(--mute);font-size:12.5px;padding:0 max(4vw,16px) 30px}
-@media(max-width:900px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.go{grid-column:1/-1;width:100%}.grid2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}}
-
-.help{margin:8px 0 0;font-size:13px;color:var(--mute)}.help code{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 4px}
-mark{background:light-dark(#fde68a,#713f12);color:inherit;border-radius:2px;padding:0 1px}
-.quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
-.quick .lbl{font-size:13px;color:var(--mute);align-self:center;margin-right:2px}
-.quick button{width:auto;min-height:30px;font-size:13px;padding:2px 12px;border-radius:999px;background:var(--panel)}
-.quick button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
-.retry{width:auto;min-height:30px;font-size:13px;padding:2px 12px;margin-top:4px}
-.rep{margin:6px 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 12px}
-.rep summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 2px;color:var(--acc)}
-.rep summary::-webkit-details-marker{display:none}
-.rep summary::before{content:"\25B6";font-size:11px;color:var(--mute);transition:transform .15s}
-.rep[open] summary::before{transform:rotate(90deg)}
-.rep summary:hover{color:var(--ink)}
-.rep summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
-.repgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
-.repgrid label{font-size:12.5px;color:var(--mute);display:grid;gap:4px;margin:0;font-weight:600}
-.repgrid input,.repgrid select{min-height:36px;font-size:14px;background:var(--bg)}
-.repgrid textarea{background:var(--bg)}
-.repgrid textarea{font:inherit;font-size:14px;width:100%}
-.repgrid .wide{grid-column:1/-1}
-.skel{opacity:.16;filter:grayscale(1);pointer-events:none}
-.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-@media(pointer:coarse){.chk{min-height:44px;padding:8px 16px 8px 10px}}
-.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0}
-.val{margin-top:36px;border-top:2px solid var(--line);padding-top:18px}
-.val h2{font-size:22px;margin:0 0 6px}.val h3{font-size:16px;margin:22px 0 6px}.val .lead{max-width:75ch;margin:0 0 10px}
-.ok{color:var(--ok);font-weight:600}.bad{color:light-dark(#b91c1c,#f87171);font-weight:600}
-.vd{margin:10px 0}.vd summary{cursor:pointer;font-weight:600}
-.sp{padding-left:22px}.sp li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}
-.sp dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:6px 0;font-size:14px}.sp dt{color:var(--mute)}.sp dd{margin:0;overflow-wrap:anywhere}
-.verd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.verd button{width:auto;min-height:36px;font-size:14px;padding:4px 12px}
-.verd button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.verd input{max-width:320px;min-height:36px;font-size:14px}
-.set{margin-top:10px;font-size:13px;color:var(--mute)}
-.set summary{cursor:pointer}
-.set .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.set input{max-width:360px}
-.set button{width:auto}
-@media print{
- *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- header,form,.srcs,.tools,.more,#feeds,#validation,footer,details{display:none!important}
- #printhdr{display:block!important}
- #printreport{display:block!important}
- #printreport table{width:100%;border-collapse:collapse;font-size:10px;margin:6px 0}
- #printreport th,#printreport td{border:1px solid #999;padding:3px 5px;text-align:left}
- #printreport p{font-size:10px;margin:4px 0}
- body{font:12px/1.4 Georgia,serif}
- table{font-size:11px}td,th{padding:4px 6px}
- td.d{white-space:normal}
-}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <noscript><p style="padding:12px 16px;background:#ffedd5;color:#9a3412">PMS Global Search needs JavaScript to query the regulator databases. Please enable JavaScript.</p></noscript>
 <a class="skip" href="#q">Skip to search</a>
-<header>
- <h1>PMS Global Search</h1>
- <p class="sub">One search across medical device post-market data from FDA, MHRA, Health Canada, ANSM and Swissmedic, with BfArM, EUDAMED, ANVISA and other authorities one click away.</p>
- <form id="f" autocomplete="off">
-  <div><label for="q">Search terms</label><input id="q" placeholder='e.g. HemoSphere, "battery depletion", pump OR catheter -insulin (press / to focus)' required aria-describedby="qhelp"></div>
-  <div><label for="scope">Search in</label><select id="scope">
-   <option value="any">Device and company names</option><option value="text">Full text incl. narratives</option><option value="device">Device / product name</option>
-   <option value="manufacturer">Manufacturer / firm</option><option value="code">FDA product code (e.g. DQK)</option></select></div>
-  <div><label for="from">From</label><input id="from" type="date"></div>
-  <div><label for="to">To</label><input id="to" type="date"></div>
-  <button class="go" type="submit">Search</button>
- </form>
- <div class="quick" id="quick"><span class="lbl">Period:</span><button type="button" data-d="30" aria-pressed="false">Last 30 days</button><button type="button" data-d="90" aria-pressed="false">Last 90 days</button><button type="button" data-d="365" aria-pressed="false">Last year</button><button type="button" data-d="0" aria-pressed="false">All time</button></div>
- <div class="quick" id="examples"><span class="lbl">Try:</span><button type="button" data-q="HemoSphere">HemoSphere</button><button type="button" data-q='"battery depletion"'>"battery depletion"</button><button type="button" data-q="insulin pump death">insulin pump death</button></div>
- <div class="quick" id="viewsrow" style="margin-top:6px"><span class="lbl">Views:</span><select id="viewsel" aria-label="Saved views"><option value="">(choose a saved view)</option></select><button type="button" class="retry" id="viewsave" style="margin:0">Save current view</button><button type="button" class="retry" id="viewdel" style="margin:0" hidden>Delete view</button></div>
- <div class="quick" id="recent" hidden><span class="lbl">Recent:</span></div>
- <p class="help" id="qhelp">Words must all match. <code>"exact phrase"</code> · <code>pump OR catheter</code> · <code>-exclude</code> · <code>batter*</code> for word starts. Choose <b>Full text</b> to search inside MAUDE event narratives and recall reasons.</p>
- <div class="srcs" id="srcs"></div>
- <p class="help"><a href="#feeds">RSS feeds and watchlists</a> · <a href="#validation">Data validation: check this tool against the source databases</a> · <span id="buildinfo">build loading…</span></p>
- <details class="set"><summary>openFDA API key (optional)</summary>
-  <div class="row"><input id="key" placeholder="Paste a free key from open.fda.gov" aria-label="openFDA API key"><button type="button" id="savekey">Save in this browser</button><span id="keymsg"></span></div>
-  <div>Without a key openFDA allows about 1,000 requests a day per network address. The key stays in this browser only.</div>
- </details>
-</header>
-<main>
- <div class="strip" id="strip"></div>
- <div class="grid2" id="insight" hidden>
-  <div class="box"><h2>MAUDE reports per year (all matches)</h2><div class="bars" id="years"></div><div class="pills" id="types" style="margin-top:10px"></div></div>
-  <div class="box"><h2>Also check (no open search API)</h2><div class="links" id="links"></div><ul class="notes" id="notes"></ul></div>
- </div>
-  <div class="box" id="statbox" hidden style="margin-bottom:16px"><h2>Review statistics</h2><div id="stats" class="f">Run a search to see statistics.</div></div>
- <div class="tools" id="tools" hidden>
-  <input id="flt" placeholder="Filter these results (text)" aria-label="Filter results">
-  <select id="sev" aria-label="Severity filter" style="width:auto"><option value="">All severities</option><option value="death">Deaths</option><option value="injury">Injuries</option><option value="class i">Recall Class I / Type I</option></select>
-  <button id="csv" type="button">Export CSV</button>
-  <button id="printbtn" type="button">Print report</button>
-  <button id="copylink" type="button">Copy link to this search</button>
-  <span class="count" id="count" role="status" aria-live="polite"></span>
- </div>
- <p id="printhdr" class="f" style="display:none"></p>
- <div id="printreport" style="display:none"></div>
- <details id="repform" class="rep" hidden><summary>Review report details</summary>
-  <p class="f" style="margin:2px 2px 0">Optional. Fill these in once; they are saved in this browser and printed with the report.</p>
-  <div class="repgrid">
-   <label>Reviewer<input id="rp-who" placeholder="Name, role"></label>
-   <label>Device / model<input id="rp-dev" placeholder="Device name, model, manufacturer"></label>
-   <label>Risk class<select id="rp-class"><option value="">(not stated)</option><option>Class I</option><option>Class IIa</option><option>Class IIb</option><option>Class III</option><option>IVD</option><option>Unknown</option></select></label>
-   <label>Basic UDI-DI<input id="rp-udi" placeholder="Basic UDI-DI or reference"></label>
-   <label>Review type<select id="rp-type"><option>Periodic review</option><option>Quarterly</option><option>Annual</option><option>PSUR input</option><option>Event-driven</option></select></label>
-   <label>Units sold / population (optional)<input id="rp-sales" placeholder="Manufacturer-internal data"></label>
-   <label class="wide">Conclusions<textarea id="rp-concl" rows="2" placeholder="Benefit-risk commentary, signals identified, comparison with previous period"></textarea></label>
-   <label class="wide">Actions<textarea id="rp-actions" rows="2" placeholder="Actions taken (CAPA), or justification that none was required"></textarea></label>
-  </div>
-  <div class="f" style="margin-top:8px">Other public sources checked manually:
-   <label class="chk"><input type="checkbox" data-m="BfArM (DE)">BfArM (DE)</label>
-   <label class="chk"><input type="checkbox" data-m="EUDAMED device search">EUDAMED</label>
-   <label class="chk"><input type="checkbox" data-m="ANVISA (BR)">ANVISA</label>
-   <label class="chk"><input type="checkbox" data-m="Literature search">Literature</label>
-  </div>
- </details>
- <div class="scroll"><table class="stack" id="tbl" hidden>
-  <caption class="vh">Search results: date, source, type or severity, device or notice, and reference</caption>
-  <thead><tr><th data-k="date" tabindex="0" aria-sort="descending">Date &#8595;</th><th data-k="src" tabindex="0" aria-sort="none">Source</th><th data-k="severity" tabindex="0" aria-sort="none">Type / severity</th><th data-k="title" tabindex="0" aria-sort="none">Device / notice</th><th data-k="id" tabindex="0" aria-sort="none">Reference</th></tr></thead>
-  <tbody id="rows"></tbody></table></div>
- <div class="empty" id="empty" role="status" aria-live="polite">
-  <h2 style="font-size:18px;margin:0 0 10px">One search across every medical-device authority</h2>
-  <p style="max-width:60ch;margin:0 auto 6px"><b>1.</b> Type a device, brand or manufacturer you monitor. <b>2.</b> Notices from FDA, MHRA, Health Canada, ANSM and Swissmedic arrive in one list, newest first. <b>3.</b> Every row links to the official record at its source.</p>
-  <p class="f">Or start from a watchlist above, such as HemoSphere, insulin pumps or Medtronic.</p>
- </div>
- <div class="more" id="more"></div>
 
- <section id="feeds" class="val">
-  <h2>RSS feeds and watchlists</h2>
-  <p class="lead">Subscribe to get new notices without opening this page. Feeds are rebuilt every morning after the data refresh. Watchlist feeds cover the last 365 days and include FDA recalls, enforcement reports and MAUDE reports of deaths and injuries; source feeds hold each source's newest 100 notices.</p>
-  <p class="f" id="feedsum">Loading the feed list…</p>
- <p class="f" id="digestinfo">Email digest: the same watchlists as a daily email, deaths and Class I notices first, with the day's data-validation result. <span id="digestlast"></span>Subscribe by adding an address to <a href="https://github.com/florijan12/pms-global-search/edit/main/digest.json" target="_blank" rel="noopener">digest.json</a>; the archive of sent digests is at <a id="digestarch" href="feeds/digest.html" target="_blank" rel="noopener" hidden>feeds/digest.html</a>.</p>
-  <h3>Watchlists</h3>
-  <div class="scroll"><table class="stack" id="watchtbl"><thead><tr><th>Watchlist</th><th>Search</th><th>Notices</th><th>Newest</th><th>Feed</th></tr></thead><tbody></tbody></table></div>
-  <p class="f">Add or change watchlists in <a href="https://github.com/florijan12/pms-global-search/edit/main/watchlist.json" target="_blank" rel="noopener">watchlist.json on GitHub</a>: a name, a search in this page's syntax, and a field (any, text, device or manufacturer). New feeds appear the next morning.</p>
-  <h3>All sources and single sources</h3>
-  <div class="scroll"><table class="stack" id="feedtbl"><thead><tr><th>Feed</th><th>Notices</th><th>Newest</th><th>Feed</th></tr></thead><tbody></tbody></table></div>
-  <p class="f">To subscribe, copy a feed address into a feed reader (for example Feedly or Inoreader) or into classic Outlook's RSS Subscriptions folder. BfArM, EUDAMED and ANVISA aren't in the feeds, because they have no daily copy.</p>
+<header class="appbar">
+ <div class="appbar-in">
+  <a class="brand" href="?">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f2a5c"/><path d="M7 17h4l2.4-6 3.2 12 2.6-6H25" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span class="brandtext"><b>PMS Global Search</b><span>Post-market surveillance</span></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+   <a href="#/search" data-route="search">Search</a>
+   <a href="#/watchlists" data-route="watchlists">Watchlists</a>
+   <a href="#/reports" data-route="reports">Review report</a>
+   <a href="#/sources" data-route="sources">Data sources</a>
+   <a href="#/validation" data-route="validation">Validation</a>
+  </nav>
+  <div class="appbar-end">
+   <span class="status-chip" id="statuschip" hidden><span class="dot"></span><span id="statustext">Data checked</span></span>
+   <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+   <button class="icon-btn" id="settingsBtn" type="button" aria-label="Settings" title="Settings">⚙</button>
+  </div>
+ </div>
+</header>
+
+<main class="shell" id="main">
+
+<!-- ---------------------------------------------------------------- search -->
+<section class="view active" id="view-search" aria-labelledby="h-search">
+ <div class="searchpanel" id="searchpanel">
+  <div class="hero" id="hero">
+   <p class="eyebrow">Regulatory intelligence</p>
+   <h1 id="h-search">Medical device safety search</h1>
+   <p class="lede">Adverse events, recalls and field safety notices from FDA, MHRA, Health Canada, ANSM and Swissmedic — one list, newest first, every row linked to its source.</p>
+  </div>
+  <form id="f" autocomplete="off" role="search">
+   <div class="searchbar">
+    <div class="field">
+     <label class="vh" for="q">Search terms</label>
+     <input id="q" type="search" placeholder="Device, brand, manufacturer or product code — e.g. HemoSphere" required aria-describedby="qhelp">
+    </div>
+    <div class="field">
+     <label class="vh" for="scope">Search in</label>
+     <select id="scope" aria-label="Search in">
+      <option value="any">Device &amp; company</option>
+      <option value="text">Full text + narratives</option>
+      <option value="device">Device / product</option>
+      <option value="manufacturer">Manufacturer / firm</option>
+      <option value="code">FDA product code</option>
+     </select>
+    </div>
+    <button class="btn btn-primary go" type="submit">Search</button>
+   </div>
+  </form>
+  <div class="searchmeta">
+   <div class="seg" id="quick" role="group" aria-label="Period">
+    <button type="button" data-d="30" aria-pressed="false">30 days</button>
+    <button type="button" data-d="90" aria-pressed="false">90 days</button>
+    <button type="button" data-d="365" aria-pressed="false">1 year</button>
+    <button type="button" data-d="0" aria-pressed="false">All time</button>
+   </div>
+   <div class="daterange">
+    <input id="from" type="date" aria-label="From date">
+    <span>to</span>
+    <input id="to" type="date" aria-label="To date">
+   </div>
+   <button class="metalink" id="srcToggle" type="button" aria-expanded="false" aria-controls="srcs">Sources <span class="count-badge" id="srccount">8</span> ▾</button>
+   <button class="metalink" id="viewsToggle" type="button" aria-expanded="false" aria-controls="viewsrow">Saved searches ▾</button>
+   <span class="small muted" id="recentwrap" hidden>Recent: <span id="recent"></span></span>
+  </div>
+  <div class="searchmeta" id="viewsrow" hidden>
+   <select id="viewsel" aria-label="Saved searches" style="max-width:260px"><option value="">(choose a saved search)</option></select>
+   <button class="btn btn-sm" type="button" id="viewsave">Save current search</button>
+   <button class="btn btn-sm" type="button" id="viewdel" hidden>Delete</button>
+  </div>
+  <div class="srclist" id="srcs" hidden></div>
+  <div class="examples" id="examples"><span class="lbl">Try</span>
+   <button class="chipbtn" type="button" data-q="HemoSphere">HemoSphere</button>
+   <button class="chipbtn" type="button" data-q='"battery depletion"'>"battery depletion"</button>
+   <button class="chipbtn" type="button" data-q="insulin pump death">insulin pump death</button>
+   <button class="chipbtn" type="button" data-q="Medtronic" data-scope="manufacturer">Medtronic recalls</button>
+  </div>
+  <p class="small muted" id="qhelp" style="margin:10px 0 0">Words must all match. <code>"exact phrase"</code> · <code>pump OR catheter</code> · <code>-exclude</code> · <code>batter*</code> for word starts. Choose <b>Full text</b> to search inside MAUDE narratives and recall reasons.</p>
+ </div>
+
+ <div id="coverage" hidden></div>
+
+ <nav class="tabs" id="tabs" role="tablist" aria-label="Search views" hidden>
+  <button type="button" role="tab" id="tab-results" aria-controls="panel-results" aria-selected="true" data-tab="results">Results <span class="n" id="tabn">0</span></button>
+  <button type="button" role="tab" id="tab-trends" aria-controls="panel-trends" aria-selected="false" data-tab="trends">Trends</button>
+  <button type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" data-tab="notes">Source notes</button>
+ </nav>
+
+ <section class="panel active" id="panel-results" role="tabpanel" aria-labelledby="tab-results">
+  <div class="rowtools" id="tools" hidden>
+   <div class="grow"><input id="flt" type="search" placeholder="Filter these results" aria-label="Filter results"></div>
+   <select id="sev" aria-label="Severity filter">
+    <option value="">All severities</option>
+    <option value="death">Deaths</option>
+    <option value="injury">Injuries</option>
+    <option value="class i">Recall Class I / Type I</option>
+   </select>
+   <button class="btn btn-sm" id="csv" type="button">Export CSV</button>
+   <button class="btn btn-sm" id="printbtn" type="button">Print</button>
+   <button class="btn btn-sm" id="copylink" type="button">Copy link</button>
+   <span class="count" id="count" role="status" aria-live="polite"></span>
+  </div>
+  <div id="resnotice"></div>
+  <div class="tablewrap"><table class="stack" id="tbl" hidden>
+   <caption class="vh">Search results: date, source, type or severity, device or notice, and reference</caption>
+   <thead><tr>
+    <th data-k="date" tabindex="0" aria-sort="descending">Date<span class="arrow">↓</span></th>
+    <th data-k="src" tabindex="0" aria-sort="none">Authority<span class="arrow"></span></th>
+    <th data-k="severity" tabindex="0" aria-sort="none">Event<span class="arrow"></span></th>
+    <th data-k="title" tabindex="0" aria-sort="none">Device / notice<span class="arrow"></span></th>
+    <th data-k="id" tabindex="0" aria-sort="none">Reference<span class="arrow"></span></th>
+   </tr></thead>
+   <tbody id="rows"></tbody></table></div>
+  <div class="card card-pad" id="empty" style="margin-top:14px">
+   <div class="card-head"><h2>Start from a watchlist</h2><a class="small" href="#/watchlists">All watchlists →</a></div>
+   <p class="small muted" style="margin:0 0 12px">Each one keeps a saved search and an RSS feed of new notices.</p>
+   <div class="examples" id="emptywatch"><span class="lbl">Try</span>
+    <button class="chipbtn" type="button" data-q="HemoSphere">HemoSphere <span class="muted">· 5</span></button>
+    <button class="chipbtn" type="button" data-q='"insulin pump" OR "insulin pumps"'>Insulin pumps <span class="muted">· 97</span></button>
+    <button class="chipbtn" type="button" data-q="Medtronic" data-scope="manufacturer">Medtronic <span class="muted">· 256</span></button>
+   </div>
+  </div>
+  <div class="morebar" id="more"></div>
  </section>
 
- <section id="validation" class="val">
-  <h2>Data validation</h2>
-  <p class="lead">Two ways to confirm that this tool shows the same data as the source databases. FDA and MHRA alerts are searched live, so every result links to the record and every source note links to the exact query sent. The daily copies (Health Canada, MHRA FSN notices, ANSM, Swissmedic) are reconciled automatically each day and can be spot-checked by you.</p>
+ <section class="panel" id="panel-trends" role="tabpanel" aria-labelledby="tab-trends">
+  <div class="callout info" id="trendscope"><span class="ic">i</span><p><b>All matching reports</b> are the totals the authority reports for this query; the rankings and the "loaded" group describe only the rows fetched so far. Counts are reported events, not confirmed device causality.</p></div>
+  <div id="statgrid"></div>
+  <div class="grid grid-2" style="margin-top:6px">
+   <div class="card card-pad">
+    <div class="card-head"><h2>FDA MAUDE reports per year</h2><span class="badge copy">All matches</span></div>
+    <div class="barchart" id="years"><p class="small muted">Run a search to see the distribution.</p></div>
+    <div class="legend" id="types"></div>
+   </div>
+   <div class="card card-pad">
+    <div class="card-head"><h2>Loaded records by authority</h2><span class="badge copy">Loaded rows</span></div>
+    <div class="ranked" id="bysrc"><p class="small muted">Run a search to see source coverage.</p></div>
+   </div>
+   <div class="card card-pad">
+    <div class="card-head"><h2>Most reported devices</h2><span class="badge copy">Loaded rows</span></div>
+    <div class="ranked" id="topdev"><p class="small muted">Run a search to see the most frequent device names.</p></div>
+   </div>
+   <div class="card card-pad">
+    <div class="card-head"><h2>Manufacturers</h2><span class="badge copy">Loaded rows</span></div>
+    <div class="ranked" id="topmfr"><p class="small muted">Run a search to see the firms named in the results.</p></div>
+   </div>
+  </div>
+ </section>
 
-  <h3>1. Automatic daily reconciliation</h3>
-  <p class="f" id="valsum">Loading the latest reconciliation…</p>
-  <div class="scroll"><table class="stack" id="valchecks"><thead><tr><th>Source</th><th>Check</th><th>Source says</th><th>Copy has</th><th>Result</th><th>What was compared</th></tr></thead><tbody></tbody></table></div>
-  <details class="vd"><summary id="valsampsum">Records re-checked at the source</summary>
-   <div class="scroll"><table class="stack" id="valsamples"><thead><tr><th>Source</th><th>Reference</th><th>Copy shows</th><th>Result</th><th>Detail</th></tr></thead><tbody></tbody></table></div></details>
-  <details class="vd"><summary>History of daily runs</summary><ul class="notes" id="valhist"></ul></details>
-  <p class="f">Checks: <b>completeness</b> = record count in the copy equals the count the source reports; <b>currency</b> = every record on the source's newest page is in the copy with the same fields; <b>accuracy</b> = record fields compared with the source (every record for Health Canada, a random sample for the others). A failed check opens a GitHub issue the next morning.</p>
+ <section class="panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes">
+  <div class="card card-pad" style="margin-bottom:14px">
+   <div class="card-head"><h2>How each source was searched</h2></div>
+   <ul class="small" id="notes" style="color:var(--ink-2)"></ul>
+  </div>
+  <div class="card card-pad" style="margin-bottom:14px">
+   <div class="card-head"><h2>Source status for this search</h2><span class="small muted">Click a source to include or hide it</span></div>
+   <div class="grid grid-3" id="strip"></div>
+  </div>
+  <div class="card card-pad">
+   <div class="card-head"><h2>Also check — no open search API</h2></div>
+   <div class="linkrow" id="links"></div>
+   <ul class="small" id="limits" style="margin-top:12px;color:var(--mute)"></ul>
+  </div>
+ </section>
 
-  <h3>2. Your spot check</h3>
-  <p class="f">Draw random records, open each one at the source, and record whether it matches. The export is a dated record you can file as validation evidence.</p>
-  <div class="tools">
-   <select id="spsrc" aria-label="Records to check" style="width:auto"><option value="results">Records from my current search</option><option value="canada">Health Canada copy</option><option value="mhra_fsn">MHRA FSN notices copy</option><option value="ansm">ANSM copy</option><option value="swissmedic">Swissmedic copy</option></select>
-   <select id="spn" aria-label="Sample size" style="width:auto"><option>5</option><option selected>10</option><option>20</option></select>
-   <input id="spwho" placeholder="Reviewer name" aria-label="Reviewer name" style="max-width:220px">
-   <button id="spdraw" type="button">Draw sample</button>
-   <button id="spexport" type="button" disabled>Export validation record</button>
+ <p id="printhdr" class="small" style="display:none"></p>
+ <div id="printreport" style="display:none"></div>
+</section>
+
+<!-- ---------------------------------------------------------------- watchlists -->
+<section class="view" id="view-watchlists" aria-labelledby="h-watch">
+ <div class="page-head">
+  <div><p class="eyebrow">Monitoring</p><h1 id="h-watch">Watchlists and feeds</h1>
+  <p>Saved searches rebuilt every morning after the data refresh. Watchlist feeds cover the last 365 days and include FDA recalls, enforcement reports and MAUDE reports of deaths and injuries; source feeds hold each source's newest 100 notices.</p></div>
+ </div>
+ <div id="feeds">
+  <div class="card card-pad" style="margin-bottom:14px">
+   <div class="card-head"><h2>Watchlists</h2><span class="small muted" id="feedsum">Loading…</span></div>
+   <div id="watchlistbody"></div>
+   <p class="small muted" style="margin:10px 0 0">Add or change watchlists in <a href="https://github.com/florijan12/pms-global-search/edit/main/watchlist.json" target="_blank" rel="noopener">watchlist.json on GitHub</a> — a name, a search in this page's syntax, and a field (any, text, device or manufacturer). New feeds appear the next morning.</p>
+  </div>
+  <div class="card card-pad" style="margin-bottom:14px">
+   <div class="card-head"><h2>Source feeds</h2><span class="small muted">All sources (30 days) and one per authority (newest 100)</span></div>
+   <div id="feedlist"></div>
+   <p class="small muted" style="margin:10px 0 0">Copy a feed address into a feed reader (Feedly, Inoreader, classic Outlook's RSS Subscriptions). BfArM, EUDAMED and ANVISA aren't in the feeds because they have no daily copy.</p>
+  </div>
+  <div class="card card-pad">
+   <div class="card-head"><h2>Email digest</h2></div>
+   <p class="small" style="color:var(--ink-2)">The same watchlists as a daily email, deaths and Class I notices first, with the day's data-validation result. <span id="digestlast"></span>Subscribe by adding an address to <a href="https://github.com/florijan12/pms-global-search/edit/main/digest.json" target="_blank" rel="noopener">digest.json</a>; the archive is at <a id="digestarch" href="feeds/digest.html" target="_blank" rel="noopener" hidden>feeds/digest.html</a>.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ---------------------------------------------------------------- reports -->
+<section class="view" id="view-reports" aria-labelledby="h-reports">
+ <div class="page-head">
+  <div><p class="eyebrow">Post-market surveillance</p><h1 id="h-reports">Review report</h1>
+  <p>Turn the current search into a dated review record: the query, the sources and their coverage, the records, your conclusions, and the manual checks you ran. Details are saved in this browser.</p></div>
+ </div>
+ <div class="callout info" id="reportcontext"><span class="ic">i</span><p>No search yet. <a href="#/search">Run a search</a> first — the report prints the coverage and results of that search.</p></div>
+ <div class="grid grid-2">
+  <div class="card card-pad">
+   <div class="card-head"><h2>Report details</h2><span class="small muted">Optional · saved locally</span></div>
+   <div class="formgrid" id="repform">
+    <label>Reviewer<input id="rp-who" placeholder="Name, role"></label>
+    <label>Device / model<input id="rp-dev" placeholder="Device, model, manufacturer"></label>
+    <label>Risk class<select id="rp-class"><option value="">(not stated)</option><option>Class I</option><option>Class IIa</option><option>Class IIb</option><option>Class III</option><option>IVD</option><option>Unknown</option></select></label>
+    <label>Basic UDI-DI<input id="rp-udi" placeholder="Basic UDI-DI or reference"></label>
+    <label>Review type<select id="rp-type"><option>Periodic review</option><option>Quarterly</option><option>Annual</option><option>PSUR input</option><option>Event-driven</option></select></label>
+    <label>Units sold / population<input id="rp-sales" placeholder="Manufacturer-internal data"></label>
+    <label class="wide">Conclusions<textarea id="rp-concl" rows="3" placeholder="Benefit-risk commentary, signals identified, comparison with the previous period"></textarea></label>
+    <label class="wide">Actions<textarea id="rp-actions" rows="3" placeholder="Actions taken (CAPA), or justification that none was required"></textarea></label>
+   </div>
+   <div style="margin-top:14px">
+    <div class="lbl small muted" style="font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11.5px;margin-bottom:6px">Other public sources checked manually</div>
+    <div class="checks">
+     <label class="check"><input type="checkbox" data-m="BfArM (DE)">BfArM (DE)</label>
+     <label class="check"><input type="checkbox" data-m="EUDAMED">EUDAMED</label>
+     <label class="check"><input type="checkbox" data-m="ANVISA (BR)">ANVISA</label>
+     <label class="check"><input type="checkbox" data-m="Literature search">Literature</label>
+    </div>
+   </div>
+  </div>
+  <div>
+   <div class="card card-pad noprint">
+    <div class="card-head"><h2>Export</h2></div>
+    <p class="small muted">The report includes the search scope, per-source totals and coverage, the loaded records, your assessment and the latest data reconciliation.</p>
+    <div class="rowtools" style="margin:0">
+     <button class="btn btn-primary" id="reportprint" type="button">Print / save PDF</button>
+     <button class="btn" id="reportcsv" type="button">Export search record (CSV)</button>
+     <button class="btn" id="copylink2" type="button">Copy link to this search</button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="card card-pad" style="margin-top:14px">
+  <div class="card-head"><h2>Preview</h2><span class="small muted">What Print / save PDF will contain</span></div>
+  <div class="report-preview" id="reportpreview" aria-live="polite" style="box-shadow:none;border:0;padding:0"></div>
+ </div>
+</section>
+
+<!-- ---------------------------------------------------------------- sources -->
+<section class="view" id="view-sources" aria-labelledby="h-sources">
+ <div class="page-head">
+  <div><p class="eyebrow">Coverage</p><h1 id="h-sources">Data sources</h1>
+  <p>What this tool searches, how each authority is reached, and how fresh the copy is. Live sources are queried in your browser at search time; copies are refreshed daily by GitHub Actions.</p></div>
+ </div>
+ <div class="card" style="margin-bottom:14px">
+  <div class="tablewrap" style="border:0;box-shadow:none">
+   <table id="srctable">
+    <caption>Authority coverage, access method and freshness</caption>
+    <thead><tr><th>Authority</th><th>Data</th><th>Access</th><th>Freshness</th><th>Records</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+   </table>
+  </div>
+ </div>
+ <div class="grid grid-2">
+  <div class="card card-pad">
+   <div class="card-head"><h2>Check these directly</h2></div>
+   <p class="small muted">No open search API, or the authority refuses cloud servers. These open the authority's own search.</p>
+   <div class="linkrow" id="links2"></div>
+  </div>
+  <div class="card card-pad">
+   <div class="card-head"><h2>Known limits</h2></div>
+   <ul class="small" id="limits2" style="color:var(--ink-2)"></ul>
+  </div>
+ </div>
+</section>
+
+<!-- ---------------------------------------------------------------- validation -->
+<section class="view" id="view-validation" aria-labelledby="h-val">
+ <div class="page-head">
+  <div><p class="eyebrow">Evidence</p><h1 id="h-val">Data validation</h1>
+  <p>Two ways to confirm this tool shows the same data as the source databases: automatic daily reconciliation, and your own spot check that exports a dated validation record.</p></div>
+ </div>
+ <div class="statgrid" id="valstats"></div>
+ <div class="card card-pad" style="margin-bottom:14px">
+  <div class="card-head"><h2>Automatic daily reconciliation</h2><span class="small muted" id="valsum">Loading…</span></div>
+  <div class="tablewrap" style="border:0;box-shadow:none">
+   <table id="valchecks"><caption class="vh">Daily reconciliation checks</caption>
+    <thead><tr><th>Source</th><th>Check</th><th>Source says</th><th>Copy has</th><th>Result</th><th>What was compared</th></tr></thead><tbody></tbody></table>
+  </div>
+  <details style="margin-top:10px"><summary class="small" id="valsampsum" style="cursor:pointer;font-weight:600">Records re-checked at the source</summary>
+   <div class="tablewrap" style="border:0;box-shadow:none;margin-top:8px">
+    <table id="valsamples"><caption class="vh">Sampled records compared with the source</caption>
+     <thead><tr><th>Source</th><th>Reference</th><th>Copy shows</th><th>Result</th><th>Detail</th></tr></thead><tbody></tbody></table>
+   </div>
+  </details>
+  <details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:600">History of daily runs</summary><div class="hist" id="valhist"></div></details>
+  <p class="small muted" style="margin:12px 0 0"><b>Completeness</b> = record count in the copy equals the count the source reports; <b>currency</b> = every record on the source's newest page is in the copy with the same fields; <b>accuracy</b> = fields compared with the source; <b>date plausibility</b> = no record is dated in the future or before the source existed; <b>live query</b> = asked at search time rather than copied. A failed check opens a GitHub issue the next morning.</p>
+ </div>
+ <div class="card card-pad">
+  <div class="card-head"><h2>Your spot check</h2><span class="small muted">Draw records, open each at the source, record the verdict</span></div>
+  <div class="rowtools">
+   <select id="spsrc" aria-label="Records to check">
+    <option value="results">Records from my current search</option>
+    <option value="canada">Health Canada copy</option>
+    <option value="mhra_fsn">MHRA FSN notices copy</option>
+    <option value="ansm">ANSM copy</option>
+    <option value="swissmedic">Swissmedic copy</option>
+   </select>
+   <select id="spn" aria-label="Sample size"><option>5</option><option selected>10</option><option>20</option></select>
+   <div class="grow"><input id="spwho" placeholder="Reviewer name" aria-label="Reviewer name"></div>
+   <button class="btn btn-sm" id="spdraw" type="button">Draw sample</button>
+   <button class="btn btn-sm" id="spexport" type="button" disabled>Export validation record</button>
    <span class="count" id="spcount"></span>
   </div>
-  <ol class="sp" id="splist"></ol>
- </section>
+  <ol class="splist" id="splist" style="margin-top:12px"></ol>
+ </div>
+</section>
+
 </main>
-<footer>FDA and MHRA data are fetched live from openFDA and the GOV.UK search API in your browser. Health Canada, MHRA FSNs, ANSM and Swissmedic are daily copies of their public lists (title, date, reference and link only). Reports are unverified and do not establish causation; always confirm on the linked source page. Not affiliated with any regulator. <a href="https://github.com/florijan12/pms-global-search">Source on GitHub</a>.</footer>
-<script>
-{
-const SRC = {
- fda_event:{n:"FDA MAUDE events",c:"var(--fda)",r:"US"},
- fda_recall:{n:"FDA recalls (RES)",c:"var(--fda2)",r:"US"},
- fda_enf:{n:"FDA enforcement",c:"var(--fda3)",r:"US"},
- mhra:{n:"MHRA alerts",c:"var(--mhra)",r:"UK"},
- mhra_fsn:{n:"MHRA FSN notices",c:"#c026d3",r:"UK"},
- canada:{n:"Health Canada",c:"var(--canada)",r:"CA"},
- ansm:{n:"ANSM (France)",c:"#0e7490",r:"FR"},
- swissmedic:{n:"Swissmedic",c:"#9f1239",r:"CH"}
-};
-// Running through the PC app (local/pms_local.py) adds sources that need a relay, such as EUDAMED
-const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
-// The website uses the relay server when one is deployed (its address is filled in at build time from relay.json)
-const RELAY_CFG = "__RELAY_URL__";
-const RELAY = /^https:\/\//.test(RELAY_CFG) ? RELAY_CFG.replace(/\/+$/, "") : "";
-const HAS_RELAY = LOCAL || !!RELAY;
-const API = LOCAL ? "" : RELAY;
-if (HAS_RELAY){ SRC.eudamed = {n:"EUDAMED devices",c:"var(--eudamed)",r:"EU"}; SRC.bfarm = {n:"BfArM (Germany)",c:"#a16207",r:"DE"}; }
-const PAGE = 100;
-const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $ = id => document.getElementById(id);
-const clip = (s,n) => { s = String(s||"").replace(/\s+/g," ").trim(); return s.length <= n ? s : s.slice(0,n-1).trimEnd() + "…"; };
-const ymd = s => { const m = String(s||"").match(/^(\d{4})-?(\d{2})-?(\d{2})/); return m ? `${m[1]}-${m[2]}-${m[3]}` : ""; };
-const cleanTerm = t => String(t||"").replace(/["\\\[\]{}()^~*?:\/<>&+!|=]/g," ").replace(/\s+/g," ").trim();
-// Query syntax: words are ANDed, "exact phrase", a OR b, -exclude, word* (prefix)
-function parseQuery(input){
- const groups = [], neg = []; let joinNext = false, m;
- const re = /(-?)"([^"]*)"?|(\S+)/g;
- while ((m = re.exec(String(input||"")))){
-  let isNeg = !!m[1], phrase = m[2] !== undefined, raw = phrase ? m[2] : m[3];
-  if (!phrase){
-   if (raw === "OR" || raw === "|"){ joinNext = groups.length > 0; continue; }
-   if (raw === "AND" || raw === "&&") continue;
-   if (raw.length > 1 && raw[0] === "-"){ isNeg = true; raw = raw.slice(1); }
-  }
-  let prefix = !phrase && /\*$/.test(raw);
-  const text = cleanTerm(raw).toLowerCase(); if (!text) continue;
-  phrase = phrase || /[\s\-]/.test(text);
-  if (phrase || text.length < 3) prefix = false;
-  const t = {text, phrase, prefix};
-  if (isNeg){ neg.push(t); joinNext = false; continue; }
-  if (joinNext && groups.length) groups[groups.length-1].push(t); else groups.push([t]);
-  joinNext = false;
- }
- return {groups, neg};
-}
-const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const termSrc = t => "(?<![\\p{L}\\p{N}])" + t.text.split(" ").map(reEsc).join("[\\s\\-]+") + (t.prefix ? "[\\p{L}\\p{N}\\-]*" : "(?![\\p{L}\\p{N}])");
-const termRx = t => t.rx || (t.rx = new RegExp(termSrc(t), "iu"));
-const matchQuery = (text, q) => q.groups.every(g => g.some(t => termRx(t).test(text))) && !q.neg.some(t => termRx(t).test(text));
-let HL = null; // highlight regex for the current search
-function hl(s){
- s = String(s==null?"":s); if (!HL || !s) return esc(s);
- return s.split(HL).map((part,i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
-}
-function snip(text, n){
- text = String(text||""); if (!HL) return clip(text, n);
- const m = new RegExp(HL.source, "iu").exec(text);
- if (!m || m.index < n - 200) return clip(text, n);
- return "\u2026" + clip(text.slice(Math.max(0, m.index - 250)), n - 1);
-}
-const inRange = (d,a,b) => !d ? !(a||b) : !((a && d < a) || (b && d > b));
-const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
 
-class SrcErr extends Error {}
+<footer class="site">
+ <div class="shell" style="padding-top:0;padding-bottom:0">
+  <p>FDA and MHRA data are fetched live from openFDA and the GOV.UK search API in your browser. Health Canada, MHRA FSNs, ANSM and Swissmedic are daily copies of their public lists (title, date, reference and link only). Reports are unverified and do not establish causation; always confirm on the linked source page. Not affiliated with any regulator.</p>
+  <p class="small"><a href="https://github.com/florijan12/pms-global-search">Source on GitHub</a> · <a href="feeds/all.xml">RSS</a> · <span id="buildinfo">build loading…</span></p>
+ </div>
+</footer>
 
-async function getJSON(url){
- const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 45000);
- try {
-  const r = await fetch(url, {signal:ctl.signal});
-  if (r.status === 404) return {__404:true};
-  if (r.status === 429) throw new SrcErr("Rate limit reached. Wait a minute, or add a free openFDA API key (top of page).");
-  if (!r.ok){ let msg = ""; try { msg = (await r.json()).error || ""; } catch(e) {} throw new SrcErr(msg || `HTTP ${r.status} from source`); }
-  return await r.json();
- } catch(e) {
-  if (e instanceof SrcErr) throw e;
-  throw new SrcErr(e.name === "AbortError" ? "The source took too long to answer." : "Could not reach the source (network or browser blocked it).");
- } finally { clearTimeout(t); }
-}
+<dialog id="settings">
+ <form method="dialog">
+  <div class="dlg-head"><h2>Settings</h2><button class="icon-btn" value="close" aria-label="Close" style="width:32px;height:32px">✕</button></div>
+  <div class="dlg-body">
+   <div class="field">
+    <label for="key">openFDA API key (optional)</label>
+    <input id="key" placeholder="Paste a free key from open.fda.gov" autocomplete="off">
+   </div>
+   <p class="small muted" style="margin:0">Without a key openFDA allows about 1,000 requests a day per network address. The key stays in this browser and is never sent anywhere else.</p>
+   <p class="small" id="keymsg" aria-live="polite"></p>
+   <div class="field">
+    <span class="lbl">Data build</span>
+    <span class="small" id="buildinfo2">loading…</span>
+   </div>
+  </div>
+  <div class="dlg-foot">
+   <button class="btn" value="close" type="submit">Close</button>
+   <button class="btn btn-primary" id="savekey" type="button">Save key</button>
+  </div>
+ </form>
+</dialog>
 
-// ---------------------------------------------------------------- openFDA
-const FDA = {
- event:{text:["device.brand_name","device.generic_name","device.manufacturer_d_name","mdr_text.text"],any:["device.brand_name","device.generic_name","device.manufacturer_d_name"],device:["device.brand_name","device.generic_name"],manufacturer:["device.manufacturer_d_name"],code:["device.device_report_product_code"],date:"date_received",compact:true,sort:"date_received:desc"},
- recall:{text:["product_description","recalling_firm","openfda.device_name","reason_for_recall","root_cause_description"],any:["product_description","recalling_firm","openfda.device_name"],device:["product_description","openfda.device_name"],manufacturer:["recalling_firm"],code:["product_code"],date:"event_date_initiated",compact:false,sort:"event_date_initiated:desc"},
- enforcement:{text:["product_description","recalling_firm","reason_for_recall","code_info"],any:["product_description","recalling_firm"],device:["product_description"],manufacturer:["recalling_firm"],code:[],date:"report_date",compact:true,sort:"report_date:desc"}
-};
-function fdaExpr(kind, term, scope, from, to){
- const cfg = FDA[kind]; const fields = cfg[scope] || cfg.any;
- if (!fields.length) throw new SrcErr("Product-code search is not available for FDA enforcement reports.");
- const q = parseQuery(term); if (!q.groups.length) throw new SrcErr("Add at least one search term.");
- const one = (f, t) => scope === "code" ? `${f}:${t.text.replace(/\s+/g,"").toUpperCase()}` : t.phrase ? `${f}:"${t.text}"` : `${f}:${t.text}${t.prefix ? "*" : ""}`;
- let e = q.groups.map(g => "(" + g.flatMap(t => fields.map(f => one(f, t))).join(" ") + ")").join(" AND ");
- if (from || to){
-  let a = from || "1990-01-01", b = to || new Date().toISOString().slice(0,10);
-  if (cfg.compact){ a = a.replace(/-/g,""); b = b.replace(/-/g,""); }
-  e += ` AND ${cfg.date}:[${a} TO ${b}]`;
- }
- return e;
-}
-function fdaUrl(kind, search, o){
- const p = new URLSearchParams({search});
- if (o.count) p.set("count", o.count); else { p.set("limit", PAGE); p.set("skip", o.skip||0); p.set("sort", FDA[kind].sort); }
- const key = store.get("pms_fda_key"); if (key) p.set("api_key", key);
- return `https://api.fda.gov/device/${kind}.json?` + p.toString();
-}
-const publicUrl = u => u.replace(/([?&]api_key=)[^&]*/, "$1***");
-async function fdaFetch(kind, q, scope, from, to, page){
- const url = fdaUrl(kind, fdaExpr(kind, q, scope, from, to), {skip: page*PAGE});
- const d = await getJSON(url);
- if (d.__404) return {total:0, items:[], query_url:publicUrl(url)};
- const total = d.meta?.results?.total || 0, upd = d.meta?.last_updated || "";
- const map = {event:mapEvent, recall:mapRecall, enforcement:mapEnf}[kind];
- let note = upd ? `openFDA data last updated ${upd}.` : "";
- if (total > 25000) note += " openFDA pages through the first 25,000 matches only; narrow the dates for older reports.";
- return {total, items:(d.results||[]).map(map), query_url:publicUrl(url), note};
-}
-function mapEvent(r){
- const d = (r.device||[{}])[0] || {}, texts = r.mdr_text || [];
- const pick = re => (texts.find(t => re.test(t.text_type_code||"")) || {}).text || "";
- const desc = pick(/event/i) || (texts[0]||{}).text || "", mfr = pick(/manufacturer/i);
- const inDesc = !HL || new RegExp(HL.source, "iu").test(desc), inMfr = HL && mfr && new RegExp(HL.source, "iu").test(mfr);
- const pat = [...new Set((r.patient||[]).flatMap(p => p.patient_problems||[]))].sort();
- const key = r.mdr_report_key||"", pc = d.device_report_product_code||"";
- return {src:"fda_event", date:ymd(r.date_received), kind:"Adverse event (MDR)", severity:r.event_type||"",
-  title:d.brand_name||d.generic_name||"(no brand name)", product:d.generic_name||"", firm:d.manufacturer_d_name||"", code:pc,
-  id:r.report_number||"", summary: !inDesc && inMfr ? "Manufacturer narrative: " + snip(mfr,900) : snip(desc,900),
-  fulltext: texts.map(t => t.text||"").join(" "),
-  extra:{"Event date":ymd(r.date_of_event),"Device problems":(r.product_problems||[]).join("; "),"Patient problems":pat.join("; "),
-   "Model":d.model_number||"","Lot":d.lot_number||"","Reporter country":r.reporter_country_code||"","510(k)/PMA":r.pma_pmn_number||"",
-   "Manufacturer narrative":snip(mfr,900)},
-  url: key ? `https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=${encodeURIComponent(key)}&pc=${encodeURIComponent(pc)}` : ""};
-}
-const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
-function mapRecall(r){
- const of = r.openfda || {};
- return {src:"fda_recall", date:ymd(r.event_date_initiated||r.event_date_posted), kind:"Recall (RES)", severity:r.recall_status||"",
-  title:clip(r.product_description,180), product:arr(of.device_name).join(", "), firm:r.recalling_firm||"", code:r.product_code||"",
-  id:r.product_res_number||"", summary:snip(r.reason_for_recall,900), fulltext:[r.product_description,r.reason_for_recall,r.root_cause_description,r.action].join(" "),
-  extra:{"Root cause":r.root_cause_description||"","Action":clip(r.action,600),"Quantity":r.product_quantity||"",
-   "Distribution":clip(r.distribution_pattern,300),"Device class":arr(of.device_class).join(", "),"Date terminated":ymd(r.event_date_terminated),
-   "Full description":clip(r.product_description,1200)},
-  url: r.cfres_id ? `https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=${encodeURIComponent(r.cfres_id)}` : ""};
-}
-function mapEnf(r){
- return {src:"fda_enf", date:ymd(r.report_date||r.recall_initiation_date), kind:"Enforcement report", severity:r.classification||"",
-  title:clip(r.product_description,180), product:"", firm:r.recalling_firm||"", code:"", id:r.recall_number||"", summary:snip(r.reason_for_recall,900), fulltext:[r.product_description,r.reason_for_recall,r.code_info].join(" "),
-  extra:{"Status":r.status||"","Recall initiated":ymd(r.recall_initiation_date),"Voluntary / mandated":r.voluntary_mandated||"",
-   "Quantity":r.product_quantity||"","Distribution":clip(r.distribution_pattern,300),"Codes / lots":clip(r.code_info,400),"Firm country":r.country||""},
-  url:"https://www.accessdata.fda.gov/scripts/ires/index.cfm"};
-}
-async function fdaStats(q, scope, from, to){
- const s = fdaExpr("event", q, scope, from, to), out = {years:{}, types:{}};
- const [y, t] = await Promise.all([getJSON(fdaUrl("event", s, {count:"date_received"})), getJSON(fdaUrl("event", s, {count:"event_type.exact"}))]);
- (y.results||[]).forEach(r => { const k = String(r.time||"").slice(0,4); if (/^\d{4}$/.test(k)) out.years[k] = (out.years[k]||0) + (r.count||0); });
- (t.results||[]).forEach(r => out.types[r.term||"Not specified"] = r.count||0);
- return out;
-}
-
-// ---------------------------------------------------------------- MHRA (GOV.UK search API)
-const MHRA_MED = new Set(["medicines-recall-notification","company-led-drugs","drug-alert","medicines-defect-information","medicines-notification"]);
-const MHRA_LBL = {"field-safety-notices":"Field Safety Notice list","device-safety-information":"Device Safety Information","medical-device-alert":"Medical Device Alert","national-patient-safety-alert":"National Patient Safety Alert","mhra-safety-round-up":"MHRA safety roundup"};
-async function mhraFetch(q, scope, from, to, page){
- const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
- const t = pq.groups.flat().map(x => x.phrase ? `"${x.text}"` : x.text).join(" ");
- const p = new URLSearchParams({q:t, filter_format:"medical_safety_alert", count:PAGE, start:page*PAGE, order:"-public_timestamp",
-  fields:"title,description,link,public_timestamp,alert_type,issued_date,medical_specialism"});
- const url = "https://www.gov.uk/api/search.json?" + p.toString();
- const d = await getJSON(url); let skipped = 0, lists = 0; const items = [];
- const perNotice = sel.has("mhra_fsn");
- for (const r of d.results||[]){
-  const types = arr(r.alert_type);
-  if (types.length && types.every(x => MHRA_MED.has(x))) { skipped++; continue; }
-  if (perNotice && types.includes("field-safety-notices")) { lists++; continue; }
-  const date = ymd(r.issued_date || r.public_timestamp);
-  if (!inRange(date, from, to)) continue;
-  const link = r.link || "";
-  items.push({src:"mhra", date, kind: types.map(x => MHRA_LBL[x] || x.replace(/-/g," ")).join(", ") || "Alert", severity:"",
-   title:r.title||"", product:"", firm:"", code:"", id:link.split("/").pop(), summary:clip(r.description,600),
-   extra:{"Specialisms":arr(r.medical_specialism).join(", ").slice(0,300)}, url: link.startsWith("/") ? "https://www.gov.uk" + link : link});
- }
- let note = "GOV.UK ranks MHRA alerts by relevance, so OR and wildcards are approximate here.";
- if (lists) note += ` ${lists} weekly FSN list(s) hidden because "MHRA FSN notices" shows those notices one by one.`;
- else note += " MHRA publishes FSNs as weekly lists, so a list hit means the term appears somewhere in that week's list.";
- if (skipped) note += ` ${skipped} medicines-only alert(s) hidden.`;
- return {total:d.total||items.length, items, query_url:url, note};
-}
-
-// ---------------------------------------------------------------- Health Canada (daily snapshot in this repo)
-let canadaP = null;
-const loadCanada = () => canadaP || (canadaP = fetch("data/canada_devices.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new SrcErr("Health Canada snapshot not published yet; the daily update has not run."); return r.json(); }).catch(e => { canadaP = null; throw e instanceof SrcErr ? e : new SrcErr("Could not load the Health Canada snapshot."); }));
-async function canadaFetch(q, scope, from, to, page){
- const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
- const data = await loadCanada(), rows = data.rows || [];
- let hits = scope === "code" ? [] : rows.filter(r => inRange(r.date, from, to) && matchQuery([r.title,r.product,r.issue,r.category,r.todo].join(" "), pq));
- hits.sort((a,b) => (b.date||"").localeCompare(a.date||""));
- const items = hits.slice(page*PAGE, (page+1)*PAGE).map(r => ({src:"canada", date:r.date, kind:"Recall / safety alert", severity:r.cls||"",
-  title:r.title||"", product:r.product||"", firm:"", code:"", id:"NID " + r.nid, summary:snip([r.issue, r.todo].filter(Boolean).join(" "), 900),
-  extra:{"Category":r.category||"","Archived":r.archived ? "yes" : "no"}, url:r.url||""}));
- let note = `Searched ${rows.length.toLocaleString()} Health Canada medical-device notices (open data copy, last changed ${data.fetched||"?"}; checked daily). Notices name products, not always manufacturers. Date = last updated.`;
- if (scope === "code") note = "Health Canada notices carry no FDA product codes. " + note;
- return {total:hits.length, items, query_url:data.source||"", note};
-}
-
-// ---------------------------------------------------------------- MHRA FSN notices (daily snapshot, one row per notice)
-let fsnP = null;
-const loadFsn = () => fsnP || (fsnP = fetch("data/mhra_fsn.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new SrcErr("MHRA notice snapshot not published yet; the daily update has not run."); return r.json(); }).then(d => { d.rows = Object.values(d.lists||{}).flatMap(l => l.notices||[]); return d; }).catch(e => { fsnP = null; throw e instanceof SrcErr ? e : new SrcErr("Could not load the MHRA notice snapshot."); }));
-async function mhraFsnFetch(q, scope, from, to, page){
- const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
- const data = await loadFsn(), rows = data.rows;
- const hay = n => scope === "manufacturer" ? n.manufacturer : scope === "device" ? [n.device, n.info].join(" ") : [n.manufacturer, n.device, n.info, n.ref].join(" ");
- let hits = scope === "code" ? [] : rows.filter(n => inRange(n.list_date, from, to) && matchQuery(hay(n), pq));
- hits.sort((a,b) => (b.list_date||"").localeCompare(a.list_date||""));
- const items = hits.slice(page*PAGE, (page+1)*PAGE).map(n => ({src:"mhra_fsn", date:n.list_date, kind:"Field Safety Notice", severity:"",
-  title:n.device||"(device not named)", product:"", firm:n.manufacturer||"", code:"", id:(n.ref||"").split(" ")[0] || "FSN list",
-  summary:snip(n.info, 600), extra:{"FSN dated":n.date||"","MHRA reference":n.ref||"","Published in":n.list||""},
-  url:n.ref_url || n.list_url || ""}));
- let note = `Searched ${rows.length.toLocaleString()} notices split out of ${(data.list_count||0).toLocaleString()} weekly MHRA FSN lists since 2015 (copy last changed ${data.fetched||"?"}; checked daily). Date = when MHRA published the list; the link opens the notice.`;
- if (scope === "code") note = "MHRA notices carry no FDA product codes. " + note;
- return {total:hits.length, items, query_url:data.source||"", note};
-}
-
-// ---------------------------------------------------------------- EUDAMED devices (PC app only, through its relay)
-const euLabel = c => { c = String(c||"").split(".").pop().replace("class-","Class ").replace(/-/g," "); return c.replace(/\b(iia|iib|iii|ii|i)\b/g, m => m === "iia" ? "IIa" : m === "iib" ? "IIb" : m.toUpperCase()); };
-async function eudamedFetch(q, scope, from, to, page){
- const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
- if (scope === "manufacturer" || scope === "code") return {total:0, items:[], note:"EUDAMED's public device search works on trade name only; choose 'Device and company names' or 'Device / product name'."};
- const alts = pq.groups[0].slice(0, 5).map(t => t.text), first = alts.join(" / ");
- const got = await Promise.all(alts.map(a => getJSON(API + "/api/eudamed?" + new URLSearchParams({tradeName:a, page, pageSize:PAGE}).toString())));
- const bad = got.find(x => x.__404 || x.error); if (bad) throw new SrcErr(bad.error || "The EUDAMED relay did not answer.");
- const seen = new Set(), d = {totalElements: got.reduce((n, x) => n + (x.totalElements||0), 0), content: got.flatMap(x => x.content||[]).filter(r => { const k = r.uuid || r.primaryDi; if (seen.has(k)) return false; seen.add(k); return true; })};
- const rest = {groups: pq.groups.slice(1), neg: []};
- const items = (d.content||[]).filter(r => matchQuery([r.tradeName, r.manufacturerName, r.reference].join(" "), rest)).map(r => ({src:"eudamed", date:"", kind:"Device registration (UDI-DI)",
-  severity:euLabel(r.riskClass && r.riskClass.code), title:r.tradeName||"(no trade name)", product:r.reference||"", firm:r.manufacturerName||"", code:"",
-  id:r.primaryDi||r.basicUdi||"", summary:`Status: ${euLabel(r.deviceStatusType && r.deviceStatusType.code)||"n/a"}. Basic UDI-DI ${r.basicUdi||"n/a"}. Manufacturer SRN ${r.manufacturerSrn||"n/a"}.`,
-  extra:{}, url: r.uuid ? `https://ec.europa.eu/tools/eudamed/#/screen/search-device/${encodeURIComponent(r.uuid)}` : ""}));
- let note = `EUDAMED searched on the trade name ${first}; other words filter those results. Registration data only: EUDAMED vigilance data is not public before 2028.`;
- return {total:d.totalElements||items.length, items, query_url:"", note};
-}
-
-// ---------------------------------------------------------------- European national databases (daily copies, one row per notice)
-const snapP = {};
-const loadSnap = f => snapP[f] || (snapP[f] = fetch("data/" + f, {cache:"no-cache"}).then(r => { if (!r.ok) throw new SrcErr("This source's copy is not published yet; the daily update has not run."); return r.json(); }).catch(e => { delete snapP[f]; throw e instanceof SrcErr ? e : new SrcErr("Could not load this source's copy."); }));
-const EU_TIP = {
- bfarm: "Titles are BfArM's English versions (\"Urgent Field Safety Notice for <device> by <manufacturer>\") since December 2004.",
- ansm: "Titles are in French (device – manufacturer): brand and company names match as typed; for generic terms search in French, e.g. stimulateur, pompe, cathéter.",
- swissmedic: "Each notice lists every affected device with model, lot, serial and software version; updated notices show the reason."
-};
-function euFetch(src, file){
- return async (q, scope, from, to, page) => {
-  const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
-  const data = await loadSnap(file), rows = data.rows || [];
-  const hay = r => scope === "manufacturer" ? (r.manufacturer || r.title) : scope === "device" ? [r.device, r.title, r.group, r.info].join(" ") : [r.title, r.device, r.manufacturer, r.group, r.info, r.ref].join(" ");
-  const hits = scope === "code" ? [] : rows.filter(r => inRange(r.date, from, to) && matchQuery(hay(r), pq));
-  const items = hits.slice(page*PAGE, (page+1)*PAGE).map(r => ({src, date:r.date, kind:r.type || "Field safety notice", severity:"",
-   title:r.device || r.title || "(device not named)", product:r.group || "", firm:r.manufacturer || "", code:"", id:r.ref || "",
-   summary:snip(r.info || (r.title !== r.device ? r.title : ""), 700), extra:{"Full title":r.title !== r.device ? r.title : ""}, url:r.url || ""}));
-  let note = `Searched ${rows.length.toLocaleString()} notices (copy last changed ${data.fetched||"?"}; checked daily). ${EU_TIP[src]||""}`;
-  if (scope === "code") note = "This source carries no FDA product codes. " + note;
-  return {total:hits.length, items, query_url:data.source||"", note};
- };
-}
-
-// BfArM refuses cloud servers, so the website links to BfArM's own search and the PC version searches it live
-const bfarmUrl = q => "https://www.bfarm.de/SiteGlobals/Forms/Suche/EN/Expertensuche_Formular.html?cl2Categories_Format=kundeninfo&resultsPerPage=100&sortOrder=dateOfIssue_dt+desc&templateQueryString=" + encodeURIComponent(q);
-async function bfarmFetch(q, scope, from, to, page){
- const pq = parseQuery(q); if (!pq.groups.length) throw new SrcErr("Add at least one search term.");
- if (scope === "code") return {total:0, items:[], note:"BfArM notices carry no FDA product codes."};
- const words = pq.groups.map(g => g[0].phrase ? `"${g[0].text}"` : g[0].text).join(" ");
- const d = await getJSON(API + "/api/bfarm?" + new URLSearchParams({q:words, page}).toString());
- if (d.__404 || d.error) throw new SrcErr(d.error || "The BfArM relay did not answer.");
- const hay = r => scope === "manufacturer" ? (r.manufacturer || r.title) : scope === "device" ? [r.device, r.title, r.group].join(" ") : [r.title, r.device, r.manufacturer, r.group, r.ref].join(" ");
- const items = (d.rows||[]).filter(r => inRange(r.date, from, to) && matchQuery(hay(r), pq)).map(r => ({src:"bfarm", date:r.date, kind:r.type || "Customer information", severity:"",
-  title:r.device || r.title, product:r.group || "", firm:r.manufacturer || "", code:"", id:r.ref || "", summary:r.title !== r.device ? r.title : "", extra:{}, url:r.url || ""}));
- return {total:d.total||0, items, query_url:bfarmUrl(words), note:`Live search of BfArM's list of field safety notices since 2004 for: ${words}. BfArM matches whole words; OR alternatives after the first and wildcards filter BfArM's results.`};
-}
-
-const FETCH = {
- fda_event:(...a) => fdaFetch("event", ...a), fda_recall:(...a) => fdaFetch("recall", ...a), fda_enf:(...a) => fdaFetch("enforcement", ...a),
- mhra:mhraFetch, mhra_fsn:mhraFsnFetch, canada:canadaFetch, eudamed:eudamedFetch,
- bfarm:bfarmFetch, ansm:euFetch("ansm", "ansm.json"), swissmedic:euFetch("swissmedic", "swissmedic.json")
-};
-
-// ---------------------------------------------------------------- UI
-let state = {q:"",scope:"any",from:"",to:"",items:[],src:{},sort:{k:"date",d:-1},hide:new Set(),run:0};
-const sel = new Set(Object.keys(SRC));
-try { const s = JSON.parse(store.get("pms_sel")||"null"); if (Array.isArray(s) && s.length) { sel.clear(); s.forEach(x => SRC[x] && sel.add(x)); } } catch(e) {}
-
-$("srcs").innerHTML = Object.entries(SRC).map(([k,v]) =>
- `<label class="chk"><input type="checkbox" data-s="${k}" ${sel.has(k)?"checked":""}><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</label>`).join("") +
- (HAS_RELAY ? "" : `<span class="chk" title="Live EUDAMED search needs the relay server or the PC app; a device-search link is shown"><span class="dot" style="background:var(--eudamed)"></span>EUDAMED (link)</span>`) +
- `<span class="chk" title="ANVISA has no open search API; a prefilled link is shown"><span class="dot" style="background:#16a34a"></span>ANVISA (link)</span>`;
-$("srcs").addEventListener("change", e => {
- const s = e.target.dataset.s; if (!s) return;
- e.target.checked ? sel.add(s) : sel.delete(s); store.set("pms_sel", JSON.stringify([...sel]));
-});
-$("key").value = store.get("pms_fda_key") || "";
-$("savekey").addEventListener("click", () => { store.set("pms_fda_key", $("key").value.trim()); $("keymsg").textContent = $("key").value.trim() ? "Saved." : "Key removed."; });
-
-$("f").addEventListener("submit", e => { e.preventDefault(); search(); });
-$("quick").addEventListener("click", e => {
- const b = e.target.closest("button[data-d]"); if (!b) return;
- if (Number(b.dataset.d)) { $("from").value = new Date(Date.now() - Number(b.dataset.d)*864e5).toISOString().slice(0,10); $("to").value = ""; }
- else { $("from").value = ""; $("to").value = ""; }
- syncQuick(b); if ($("q").value.trim()) search();
-});
-$("examples").addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (!b) return; $("q").value = b.dataset.q; search(); });
-function syncQuick(active){ document.querySelectorAll("#quick button[data-d]").forEach(b => b.setAttribute("aria-pressed", b === active ? "true" : "false")); }
-const RECENTS = () => { try { return JSON.parse(store.get("pms_recent") || "[]"); } catch(e){ return []; } };
-function addRecent(q){ const r = RECENTS().filter(x => x !== q); r.unshift(q); store.set("pms_recent", JSON.stringify(r.slice(0, 8))); renderRecent(); }
-function renderRecent(){
- const el = $("recent"), r = RECENTS(); el.hidden = !r.length;
- el.querySelectorAll("button").forEach(b => b.remove());
- r.forEach(q => { const b = document.createElement("button"); b.type = "button"; b.textContent = q; b.addEventListener("click", () => { $("q").value = q; search(); }); el.appendChild(b); });
- if (r.length){ const x = document.createElement("button"); x.type = "button"; x.title = "Clear recent searches"; x.textContent = "\u00d7"; x.addEventListener("click", () => { store.set("pms_recent", "[]"); renderRecent(); }); el.appendChild(x); }
-}
-renderRecent();
-["rp-who","rp-dev","rp-class","rp-udi","rp-type","rp-sales","rp-concl","rp-actions"].forEach(id => { const el = $(id); el.value = store.get("pms_rp_" + id) || ""; el.addEventListener("input", () => store.set("pms_rp_" + id, el.value)); });
-document.querySelectorAll("#repform input[data-m]").forEach(c => { c.checked = store.get("pms_rp_m_" + c.dataset.m) === "1"; c.addEventListener("change", () => store.set("pms_rp_m_" + c.dataset.m, c.checked ? "1" : "0")); });
-document.getElementById("repform").addEventListener("toggle", () => store.set("pms_rp_open", document.getElementById("repform").open ? "1" : "0"));
-document.addEventListener("keydown", e => {
- if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); $("q").focus(); }
-});
-
-const seenKey = () => "pms_seen_" + [state.q, state.scope, state.from, state.to, [...sel].join(",")].join("|");
-function seenFor(){ try { const v = JSON.parse(store.get(seenKey()) || "null"); return v ? new Set(v) : null; } catch(e){ return null; } }
-async function search(){
- state.q = $("q").value.trim(); if (!state.q) return;
- state.scope = $("scope").value; state.from = $("from").value; state.to = $("to").value;
- const qd = state.from && !state.to ? Math.round((Date.now() - new Date(state.from + "T00:00:00Z").getTime())/864e5) : (state.from || state.to) ? -1 : 0;
- syncQuick(qd === 0 ? document.querySelector('#quick button[data-d="0"]') : [30,90,365].includes(qd) ? document.querySelector(`#quick button[data-d="${qd}"]`) : null);
- state.pq = parseQuery(state.q);
- if (!state.pq.groups.length){ $("empty").hidden = false; $("empty").textContent = "Add at least one word or phrase to search for. Exclusions (-word) only narrow a search."; return; }
- const terms = state.pq.groups.flat();
- HL = state.scope === "code" ? null : new RegExp("(" + terms.map(termSrc).join("|") + ")", "giu");
- state.prevSeen = seenFor();
-state.items = []; state.src = {}; state.hide = new Set(); const gob = document.querySelector("form .go"); gob.disabled = true; gob.textContent = "Searching…";
- const run = ++state.run;
- $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("insight").hidden = false; $("statbox").hidden = false; $("repform").hidden = false; if (store.get("pms_rp_open") !== "0") $("repform").open = true;
- try { $("tools").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); } catch(e) {}
- [...sel].forEach(s => state.src[s] = {loading:true, page:0, got:0});
- renderStrip(); render(); renderLinks();
- store.set("pms_last", JSON.stringify({q:state.q,scope:state.scope,from:state.from,to:state.to}));
- addRecent(state.q);
- history.replaceState(null, "", location.pathname + "?" + searchParams().toString());
- if (sel.has("fda_event")) stats(run); else { $("years").innerHTML = '<div class="f">MAUDE not selected.</div>'; $("types").innerHTML = ""; }
- await Promise.all([...sel].map(s => load(s, 0, run)));
- gob.disabled = false; gob.textContent = "Search"; try { store.set(seenKey(), JSON.stringify(state.items.map(x => String(x.id || "")).slice(0, 2000))); } catch(e) {}
-
-}
-
-async function load(s, page, run){
- state.src[s] = Object.assign(state.src[s]||{}, {loading:true});
- renderStrip(); renderMore();
- let res;
- try { res = await FETCH[s](state.q, state.scope, state.from, state.to, page); }
- catch(e){ res = {error: e instanceof SrcErr ? e.message : "Unexpected error: " + e.message, items:[], total:0}; }
- if (run !== state.run) return;
- const st = state.src[s];
- if (state.pq.neg.length && res.items && res.items.length){
-  const before = res.items.length;
-  res.items = res.items.filter(x => !state.pq.neg.some(t => termRx(t).test([x.title,x.product,x.firm,x.summary,x.fulltext,...Object.values(x.extra||{})].join(" "))));
-  st.excluded = (st.excluded||0) + before - res.items.length;
- }
- st.loading = false; st.error = res.error || ""; st.total = res.total || 0; st.note = res.note || ""; st.url = res.query_url || "";
- st.page = page; st.got = (st.got||0) + (res.items||[]).length;
- state.items.push(...(res.items||[]));
- renderStrip(); render(); renderMore(); renderLinks();
-}
-
-async function stats(run){
- $("years").innerHTML = '<span class="spin"></span>'; $("types").innerHTML = "";
- let d; try { d = await fdaStats(state.q, state.scope, state.from, state.to); } catch(e){ d = {error: e.message || "unavailable"}; }
- if (run !== state.run) return;
- if (d.error){ $("years").innerHTML = `<div class="f">${esc(d.error)}</div>`; return; }
- const ys = Object.entries(d.years).sort((a,b) => a[0].localeCompare(b[0])).slice(-12);
- const mx = Math.max(1, ...ys.map(y => y[1]));
- $("years").innerHTML = ys.length ? ys.map(([y,n]) => `<div class="r"><span>${esc(y)}</span><div class="b" style="width:${(n/mx*100).toFixed(1)}%"></div><span class="v">${n.toLocaleString()}</span></div>`).join("") : '<div class="f">No MAUDE reports match.</div>';
- $("types").innerHTML = Object.entries(d.types).sort((a,b) => b[1]-a[1]).map(([t,n]) => `<span class="pill">${esc(t)}: ${n.toLocaleString()}</span>`).join("");
-}
-
-function renderStrip(){
- $("strip").innerHTML = Object.keys(SRC).filter(s => state.src[s]).map(s => {
-  const st = state.src[s], v = SRC[s];
-  const n = st.loading && !st.got ? '<span class="spin"></span>' : (st.error ? "!" : (st.total||0).toLocaleString());
-  const sub = st.error ? esc(st.error) : st.loading ? "searching…" : `${(st.got||0).toLocaleString()} loaded${st.excluded ? ` · ${st.excluded} excluded` : ""} · ${v.r}`;
-  if (st.error) return `<div class="card err ${state.hide.has(s)?"off":""}" role="button" tabindex="0" data-s="${s}" title="Click to show or hide this source"><div class="l"><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</div><div class="n">${n}</div><div class="s">${sub}</div><button type="button" class="retry" data-s="${s}">Retry</button></div>`;
- return `<button type="button" class="card ${state.hide.has(s)?"off":""}" data-s="${s}" title="Click to show or hide this source"><div class="l"><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</div><div class="n">${n}</div><div class="s">${sub}</div></button>`;
- }).join("");
-}
-$("strip").addEventListener("click", e => {
- const rt = e.target.closest("button.retry");
- if (rt){ const s = rt.dataset.s; if (state.src[s]){ state.src[s].error = ""; load(s, 0, state.run); } return; }
- const b = e.target.closest(".card"); if (!b) return; const s = b.dataset.s; state.hide.has(s) ? state.hide.delete(s) : state.hide.add(s); renderStrip(); render();
-});
-$("strip").addEventListener("keydown", e => {
- if (e.key !== "Enter" && e.key !== " ") return;
- const b = e.target.closest(".card[role=button]"); if (!b) return; e.preventDefault();
- const s = b.dataset.s; state.hide.has(s) ? state.hide.delete(s) : state.hide.add(s); renderStrip(); render();
-});
-
-function sevClass(s){ s = (s||"").toLowerCase(); if (s === "death") return "death"; if (s === "injury") return "inj"; if (/(class|type) i$/.test(s)) return "c1"; if (/(class|type) ii$/.test(s)) return "c2"; return ""; }
-
-function visible(){
- const f = $("flt").value.trim().toLowerCase(), sv = $("sev").value;
- let it = state.items.filter(x => !state.hide.has(x.src));
- if (sv === "death") it = it.filter(x => (x.severity||"").toLowerCase() === "death");
- else if (sv === "injury") it = it.filter(x => (x.severity||"").toLowerCase() === "injury");
- else if (sv === "class i") it = it.filter(x => /(class|type) i$/i.test(x.severity||""));
- if (f) it = it.filter(x => [x.title,x.product,x.firm,x.summary,x.id,x.kind,x.severity,x.code].join(" ").toLowerCase().includes(f));
- const {k,d} = state.sort;
- return it.sort((a,b) => { const A = a[k]||"", B = b[k]||""; return A < B ? -d : A > B ? d : 0; });
-}
-
-function printReportHTML(){
- const rows = Object.keys(state.src).map(s => { const st = state.src[s] || {};
-  return `<tr><td>${esc(SRC[s].n)} (${SRC[s].r})</td><td>${(st.total||0).toLocaleString()}</td><td>${(st.got||0).toLocaleString()}</td><td>${st.excluded||0}</td><td>${st.error ? "source error" : "ok"}</td></tr>`; }).join("");
- const filters = [$("flt").value.trim() ? `text "${$("flt").value.trim()}"` : "", $("sev").value ? `severity ${$("sev").selectedOptions[0].textContent}` : "", state.hide.size ? `hidden: ${[...state.hide].map(s => SRC[s].n).join(", ")}` : ""].filter(Boolean).join("; ");
- const val = VAL ? `<p>Daily data reconciliation: run ${esc(VAL.run_at)}${VAL.commit ? `, build ${esc(VAL.commit)}` : ""} - <b>${VAL.checks.filter(c => c.status === "pass").length} of ${VAL.checks.length} checks passed</b>, ${VAL.samples.filter(x => x.status === "pass").length} of ${VAL.samples.length} sampled records matched the source.</p>` : "<p>Daily data reconciliation: not available.</p>";
- const vis = visible();
- const salesN = Number(($("rp-sales").value||"").replace(/[^0-9.]/g, "")) || 0; const salesLine = salesN > 0 ? ` Reports per million units/population: ${(vis.length/salesN*1e6).toFixed(1)} (${vis.length} of ${salesN.toLocaleString()}).` : "";
-const sev = `Severity summary: ${vis.filter(x => (x.severity||"").toLowerCase() === "death").length} death(s), ${vis.filter(x => (x.severity||"").toLowerCase() === "injury").length} injur(ies), ${vis.filter(x => /(class|type) i$/i.test(x.severity||"")).length} Class I / Type I recall(s), of ${vis.length} row(s) shown.${salesLine}`;
- const det = [["Reviewer", $("rp-who").value], ["Device / model", $("rp-dev").value], ["Risk class", $("rp-class").value], ["Basic UDI-DI", $("rp-udi").value], ["Review type", $("rp-type").value], ["Units sold / population", $("rp-sales").value], ["Conclusions", $("rp-concl").value], ["Actions", $("rp-actions").value]].filter(p => String(p[1]||"").trim());
- const manual = [...document.querySelectorAll("#repform input[data-m]:checked")].map(c => c.dataset.m);
- return (det.length ? `<table><tr><th colspan="2">Review report details</th></tr>${det.map(([a,b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>` : "") +
-  (rows ? `<table><tr><th>Source</th><th>Total matches</th><th>Loaded</th><th>Excluded by -terms</th><th>Status</th></tr>${rows}</table>` : "") +
-  `<p>${esc(sev)}</p>` +
-  `<p>Filters: ${esc(filters || "none")}. Link to this search: ${esc(location.href)}</p>` +
-  (manual.length ? `<p>Other public sources checked manually: ${esc(manual.join(", "))}.</p>` : "") +
-  `<p>Data retrieved ${new Date().toISOString().replace("T"," ").slice(0,16)} UTC. FDA MAUDE and FDA recalls (openFDA API) and MHRA alerts (GOV.UK API) are queried live at the time of search; Health Canada, ANSM, Swissmedic and MHRA field safety notices are searched in daily data copies${VAL && VAL.run_at ? ` (last daily refresh ${esc(VAL.run_at)})` : ""}.</p>` + val +
-  "<p>Scope: this report documents the review of public vigilance data (regulator databases and registers, and publicly available information on similar devices) as an input to the manufacturer's post-market surveillance process (EU MDR Article 86 / Annex III 5.1); it is not itself a PSUR.</p>" +
-  "<p>Reports are unverified and do not establish causation; confirm each record on its source page. Not affiliated with any regulator.</p>";
-}
-function renderStats(){
- const box = $("stats"); if (!box) return;
- const items = state.items, n = items.length;
- const death = items.filter(x => (x.severity||"").toLowerCase() === "death").length;
- const inj = items.filter(x => (x.severity||"").toLowerCase() === "injury").length;
- const c1 = items.filter(x => /(class|type) i$/i.test(x.severity||"")).length;
- const byYear = {};
- items.forEach(x => { const y = String(x.date||"").slice(0,4); if (/^\d{4}$/.test(y)) byYear[y] = (byYear[y]||0)+1; });
- const years = Object.keys(byYear).sort();
- const maxY = Math.max(1, ...years.map(y => byYear[y]));
- const byTitle = {};
- items.forEach(x => { const tt = String(x.title||"").trim(); if (tt) byTitle[tt] = (byTitle[tt]||0)+1; });
- const tops = Object.entries(byTitle).filter(p => p[1] > 1).sort((a,b) => b[1]-a[1]).slice(0,5);
- const byMfr = {};
- items.forEach(x => { const ex = x.extra||{}; const m = Object.entries(ex).find(p => /manufactur|company|firm/i.test(p[0])); if (m && String(m[1]).trim()) byMfr[m[1]] = (byMfr[m[1]]||0)+1; });
- const mfrs = Object.entries(byMfr).sort((a,b) => b[1]-a[1]).slice(0,5);
- const sales = Number(($("rp-sales").value||"").replace(/[^0-9.]/g, "")) || 0;
- box.innerHTML = `<div class="statrow"><div><b>${death.toLocaleString()}</b> death(s) · <b>${inj.toLocaleString()}</b> injur(ies) · <b>${c1.toLocaleString()}</b> Class I recall(s) · ${n.toLocaleString()} result(s) total</div>` +
-  (sales > 0 ? `<div>Reports per million units/population: <b>${(n/sales*1e6).toFixed(1)}</b> (${n.toLocaleString()} of ${sales.toLocaleString()})</div>` : `<div class="f">Enter "Units sold / population" in the review form to compute reports per million.</div>`) + `</div>` +
-  (years.length ? `<div class="bars" style="margin-top:10px">` + years.slice(-12).map(y => `<div class="r"><span>${y}</span><div class="b" style="width:${Math.max(2, byYear[y]/maxY*100)}%;background:var(--fda3)"></div><span class="v">${byYear[y]}</span></div>`).join("") + `</div>` : "") +
-  (tops.length ? `<div style="margin-top:10px"><b>Most reported:</b> ` + tops.map(p => `${esc(p[0])} (${p[1]})`).join(" · ") + `</div>` : "") +
-  (mfrs.length ? `<div style="margin-top:4px"><b>Top manufacturers:</b> ` + mfrs.map(p => `${esc(p[0])} (${p[1]})`).join(" · ") + `</div>` : "");
-}
-function render(){
- const it = visible();
- renderStats();
- $("count").textContent = `${it.length.toLocaleString()} shown of ${state.items.length.toLocaleString()} loaded`;
- $("printhdr").textContent = `PMS Global Search · search: ${state.q} · ${$("scope").selectedOptions[0].textContent} · ${state.from || state.to ? (state.from || "start") + " to " + (state.to || "today") : "all dates"} · printed ${new Date().toISOString().slice(0,10)} · ${it.length} results`;
- $("printreport").innerHTML = printReportHTML();
- if (!it.length){ if (Object.values(state.src).some(s => s.loading)){
-  $("rows").innerHTML = Array.from({length:3}, () => `<tr class="skel" aria-hidden="true"><td class="d">2026-01-01</td><td>████ ████</td><td>████</td><td><div>████████ ███████</div><div class="f">██████ ████ ███ ████████</div></td><td>█████</td></tr>`).join("");
-  return;
- }
- $("rows").innerHTML = `<tr><td colspan="5" class="empty">No results for this search and these filters.</td></tr>`; return; }
- $("rows").innerHTML = it.slice(0, 1500).map(x => {
-  const v = SRC[x.src], ex = Object.entries(x.extra||{}).filter(([,val]) => val);
-  return `<tr>
-   <td class="d" data-l="Date">${esc(x.date||"—")}${state.prevSeen && !state.prevSeen.has(x.id) ? '<span class="newb" title="New since your last review of this search">new</span>' : ""}</td>
-   <td data-l="Source"><span class="tag"><span class="dot" style="background:${v.c}"></span>${esc(v.n)} <span class="f">(${v.r})</span></span><div class="f">${esc(x.kind)}</div></td>
-   <td data-l="Severity">${x.severity ? `<span class="sev ${sevClass(x.severity)}">${esc(x.severity)}</span>` : ""}</td>
-   <td data-l="Device"><div class="t">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${hl(x.title)}</a>` : hl(x.title)}</div>
-    ${x.firm||x.product||x.code ? `<div class="f">${hl([x.firm,x.product,x.code?("Product code "+x.code):""].filter(Boolean).join(" · "))}</div>` : ""}
-    ${x.summary ? `<div class="sum">${hl(x.summary)}</div>` : ""}
-    ${ex.length ? `<details><summary>More detail</summary><dl>${ex.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${hl(b)}</dd>`).join("")}</dl></details>` : ""}</td>
-   <td data-l="Reference">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.id||"Open")}</a>` : esc(x.id)}</td></tr>`;
- }).join("") + (it.length > 1500 ? `<tr><td colspan="5" class="f">Showing the first 1,500 rows; use the filter or Export CSV for all.</td></tr>` : "");
-}
-let fltT; $("flt").addEventListener("input", () => { clearTimeout(fltT); fltT = setTimeout(render, 150); }); $("sev").addEventListener("change", render);
-function setSortUI(){
- document.querySelectorAll("#tbl th").forEach(h => h.textContent = h.textContent.replace(/ ?[↑↓]$/,""));
- const th = document.querySelector(`#tbl th[data-k="${state.sort.k}"]`); if (!th) return;
- th.textContent += state.sort.d < 0 ? " ↓" : " ↑"; render();
- document.querySelectorAll("#tbl th[data-k]").forEach(h => h.setAttribute("aria-sort", h.dataset.k === state.sort.k ? (state.sort.d < 0 ? "descending" : "ascending") : "none"));
-}
-function sortFrom(th){
- const k = th.dataset.k;
- state.sort = {k, d: state.sort.k === k ? -state.sort.d : (k === "date" ? -1 : 1)};
- setSortUI();
-}
-document.querySelector("#tbl thead").addEventListener("click", e => { const th = e.target.closest("th[data-k]"); if (th) sortFrom(th); });
-document.querySelector("#tbl thead").addEventListener("keydown", e => {
- if (e.key !== "Enter" && e.key !== " ") return;
- const th = e.target.closest("th[data-k]"); if (!th) return; e.preventDefault(); sortFrom(th);
-});
-
-function renderMore(){
- $("more").innerHTML = Object.keys(state.src).map(s => {
-  const st = state.src[s];
-  if (st.error || !st.total || (st.got||0) >= st.total) return "";
-  if (s.startsWith("fda") && (st.got||0) >= 25000) return "";
-  return `<button type="button" data-s="${s}" ${st.loading?"disabled":""}>Load more ${esc(SRC[s].n)} (${(st.got||0).toLocaleString()} of ${st.total.toLocaleString()})</button>`;
- }).join("");
-}
-$("more").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const s = b.dataset.s; load(s, (state.src[s].page||0) + 1, state.run); });
-
-const pq0 = () => { const p = parseQuery(state.q); return p.groups.map(g => g[0].phrase ? `"${g[0].text}"` : g[0].text).join(" "); };
-function renderLinks(){
- const q = encodeURIComponent(state.q);
- const dd = site => `https://duckduckgo.com/?q=${encodeURIComponent("site:" + site + " " + state.q)}`;
- const L = [
-  ["EUDAMED device search (EU)", "https://ec.europa.eu/tools/eudamed/#/screen/search-device"],
-  ["BfArM DiGA directory (DE)", "https://diga.bfarm.de/de/verzeichnis"],
-  ["ANVISA tecnovigilância alerts (BR)", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeProduto=${q}`],
-  ["ANVISA alerts by technical name", `https://consultas.anvisa.gov.br/#/alertas-sanitarios/?nomeTecnico=${q}`],
-  ["BfArM field safety notices (DE), this search on bfarm.de", bfarmUrl(pq0())],
-  ["Italy: Ministero della Salute safety notices", "https://www.salute.gov.it/new/it/avvisi-di-sicurezza/"],
-  ["AEMPS (ES) device safety notes", "https://www.aemps.gob.es/comunicacion/notas-de-seguridad/notas-informativas-de-seguridad-de-productos-sanitarios/"],
-  ["JAZMP (SI)", dd("jazmp.si")], ["HPRA (IE)", dd("hpra.ie")], ["TGA recalls / DAEN (AU)", dd("tga.gov.au")],
-  ["FDA MAUDE web search", "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/search.cfm"]
- ];
- $("links").innerHTML = L.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("");
- const notes = Object.keys(state.src).map(s => state.src[s].note ? `<li><b>${esc(SRC[s].n)}:</b> ${esc(state.src[s].note)}${state.src[s].url ? ` <a href="${esc(state.src[s].url)}" target="_blank" rel="noopener">query</a>` : ""}</li>` : "").join("");
- $("notes").innerHTML = `<li><b>EUDAMED:</b> vigilance data (incidents, FSCAs, FSNs) is not public yet; the European Commission says the vigilance module will not be mandatory before 2028. Use the device search to confirm registration, risk class and manufacturer.</li><li><b>BfArM DiGA directory:</b> lists German digital health apps (status, risk class, manufacturer); the DiGA-API needs an approved BfArM application, so it is a link here.</li>${HAS_RELAY ? "" : "<li><b>BfArM (Germany):</b> its 17,000 notices since 2004 can't be copied by the website because BfArM refuses cloud servers; the link runs this search on BfArM, and the PC version searches it live.</li>"}<li><b>ANVISA:</b> the form opens prefilled; press <i>Consultar</i> and complete the security check.</li>` + notes;
-}
-
-function searchParams(){
- const p = new URLSearchParams({q:state.q});
- if (state.scope !== "any") p.set("scope", state.scope);
- if (state.from) p.set("from", state.from);
- if (state.to) p.set("to", state.to);
- if ($("sev").value) p.set("sev", $("sev").value);
- if (sel.size !== Object.keys(SRC).length) p.set("src", [...sel].join(","));
- return p;
-}
-$("copylink").addEventListener("click", async () => {
- const b = $("copylink");
- try { await navigator.clipboard.writeText(location.href); b.textContent = "Link copied"; }
- catch(e) { b.textContent = "Copy the address bar"; }
- setTimeout(() => b.textContent = "Copy link to this search", 2500);
-});
-
-$("printbtn").addEventListener("click", () => window.print());
-$("csv").addEventListener("click", () => {
- const it = visible(), cols = ["date","src","kind","severity","title","product","firm","code","id","summary","url"];
- const cell = v => { v = String(v==null?"":v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; };
- const row = (...v) => v.map(cell).join(",");
- const scopeLbl = $("scope").selectedOptions[0] ? $("scope").selectedOptions[0].textContent : state.scope;
- const filters = [$("flt").value.trim() ? `text "${$("flt").value.trim()}"` : "", $("sev").value ? `severity ${$("sev").selectedOptions[0].textContent}` : "", state.hide.size ? `hidden: ${[...state.hide].map(s => SRC[s].n).join(", ")}` : ""].filter(Boolean).join("; ");
- const record = [row("PMS Global Search: search record"), row("Search terms", state.q), row("Search in", scopeLbl),
-  row("Date range", state.from || state.to ? `${state.from || "start"} to ${state.to || "today"}` : "all dates"),
-  row("Searched at (UTC)", new Date().toISOString().replace("T"," ").slice(0,16)), row("Link to this search", location.href),
-  row("Filters on this export", filters || "none"), row("Rows exported", it.length), "",
-  row("Source", "Total matches", "Loaded", "Excluded by -terms", "Error", "Query / data source"),
-  ...Object.keys(state.src).map(s => { const st = state.src[s]; return row(SRC[s].n, st.total||0, st.got||0, st.excluded||0, st.error||"", st.url||""); }),
-  row("Reports are unverified and do not establish causation; confirm each record on its source page."), ""];
- const lines = record.concat([cols.concat(["details"]).join(",")]).concat(it.map(x => cols.map(c => cell(c === "src" ? SRC[x.src].n : x[c])).concat([cell(Object.entries(x.extra||{}).filter(e => e[1]).map(e => e[0] + ": " + e[1]).join(" | "))]).join(",")));
- const blob = new Blob(["﻿" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
- const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
- a.download = `pms_${state.q.replace(/[^\w-]+/g,"_").slice(0,40)}_${new Date().toISOString().slice(0,10)}.csv`;
- document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-});
-
-// ---------------------------------------------------------------- RSS feeds
-fetch("feeds/index.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(ix => {
- if (!ix){ $("feedsum").textContent = "The feeds haven't been built yet; they are built after each daily data refresh."; return; }
- $("feedsum").innerHTML = `Feeds built ${esc(ix.built)}.` + (ix.errors && ix.errors.length ? ` <span class="bad">Some live sources didn't answer: ${esc(ix.errors.join("; "))}</span>` : "");
- const btns = f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">open</a> · <button type="button" class="copyfeed" data-u="${esc(f.url)}" style="width:auto;min-height:32px;font-size:13px;padding:2px 10px">Copy address</button>`;
- $("watchtbl").querySelector("tbody").innerHTML = ix.feeds.filter(f => f.watch).map(f => `<tr><td data-l="Watchlist">${esc(f.title.replace("PMS watchlist: ",""))}</td><td data-l="Search"><a href="?${new URLSearchParams(Object.assign({q:f.query}, f.scope !== "any" ? {scope:f.scope} : {})).toString()}">${esc(f.query)}</a>${f.scope !== "any" ? ` <span class="f">(${esc(f.scope)})</span>` : ""}</td><td data-l="Notices">${f.items}</td><td data-l="Newest">${esc(f.newest||"—")}</td><td data-l="Feed">${btns(f)}</td></tr>`).join("") || '<tr><td colspan="5" class="f">No watchlists yet.</td></tr>';
- $("feedtbl").querySelector("tbody").innerHTML = ix.feeds.filter(f => !f.watch).map(f => `<tr><td data-l="Feed">${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(f.title.replace("PMS Global Search: ","")))}</td><td data-l="Notices">${f.items}</td><td data-l="Newest">${esc(f.newest||"—")}</td><td data-l="Feed">${btns(f)}</td></tr>`).join("");
-});
-document.addEventListener("click", async e => {
- const b = e.target.closest(".copyfeed"); if (!b) return;
- try { await navigator.clipboard.writeText(b.dataset.u); b.textContent = "Copied"; } catch(err) { b.textContent = "Copy failed"; }
- setTimeout(() => b.textContent = "Copy address", 2000);
-});
-
-// ---------------------------------------------------------------- data validation
-let BUILD = null, VAL = null;
-fetch("version.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(v => {
- BUILD = v; $("buildinfo").textContent = v ? `build ${v.commit} (${v.built_at})` : (LOCAL ? "PC version" : "build information unavailable");
-});
-const stat = s => s === "pass" ? '<span class="ok">Pass</span>' : '<span class="bad">Fail</span>';
-fetch("data/digest_state.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
- if (!d) return;
- $("digestlast").textContent = d.sent_at ? `Last sent ${d.sent_at}. ` : "";
- const a = $("digestarch"); if (a) a.hidden = false;
-});
-fetch("data/validation.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(v => {
- VAL = v;
- if (!v){ $("valsum").textContent = "No reconciliation has been published yet; it runs after each daily data refresh."; return; }
- const nS = v.samples.length, fS = v.samples.filter(x => x.status !== "pass").length, fC = v.checks.filter(x => x.status !== "pass").length;
- $("valsum").innerHTML = `Last run ${esc(v.run_at)}${v.commit ? `, build ${esc(v.commit)}` : ""}: <b>${v.checks.length - fC} of ${v.checks.length} checks passed</b>, ${nS - fS} of ${nS} sampled records matched the source. ` + (v.failed ? '<span class="bad">Differences found; see the rows marked Fail.</span>' : '<span class="ok">No differences found.</span>');
- $("valchecks").querySelector("tbody").innerHTML = v.checks.map(c => `<tr><td data-l="Source">${esc(c.source)}</td><td data-l="Check">${esc(c.check)}</td><td data-l="Source says">${esc(c.expected)}</td><td data-l="Copy has">${esc(c.actual)}</td><td data-l="Result">${stat(c.status)}</td><td data-l="Compared">${esc(c.detail)}</td></tr>`).join("");
- $("valsampsum").textContent = `Records re-checked at the source (${nS}, drawn at random each day)`;
- $("valsamples").querySelector("tbody").innerHTML = v.samples.map(x => `<tr><td data-l="Source">${esc(x.source)}</td><td data-l="Reference">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.ref || "Open")}</a>` : esc(x.ref)}</td><td data-l="Copy shows">${Object.entries(x.copy||{}).map(([k,val]) => `<b>${esc(k)}:</b> ${esc(val)}`).join("<br>")}</td><td data-l="Result">${stat(x.status)}</td><td data-l="Detail">${esc(x.detail)}</td></tr>`).join("");
- fetch("data/validation_history.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : []).catch(() => []).then(h => {
-  $("valhist").innerHTML = h.slice().reverse().slice(0, 60).map(x => `<li>${esc(x.run_at)}: ${x.failed ? `<span class="bad">${x.failed} failed</span> (${esc((x.failures||[]).join("; "))})` : '<span class="ok">all passed</span>'}, ${x.checks} checks, ${x.samples} records${x.commit ? `, build ${esc(x.commit)}` : ""}</li>`).join("") || "<li>No history yet.</li>";
- });
-});
-
-let SPOT = [];
-const pickN = (arr, n) => { const a = arr.slice(), out = []; const r = new Uint32Array(1); while (a.length && out.length < n){ crypto.getRandomValues(r); out.push(a.splice(r[0] % a.length, 1)[0]); } return out; };
-async function spotRows(src){
- if (src === "results") return visible().map(x => ({source:SRC[x.src].n, ref:x.id, url:x.url, fields:{"Date":x.date, "Title":x.title, "Company":x.firm, "Type":[x.kind, x.severity].filter(Boolean).join(" · ")}}));
- if (src === "canada") return (await loadCanada()).rows.map(r => ({source:"Health Canada", ref:"NID " + r.nid, url:r.url, fields:{"Title":r.title, "Recall class":r.cls, "Last updated":r.date}}));
- if (src === "mhra_fsn") return (await loadFsn()).rows.map(n => ({source:"MHRA FSN notices", ref:n.ref || n.list, url:n.ref_url || n.list_url, fields:{"Manufacturer":n.manufacturer, "Device":n.device, "MHRA reference":n.ref, "Published in":n.list}}));
- const file = {ansm:"ansm.json", swissmedic:"swissmedic.json"}[src];
- return (await loadSnap(file)).rows.map(r => ({source:src === "ansm" ? "ANSM (France)" : "Swissmedic", ref:r.ref, url:r.url, fields:{"Title":r.title, "Manufacturer":r.manufacturer, "Date":r.date, "Reference":r.ref}}));
-}
-function renderSpot(){
- const done = SPOT.filter(x => x.verdict).length;
- $("spcount").textContent = SPOT.length ? `${done} of ${SPOT.length} checked · ${SPOT.filter(x => x.verdict === "Match").length} match, ${SPOT.filter(x => x.verdict === "Mismatch").length} mismatch` : "";
- $("spexport").disabled = !done;
- $("splist").innerHTML = SPOT.map((x, i) => `<li><b>${esc(x.source)}</b> · ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">open ${esc(x.ref || "record")} at the source ↗</a>` : esc(x.ref)}
-  <dl>${Object.entries(x.fields).filter(([,v]) => v).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-  <div class="verd" data-i="${i}">${["Match","Mismatch","Can't verify"].map(v => `<button type="button" data-v="${v}" aria-pressed="${x.verdict === v}">${v}</button>`).join("")}<input data-note placeholder="Note (what differs)" value="${esc(x.note||"")}" aria-label="Note"></div></li>`).join("");
- try { store.set("pms_spot", JSON.stringify({src:$("spsrc").value, who:$("spwho").value, items:SPOT})); } catch(e) {}
-}
-$("spdraw").addEventListener("click", async () => {
- const b = $("spdraw"); b.disabled = true; b.textContent = "Drawing…";
- try { const rows = await spotRows($("spsrc").value); SPOT = pickN(rows, Number($("spn").value)).map(r => Object.assign(r, {verdict:"", note:"", drawn_at:new Date().toISOString()})); if (!SPOT.length) $("spcount").textContent = $("spsrc").value === "results" ? "Run a search first, then draw from its results." : "No records available."; }
- catch(e) { $("spcount").textContent = e.message || "Could not load the records."; }
- b.disabled = false; b.textContent = "Draw sample"; renderSpot();
-});
-$("splist").addEventListener("click", e => { const btn = e.target.closest("button[data-v]"); if (!btn) return; const i = Number(btn.parentElement.dataset.i); SPOT[i].verdict = SPOT[i].verdict === btn.dataset.v ? "" : btn.dataset.v; SPOT[i].checked_at = new Date().toISOString(); renderSpot(); });
-$("splist").addEventListener("change", e => { if (!e.target.matches("input[data-note]")) return; SPOT[Number(e.target.parentElement.dataset.i)].note = e.target.value; renderSpot(); });
-$("spwho").addEventListener("change", renderSpot);
-$("spexport").addEventListener("click", () => {
- const cell = v => { v = String(v==null?"":v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; }, row = (...v) => v.map(cell).join(",");
- const src = $("spsrc").selectedOptions[0].textContent, done = SPOT.filter(x => x.verdict);
- const lines = [row("PMS Global Search: data validation record"), row("Reviewer", $("spwho").value || "(not given)"), row("Exported at (UTC)", new Date().toISOString().replace("T"," ").slice(0,16)),
-  row("Tool address", location.origin + location.pathname), row("Build", BUILD ? `${BUILD.commit} (built ${BUILD.built_at})` : (LOCAL ? "PC version" : "unknown")),
-  row("Records checked from", src + ($("spsrc").value === "results" && state.q ? ` (search: ${state.q})` : "")),
-  row("Result", `${done.filter(x => x.verdict === "Match").length} match, ${done.filter(x => x.verdict === "Mismatch").length} mismatch, ${done.filter(x => x.verdict === "Can't verify").length} can't verify, ${SPOT.length - done.length} not checked`),
-  row("Latest automatic reconciliation", VAL ? `${VAL.run_at}: ${VAL.checks.filter(c => c.status === "pass").length}/${VAL.checks.length} checks and ${VAL.samples.filter(c => c.status === "pass").length}/${VAL.samples.length} records passed` : "not available"),
-  ...(VAL && VAL.data_versions ? Object.entries(VAL.data_versions).map(([f, t]) => row("Data copy " + f, t || "")) : []), "",
-  row("#", "Source", "Reference", "Link", "Fields shown by the tool", "Verdict", "Note", "Checked at (UTC)")]
-  .concat(SPOT.map((x, i) => row(i + 1, x.source, x.ref, x.url, Object.entries(x.fields).filter(([,v]) => v).map(([k,v]) => k + ": " + v).join(" | "), x.verdict || "not checked", x.note, (x.checked_at||"").replace("T"," ").slice(0,16))));
- const blob = new Blob(["\ufeff" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
- const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `pms_validation_${new Date().toISOString().slice(0,10)}.csv`;
- document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-});
-try { const sp = JSON.parse(store.get("pms_spot")||"null"); if (sp && sp.items && sp.items.length){ SPOT = sp.items; $("spsrc").value = sp.src || "results"; $("spwho").value = sp.who || ""; renderSpot(); } } catch(e) {}
-
-function viewsGet(){ try { return JSON.parse(store.get("pms_views") || "[]"); } catch(e){ return []; } }
-function renderViews(){ const vs = viewsGet(); const s = $("viewsel"); const cur = s.value; s.innerHTML = '<option value="">(choose a saved view)</option>' + vs.map((v,i) => `<option value="${i}">${esc(v.name)}</option>`).join(""); if (cur && vs[Number(cur)]) s.value = cur; $("viewdel").hidden = !s.value; }
-$("viewsel").addEventListener("change", () => { const v = viewsGet()[Number($("viewsel").value)]; if (!v) { $("viewdel").hidden = true; return; } const p = new URLSearchParams(v.params); $("q").value = p.get("q") || ""; $("scope").value = p.get("scope") || "any"; if (!$("scope").value) $("scope").value = "any"; $("from").value = p.get("from") || ""; $("to").value = p.get("to") || ""; $("sev").value = p.get("sev") || ""; if (p.get("src")){ const want = p.get("src").split(",").filter(x => SRC[x]); if (want.length){ sel.clear(); want.forEach(x => sel.add(x)); document.querySelectorAll("#srcs input[data-s]").forEach(i => i.checked = sel.has(i.dataset.s)); } } $("viewdel").hidden = false; search(); });
-$("viewsave").addEventListener("click", () => { const name = prompt("Name this view (search, period, sources and severity are saved):"); if (!name || !name.trim()) return; const vs = viewsGet(); vs.push({name: name.trim().slice(0, 60), params: searchParams().toString()}); const keep = vs.slice(-20); store.set("pms_views", JSON.stringify(keep)); renderViews(); $("viewsel").value = String(keep.length - 1); $("viewdel").hidden = false; });
-$("viewdel").addEventListener("click", () => { const vs = viewsGet(); const i = Number($("viewsel").value); if (!vs[i]) return; vs.splice(i, 1); store.set("pms_views", JSON.stringify(vs)); renderViews(); });
-renderViews();
-const setTH = () => document.documentElement.style.setProperty("--toolsh", ($("tools").offsetHeight + 1) + "px");
-addEventListener("resize", setTH); setTH();
-const UP = new URLSearchParams(location.search);
-if (UP.get("q")){
- $("q").value = UP.get("q"); $("scope").value = UP.get("scope") || "any"; $("from").value = UP.get("from") || ""; $("to").value = UP.get("to") || "";
- if (!$("scope").value) $("scope").value = "any";
- if (UP.get("src")){ const want = UP.get("src").split(",").filter(x => SRC[x]); if (want.length){ sel.clear(); want.forEach(x => sel.add(x)); document.querySelectorAll("#srcs input[data-s]").forEach(i => i.checked = sel.has(i.dataset.s)); } }
- if (UP.get("sev")) $("sev").value = UP.get("sev");
- search();
-} else {
- try { const l = JSON.parse(store.get("pms_last")||"null"); if (l) { $("q").value = l.q||""; $("scope").value = l.scope||"any"; $("from").value = l.from||""; $("to").value = l.to||""; } } catch(e) {}
- const qd0 = $("from").value && !$("to").value ? Math.round((Date.now() - new Date($("from").value + "T00:00:00Z").getTime())/864e5) : ($("from").value || $("to").value) ? -1 : 0;
- syncQuick(qd0 === 0 ? document.querySelector('#quick button[data-d="0"]') : [30,90,365].includes(qd0) ? document.querySelector(`#quick button[data-d="${qd0}"]`) : null);
- $("q").focus();
-}
-}
-</script>
+<script>window.PMS_RELAY="__RELAY_URL__";</script>
+<script src="app.js" defer></script>
 </body>
 </html>

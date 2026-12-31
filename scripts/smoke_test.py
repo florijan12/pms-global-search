@@ -38,12 +38,22 @@ def age_hours(path):
 
 
 def main():
-    # 1. page structure
+    # 1. page structure (markup + the app script that the page loads)
     with open(os.path.join(HERE, "index.html"), encoding="utf-8") as f:
         html = f.read()
     for el in ('id="q"', 'id="tbl"', 'id="rows"', 'id="repform"', 'id="printbtn"',
-               'id="viewsel"', 'id="sev"', "searchParams()", "printReportHTML()"):
+               'id="viewsel"', 'id="sev"', 'id="nav"', 'id="coverage"', 'id="statuschip"',
+               "styles.css", "app.js"):
         check(el in html, f"index.html contains {el}", f"index.html missing {el}")
+    app_path = os.path.join(HERE, "app.js")
+    if not os.path.exists(app_path):
+        FAILS.append("app.js missing")
+        print("FAIL: app.js missing")
+    else:
+        with open(app_path, encoding="utf-8") as f:
+            app = f.read()
+        for el in ("searchParams()", "printReportHTML()", "function loadAll", "renderSourceTable"):
+            check(el in app, f"app.js contains {el}", f"app.js missing {el}")
 
     # 2. data copies and feeds exist and are fresh
     data_files = [
@@ -64,6 +74,32 @@ def main():
 
     check(os.path.exists(os.path.join(HERE, "feeds/all.xml")),
           "feeds/all.xml present", "feeds/all.xml missing")
+
+    # 2b. no copy may contain a record dated in the future (source typos do happen)
+    for rel, key in (("data/canada_devices.json", "date"), ("data/ansm.json", "date"),
+                     ("data/swissmedic.json", "date")):
+        p = os.path.join(HERE, rel)
+        if not os.path.exists(p):
+            continue
+        try:
+            with open(p, encoding="utf-8") as f:
+                rows = json.load(f).get("rows", [])
+            future = [r for r in rows if str(r.get(key) or "")[:10] > time.strftime("%Y-%m-%d")]
+            check(not future, f"{rel}: no future-dated records",
+                  f"{rel}: {len(future)} record(s) dated in the future")
+        except Exception as e:  # noqa: BLE001
+            WARNS.append(f"{rel} could not be checked for future dates: {e}")
+    fsn = os.path.join(HERE, "data/mhra_fsn.json")
+    if os.path.exists(fsn):
+        try:
+            with open(fsn, encoding="utf-8") as f:
+                lists = json.load(f).get("lists", {})
+            future = [n for l in lists.values() for n in l.get("notices", [])
+                      if str(n.get("list_date") or "")[:10] > time.strftime("%Y-%m-%d")]
+            check(not future, "data/mhra_fsn.json: no future-dated lists",
+                  f"data/mhra_fsn.json: {len(future)} notice(s) with a future list date")
+        except Exception as e:  # noqa: BLE001
+            WARNS.append(f"data/mhra_fsn.json could not be checked: {e}")
 
     vpath = os.path.join(HERE, "data/validation.json")
     if os.path.exists(vpath):

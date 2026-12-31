@@ -34,7 +34,23 @@ One search box for medical device post-market surveillance (PMS) data from sever
 
 "Search in" options: **Device and company names**, **Full text incl. narratives** (also searches MAUDE event and manufacturer narratives, FDA recall reasons and root causes, and enforcement-report code/lot/UDI information), **Manufacturer / firm**, or **FDA product code**. Matches are highlighted in the results. Exclusions are applied to the loaded results, so a source's total count still includes excluded reports. MHRA (GOV.UK) ranks by relevance, so OR and wildcards are only approximate there.
 
-You can search by device/brand, by manufacturer or by FDA product code, and narrow by date range. The results come back in one list, newest first, and you can filter them by text or severity and export them to CSV. A chart shows MAUDE reports per year with the event types counted for the whole match set.
+You can search by device/brand, by manufacturer or by FDA product code, and narrow by date range. The results come back in one list, newest first, and you can filter them by text or severity and export them to CSV.
+
+## The page
+
+The page is split into five views, one per task:
+
+| View | What it is for |
+|---|---|
+| **Search** | The search bar, then tabs for **Results**, **Trends** and **Source notes**. Results come first; totals and charts sit on the Trends tab. |
+| **Watchlists** | The RSS feeds, watchlist feeds and the email digest, with copy-address buttons. |
+| **Review report** | Fills in the report details, previews the printable report and exports the search record. |
+| **Data sources** | What is searched, how each authority is reached (live API, daily copy, manual link) and how fresh the copy is. |
+| **Validation** | The daily reconciliation, sampled record checks and the manual spot check. |
+
+Two counts that look alike are kept apart on purpose. **All matching reports** are the totals the authority reports for the query. **Loaded for review** is only what the page has fetched: openFDA pages 100 records at a time, so a search can legitimately show 100 of 623 MAUDE reports. The coverage bar says so, and **Load all** fetches the rest before any death, injury or Class I conclusion is drawn.
+
+The page is plain `index.html` + `styles.css` + `app.js` (no build step, no framework, no external fonts).
 
 ## Sharing and records
 
@@ -59,7 +75,7 @@ The page lists every feed with a Copy address button. BfArM, EUDAMED and ANVISA 
 
 The page's **Data validation** section (link at the top) shows how to confirm the tool shows the same data as the sources:
 
-1. **Automatic daily reconciliation** (`scripts/reconcile.py`, run after every data refresh). For each daily copy it checks, against the live source: *completeness* (record count equals the source's count), *currency* (every record on the source's newest page is in the copy with the same fields) and *accuracy* (every Health Canada record compared field by field; a random sample of records re-checked at the source for MHRA, ANSM and Swissmedic). Results with every compared value are published in `data/validation.json`, with a history in `data/validation_history.json`. A failed reconciliation makes the daily health check open a GitHub issue.
+1. **Automatic daily reconciliation** (`scripts/reconcile.py`, run after every data refresh). For each daily copy it checks, against the live source: *completeness* (record count equals the source's count), *currency* (every record on the source's newest page is in the copy with the same fields), *accuracy* (every Health Canada record compared field by field; a random sample of records re-checked at the source for MHRA, ANSM and Swissmedic) and *date plausibility* (no record dated in the future or before the source existed — GOV.UK metadata occasionally carries a typo date, and the MHRA loader now derives the list date from the list title when the metadata is impossible). Results with every compared value are published in `data/validation.json`, with a history in `data/validation_history.json`. A failed reconciliation makes the daily health check open a GitHub issue.
 2. **Manual spot check.** Draw random records from a copy or from your current search, open each at the source, mark Match / Mismatch / Can't verify with a note, and export a dated validation record (CSV) naming the reviewer, the build, the data copy dates and the latest reconciliation.
 3. **Version stamp.** Each deployment writes `version.json` (commit, build time, workflow run), shown at the top of the page and in every validation record.
 

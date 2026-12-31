@@ -181,6 +181,29 @@ def swissmedic():
         time.sleep(0.3)
 
 
+# ------------------------------------------------------------------ date plausibility (every copy)
+def date_plausibility():
+    """No record may be dated in the future or before its source existed.
+
+    Reconciliation proves the copy equals the source; it cannot tell whether a source
+    metadata value is plausible. This check catches typo dates (e.g. a 2026 list whose
+    GOV.UK issued_date reads 2028) that would otherwise top the "newest notice" lists.
+    """
+    today = NOW.strftime("%Y-%m-%d")
+    for label, name, key, floors in (
+            ("Health Canada", "canada_devices.json", "date", "1990-01-01"),
+            ("MHRA FSN notices", "mhra_fsn.json", "list_date", "2015-01-01"),
+            ("ANSM (France)", "ansm.json", "date", "2000-01-01"),
+            ("Swissmedic", "swissmedic.json", "date", "2000-01-01")):
+        d = load(name)
+        rows = d.get("rows") or [n for l in (d.get("lists") or {}).values() for n in l.get("notices", [])]
+        bad = [r for r in rows if not (floors <= str(r.get(key) or "")[:10] <= today)]
+        worst = ", ".join("%s (%s)" % (str(r.get("ref") or r.get("nid") or r.get("device") or "?")[:28], str(r.get(key))[:10]) for r in bad[:3])
+        add(label, "date plausibility", "no future or implausible dates",
+            "%d implausible" % len(bad), not bad,
+            "records dated after %s or before %s" % (today, floors) + (": " + worst if worst else ""))
+
+
 # ------------------------------------------------------------------ live sources (recorded for the record)
 def live_sources():
     q = urllib.parse.urlencode({"search": 'device.brand_name:"hemosphere"', "limit": 1})
@@ -194,7 +217,8 @@ def live_sources():
 
 def main():
     for name, fn in (("Health Canada", health_canada), ("MHRA FSN notices", mhra_fsn), ("ANSM (France)", ansm),
-                     ("Swissmedic", swissmedic), ("live sources", live_sources)):
+                     ("Swissmedic", swissmedic), ("date plausibility", date_plausibility),
+                     ("live sources", live_sources)):
         guarded(name, fn)
     failed = sum(1 for c in checks if c["status"] == "fail") + sum(1 for s in samples if s["status"] == "fail")
     versions = {}

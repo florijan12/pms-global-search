@@ -248,7 +248,10 @@ def mhra_alerts(pq=None, since=None):
 
 # ------------------------------------------------------------------ RSS writing
 def rss(slug, title, description, items, link):
-    items = sorted(items, key=lambda x: (x["date"], x["ref"]), reverse=True)
+    # A record cannot be published in the future: drop implausible dates rather than
+    # letting a source typo become the feed's "newest" date.
+    items = sorted([it for it in items if it.get("date") and it["date"] <= TODAY],
+                   key=lambda x: (x["date"], x["ref"]), reverse=True)
     seen, rows = set(), []
     for it in items:
         guid = "%s:%s:%s" % (it["source"], it["ref"] or it["url"], it["date"])
@@ -293,7 +296,7 @@ def main():
         mhra_recent, _ = [], errors.append("MHRA alerts: %s" % e)
 
     index = []
-    recent = [i for i in copies if i["date"] >= since30] + fda_recent + mhra_recent
+    recent = [i for i in copies if since30 <= i["date"] <= TODAY] + fda_recent + mhra_recent
     index.append(rss("all", "PMS Global Search: all new safety notices (30 days)",
                      "New field safety notices, recalls and alerts from FDA, MHRA, Health Canada, ANSM and Swissmedic, last 30 days.", recent, SITE))
     for slug, title in SOURCES.items():
@@ -315,7 +318,7 @@ def main():
         while slug in used:
             slug += "-2"
         used.add(slug)
-        found = [i for i in copies if i["date"] >= since365 and matches(i["hay"][scope], pq)]
+        found = [i for i in copies if since365 <= i["date"] <= TODAY and matches(i["hay"][scope], pq)]
         try:
             found += fda_items(pq, scope, since365, serious_events=True)
         except Exception as e:
