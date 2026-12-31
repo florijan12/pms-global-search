@@ -1,8 +1,8 @@
 {
- "run_at": "2026-12-30 11:58 UTC",
- "commit": "06b46ecc8ad2",
+ "run_at": "2026-12-31 12:07 UTC",
+ "commit": "004f24e6b92e",
  "sample_size": 5,
- "failed": 0,
+ "failed": 1,
  "checks": [
   {
    "source": "Health Canada",
@@ -47,8 +47,8 @@
   {
    "source": "Swissmedic",
    "check": "completeness",
-   "expected": 11236,
-   "actual": 11236,
+   "expected": 11237,
+   "actual": 11237,
    "status": "pass",
    "detail": "publications reported by the Swissmedic list vs records in the copy"
   },
@@ -59,6 +59,38 @@
    "actual": "0 missing, 0 different",
    "status": "pass",
    "detail": "newest Swissmedic page vs the copy"
+  },
+  {
+   "source": "Health Canada",
+   "check": "date plausibility",
+   "expected": "no future or implausible dates",
+   "actual": "0 implausible",
+   "status": "pass",
+   "detail": "records dated after 2026-12-31 or before 1990-01-01"
+  },
+  {
+   "source": "MHRA FSN notices",
+   "check": "date plausibility",
+   "expected": "no future or implausible dates",
+   "actual": "7 implausible",
+   "status": "fail",
+   "detail": "records dated after 2026-12-31 or before 2015-01-01: 8915142 (2012-08-14), 8914808 (2012-08-14), 8915163 (2012-08-14)"
+  },
+  {
+   "source": "ANSM (France)",
+   "check": "date plausibility",
+   "expected": "no future or implausible dates",
+   "actual": "0 implausible",
+   "status": "pass",
+   "detail": "records dated after 2026-12-31 or before 2000-01-01"
+  },
+  {
+   "source": "Swissmedic",
+   "check": "date plausibility",
+   "expected": "no future or implausible dates",
+   "actual": "0 implausible",
+   "status": "pass",
+   "detail": "records dated after 2026-12-31 or before 2000-01-01"
   },
   {
    "source": "FDA openFDA",
@@ -80,240 +112,240 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "48186",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/jasmine-full-body-patient-lift",
+   "ref": "63637",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/somatom-definition-edge",
    "copy": {
-    "title": "  Jasmine Full Body (Patient) Lift ",
+    "title": "SOMATOM Definition Edge",
     "recall class": "Type II",
-    "last updated": "2013-01-07"
+    "last updated": "2021-11-19"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "56531",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/equinoxe-reverse-shoulder-fixed-angle-torque-defining-screw-kit",
+   "ref": "51986",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/intelepacs-main-unit-2014-06-13",
    "copy": {
-    "title": "  Equinoxe Reverse Shoulder Fixed Angle Torque Defining Screw Kit ",
+    "title": "  Intelepacs - Main Unit (2014-06-13) ",
     "recall class": "Type II",
-    "last updated": "2016-12-13"
+    "last updated": "2014-07-03"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "62470",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/baylis-v4c-560-ventilator-2021-05-20",
+   "ref": "74411",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/rapidpointr-500e-blood-gas-system",
    "copy": {
-    "title": "  BAYLIS V4C-560 VENTILATOR (2021-05-20) ",
+    "title": "RAPIDPoint® 500e Blood Gas System",
     "recall class": "Type II",
-    "last updated": "2021-06-03"
+    "last updated": "2023-10-12"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "58074",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/somatom-emotion-16-slice-configuration-and-somatom-perspective-ct-scanner-2018-02-05",
+   "ref": "55899",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/deluxe-3-wheel-rollator-2016-05-23",
    "copy": {
-    "title": "  Somatom Emotion 16-Slice Configuration and Somatom Perspective - CT Scanner (2018-02-05) ",
-    "recall class": "Type II",
-    "last updated": "2018-03-13"
+    "title": "  DELUXE 3-WHEEL ROLLATOR (2016-05-23) ",
+    "recall class": "Type III",
+    "last updated": "2016-08-26"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "Health Canada",
-   "ref": "54419",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/irma-trupoint-cartridges-2015-09-16",
+   "ref": "63047",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/bililux-2019-08-21",
    "copy": {
-    "title": "  IRMA TRUpoint Cartridges (2015-09-16) ",
+    "title": "  BiliLux (2019-08-21) ",
     "recall class": "Type II",
-    "last updated": "2015-10-22"
+    "last updated": "2020-01-10"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "34086177",
-   "url": "https://mhra-gov.filecamp.com/s/d/Gj4OymtG8cNCy4XT",
+   "ref": "2021/009/020/701/017",
+   "url": "https://mhra-gov.filecamp.com/s/Am278kibwwuqL3xt/d",
    "copy": {
-    "manufacturer": "Becton Dickinson",
-    "device": "Refer to FSN",
-    "MHRA reference": "34086177"
+    "manufacturer": "Acumed",
+    "device": "Medium Ratcheting Driver Handle",
+    "MHRA reference": "2021/009/020/701/017"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2018/005/023/701/014",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-21-25-may-2018",
+   "ref": "2016/007/027/601/009",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notice-2-to-5-january-2018",
    "copy": {
-    "manufacturer": "Surgical Innovations",
-    "device": "Quick Dissect",
-    "MHRA reference": "2018/005/023/701/014"
+    "manufacturer": "Beckman Coulter",
+    "device": "DxH 500",
+    "MHRA reference": "2016/007/027/601/009"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2016/008/030/291/023",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-5-9-september-2016",
+   "ref": "41499202 2026/011/009/601/064",
+   "url": "https://mhra-gov.filecamp.com/s/d/FuGY6qYytlCElVEN",
    "copy": {
-    "manufacturer": "Shenzhen",
-    "device": "Dryline II Water Trap",
-    "MHRA reference": "2016/008/030/291/023"
+    "manufacturer": "Löwenstein Medical",
+    "device": "LEONI 4",
+    "MHRA reference": "41499202 2026/011/009/601/064"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "4617979",
-   "url": "https://mhra-gov.filecamp.com/s/wGicgrcssuQo03uq/d",
+   "ref": "2022/010/031/599/009",
+   "url": "https://mhra-gov.filecamp.com/s/RE4qIfkleSQ031S5/d",
    "copy": {
-    "manufacturer": "Medtronic",
-    "device": "Vanta LT Clinician Programmer Application",
-    "MHRA reference": "4617979"
+    "manufacturer": "Getinge",
+    "device": "ED-FLOW, ED-FLOW SD",
+    "MHRA reference": "2022/010/031/599/009"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2016/003/009/291/002",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-16-may-20-may-2016",
+   "ref": "2023/001/025/466/001",
+   "url": "https://mhra-gov.filecamp.com/s/d/MWjGnAVxprpOgwQl",
    "copy": {
-    "manufacturer": "Eastbourne Pharmaceuticals",
-    "device": "Bone Wax (St Georges Hospital formula) Sterile 10G",
-    "MHRA reference": "2016/003/009/291/002"
+    "manufacturer": "NIDEK",
+    "device": "Preloaded EyeCee One IOLs",
+    "MHRA reference": "2023/001/025/466/001"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2528552",
-   "url": "https://ansm.sante.fr/informations-de-securite/implantologie-dentaire-pilier-provisoire-implants-diffusion-international",
+   "ref": "/informations-de-securite/trousse-chirurgicale-medline-international-france-sas-rappel",
+   "url": "https://ansm.sante.fr/informations-de-securite/trousse-chirurgicale-medline-international-france-sas-rappel",
    "copy": {
-    "title": "Implantologie dentaire – Pilier provisoire – Implants Diffusion International",
-    "date": "2025-10-22",
-    "reference": "R2528552"
+    "title": "Trousse chirurgicale - Medline International France SAS - Rappel",
+    "date": "2018-02-23",
+    "reference": "/informations-de-securite/trousse-chirurgicale-medline-international-france-sas-rappel"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2512094",
-   "url": "https://ansm.sante.fr/informations-de-securite/chirurgie-assistee-par-ordinateur-systeme-ras-hugo-covidien-llc-medtronic",
+   "ref": "R2306213",
+   "url": "https://ansm.sante.fr/informations-de-securite/automate-flexlab-inpeco",
    "copy": {
-    "title": "Chirurgie assistée par ordinateur – Système (RAS) Hugo – Covidien LLC / Medtronic",
-    "date": "2025-05-15",
-    "reference": "R2512094"
+    "title": "Automate FlexLab – Inpeco",
+    "date": "2023-04-13",
+    "reference": "R2306213"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/sonde-dintubation-endotracheale-lasertube-caoutchouc-sonde-tracheale-resistante-au-laser-a-ballonnet-sonde-endotracheale-pour-la-chirurgie-au-laser-teleflex",
-   "url": "https://ansm.sante.fr/informations-de-securite/sonde-dintubation-endotracheale-lasertube-caoutchouc-sonde-tracheale-resistante-au-laser-a-ballonnet-sonde-endotracheale-pour-la-chirurgie-au-laser-teleflex",
+   "ref": "/informations-de-securite/reactif-hemosil-acustar-adamts13-instrumentation-laboratory",
+   "url": "https://ansm.sante.fr/informations-de-securite/reactif-hemosil-acustar-adamts13-instrumentation-laboratory",
    "copy": {
-    "title": "Sonde d'intubation endotrachéale - Lasertube (caoutchouc) - Sonde trachéale résistante au laser, à ballonnet ; sonde endotrachéale pour la chirurgie au laser - Teleflex",
-    "date": "2020-10-28",
-    "reference": "/informations-de-securite/sonde-dintubation-endotracheale-lasertube-caoutchouc-sonde-tracheale-resistante-au-laser-a-ballonnet-sonde-endotracheale-pour-la-chirurgie-au-laser-teleflex"
+    "title": "Réactif HemosIL AcuStar ADAMTS13 – Instrumentation Laboratory",
+    "date": "2022-11-10",
+    "reference": "/informations-de-securite/reactif-hemosil-acustar-adamts13-instrumentation-laboratory"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2534285",
-   "url": "https://ansm.sante.fr/informations-de-securite/systemes-irm-equipes-des-versions-r11-1-et-r12-1-philips",
+   "ref": "R2204603/R2206576",
+   "url": "https://ansm.sante.fr/informations-de-securite/pompe-a-insuline-externe-t-slim-x2-insulin-pump-tandem-diabetes-care-inc-tandem-diabetes-care-inc-reglage-des-debits-basaux",
    "copy": {
-    "title": "Systèmes IRM équipés des versions R11.1 et R12.1 – Philips",
-    "date": "2025-12-15",
-    "reference": "R2534285"
+    "title": "Pompe à insuline externe - T:slim X2 Insulin Pump, Tandem Diabetes Care, Inc. - Tandem Diabetes Care, Inc. - Réglage des débits basaux",
+    "date": "2022-04-11",
+    "reference": "R2204603/R2206576"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/reactif-rhd-beadchip-kit-lot-18-329-c-bioarray-immucor-rappel",
-   "url": "https://ansm.sante.fr/informations-de-securite/reactif-rhd-beadchip-kit-lot-18-329-c-bioarray-immucor-rappel",
+   "ref": "/informations-de-securite/trousses-sur-mesure-steriles-molnlycke-healthcare",
+   "url": "https://ansm.sante.fr/informations-de-securite/trousses-sur-mesure-steriles-molnlycke-healthcare",
    "copy": {
-    "title": "Réactif Rhd BeadChip Kit – Lot 18-329-C - Bioarray / Immucor - Rappel",
-    "date": "2018-10-31",
-    "reference": "/informations-de-securite/reactif-rhd-beadchip-kit-lot-18-329-c-bioarray-immucor-rappel"
+    "title": "Trousses sur mesure stériles – Mölnlycke Healthcare",
+    "date": "2020-01-27",
+    "reference": "/informations-de-securite/trousses-sur-mesure-steriles-molnlycke-healthcare"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20141210_05",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20141210_05/documents/3",
+   "ref": "Vk_20110204_03",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20110204_03/documents/0",
    "copy": {
-    "manufacturer": "Oculentis GmbH",
-    "device": "Lentis<Model>All models starting with L-, LS-, LU-",
-    "date": "2014-12-15"
+    "manufacturer": "aap Biomaterials GmbH & Co. KG",
+    "device": "Ostim 35",
+    "date": "2011-02-07"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20211008_28",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20211008_28/documents/3",
+   "ref": "Vk_20180416_05",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20180416_05/documents/1",
    "copy": {
-    "manufacturer": "Integra LifeSciences Corporation",
-    "device": "AccuDrain, Hermetic, Limitorr, Monitorr",
-    "date": "2021-10-11"
+    "manufacturer": "Covidien LLC",
+    "device": "EEA Hemorrhoid and Prolapse Stapler Set with DST",
+    "date": "2018-04-17"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20140506_01",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20140506_01/documents/3",
+   "ref": "Vk_20140107_08",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20140107_08/documents/2",
    "copy": {
-    "manufacturer": "Ethicon Inc.",
-    "device": "GYNECARE X-Tract Tissue Morcellator; MORCELLEX Sigma Generator; GYNECARE MORCELLEX Tissue Morcellator",
-    "date": "2014-05-12"
+    "manufacturer": "Siemens Healthcare Diagnostics Inc.",
+    "device": "RAPIDPoint 500 Lactate Measurement Cartridges",
+    "date": "2014-01-13"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20051013_01",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20051013_01/documents/0",
+   "ref": "Vk_20250219_02",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250219_02/documents/0",
    "copy": {
-    "manufacturer": "HeartSine Technologies",
-    "device": "HeartSine samaritan",
-    "date": "2005-10-25"
+    "manufacturer": "US Endodontics, LLC",
+    "device": "Edge Endodontic Rotary Files",
+    "date": "2025-02-25"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20191115_26",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20191115_26/documents/2",
+   "ref": "Vk_20150708_17",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20150708_17/documents/6",
    "copy": {
-    "manufacturer": "Olympus Medical Systems Corp.",
-    "device": "OLYMPUS DUODENOVIDEOSCOPES & DUODENOFIBERSCOPES",
-    "date": "2019-11-19"
+    "manufacturer": "Roche Diagnostics GmbH",
+    "device": "Reflotron Uric Acid",
+    "date": "2016-01-04"
    },
    "status": "pass",
    "detail": "FSN document link answers"
@@ -321,8 +353,8 @@
  ],
  "data_versions": {
   "canada_devices.json": "2026-12-25 11:37 UTC",
-  "mhra_fsn.json": "2026-12-23 11:16 UTC",
-  "ansm.json": "2026-12-30 11:57 UTC",
-  "swissmedic.json": "2026-12-30 11:58 UTC"
+  "mhra_fsn.json": "2026-12-31 12:07 UTC",
+  "ansm.json": "2026-12-31 12:07 UTC",
+  "swissmedic.json": "2026-12-31 12:07 UTC"
  }
 }

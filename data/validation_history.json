@@ -270,5 +270,15 @@
   "samples": 20,
   "failed": 0,
   "failures": []
+ },
+ {
+  "run_at": "2026-12-31 12:07 UTC",
+  "commit": "004f24e6b92e",
+  "checks": 13,
+  "samples": 20,
+  "failed": 1,
+  "failures": [
+   "MHRA FSN notices: date plausibility"
+  ]
  }
 ]
