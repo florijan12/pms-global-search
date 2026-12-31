@@ -322,6 +322,13 @@ details.more dd{margin:0;overflow-wrap:anywhere}
 }
 
 /* ---------- reviews workspace ---------- */
+.rv-handoff{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;overflow-wrap:anywhere}
+.rv-handoff h2{font-size:17px;margin:0 0 4px}
+.rv-handoff p{margin:0;color:var(--mute)}
+.rv-handoff .btn,#addreview{min-height:44px}
+.rv-handoff .btn{text-decoration:none}
+#rv-root .tablewrap{max-width:100%;overflow-x:auto}
+@media(max-width:760px){#rv-dialog .formgrid{grid-template-columns:minmax(0,1fr)}#rv-dialog .dlg-foot{flex-wrap:wrap}}
 .split{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%)}
 @media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 #rv-queue .row{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:10px 12px;min-height:0;font-weight:400}

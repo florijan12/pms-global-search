@@ -52,12 +52,12 @@ def main():
     else:
         with open(app_path, encoding="utf-8") as f:
             app = f.read()
-        for el in ("searchParams()", "function loadAll", "renderSourceTable", "window.PMSApp", "printResults"):
+        for el in ("searchParams()", "function loadAll", "renderSourceTable", "window.PMSApp", "printResults", "searchSummary()"):
             check(el in app, f"app.js contains {el}", f"app.js missing {el}")
     for fname, needles in (("review-core.js", ("function readiness", "function runStrategy", "function freeze", "function compare")),
                            ("review-store.js", ("function makeZip", "indexedDB")),
                            ("review-export.js", ("function xlsx", "function docx")),
-                           ("review-ui.js", ("window.PMSReview", "function tabScreening", "function exportPackage"))):
+                           ("review-ui.js", ("window.PMSReview", "function tabScreening", "function exportPackage", "function searchHandoff", 'data-act="capture-search"', "function submitAddSearch"))):
         p = os.path.join(HERE, fname)
         if not os.path.exists(p):
             FAILS.append(f"{fname} missing"); print("FAIL:", fname, "missing"); continue

@@ -116,6 +116,26 @@ function capture(review, items, runId){
 }
 
 /* ---------------- runs ---------------- */
+async function captureSearch(review, ctx){
+ if (review.frozen) throw new Error("This revision is frozen.");
+ const entries = Object.entries(ctx.src || {});
+ if (!ctx.searched || !ctx.q || !entries.length) throw new Error("Run a search first.");
+ if (entries.some(([,s]) => s.loading || s.loadingAll)) throw new Error("Search still in progress.");
+ const prior = review.runs.find(r => ctx.captureId && r.captureId === ctx.captureId);
+ if (prior) return {...prior, captured:0, alreadySaved:true};
+ const runId = uid("run");
+ const sources = entries.map(([src]) => src);
+ const strategy = {id:uid("st"),label:ctx.q,purpose:"Captured from Search",terms:ctx.q,scope:ctx.scope,from:ctx.from,to:ctx.to,sources,active:true,exactWindow:true};
+ const perSource = entries.map(([src,s]) => ({src,status:sourceStatus(s),total:s.error ? null : s.total ?? null,retrieved:s.got || 0,excluded:s.excluded || 0,error:s.error || "",queryUrl:s.url || "",note:s.note || ""}));
+ const cap = capture(review,ctx.items,runId);
+ const run = {id:runId,captureId:ctx.captureId,at:ctx.startedAt || now(),capturedAt:now(),by:review.reviewer,strategyId:strategy.id,strategy:clone(strategy),q:ctx.q,scope:ctx.scope,from:ctx.from,to:ctx.to,sources,perSource,retrieved:ctx.items.length,captured:cap.added,updated:cap.updated,unchanged:cap.unchanged,newKeys:cap.changedKeys,build:ctx.build || "",validation:ctx.validation || null,limitations:limitations(ctx)};
+ review.strategies.push(strategy);
+ review.runs.push(run);
+ log(review,review.reviewer,"capture",`Saved search “${ctx.q}” — ${cap.added} new, ${cap.updated} updated`);
+ review.status = deriveStatus(review);
+ await saveReview(review);
+ return run;
+}
 function sourceStatus(st){
  if (!st) return "not_run";
  if (st.error) return "failed";
@@ -127,12 +147,13 @@ async function runStrategy(review, strategy, by){
  if (!window.PMSApp || !window.PMSApp.runSearch) throw new Error("Search is not available on this page.");
  const stamp = now(), runId = uid("run");
  const snapshot = clone(strategy);
- const res = await window.PMSApp.runSearch({q:strategy.terms, scope:strategy.scope || "any", from:strategy.from || review.periodFrom, to:strategy.to || review.periodTo, sources:strategy.sources});
+ const from = strategy.exactWindow ? strategy.from : strategy.from || review.periodFrom, to = strategy.exactWindow ? strategy.to : strategy.to || review.periodTo;
+ const res = await window.PMSApp.runSearch({q:strategy.terms, scope:strategy.scope || "any", from, to, sources:strategy.sources});
  const perSource = Object.keys(res.src || {}).map(s => ({src:s, status:sourceStatus(res.src[s]), total:res.src[s].total || 0, retrieved:res.src[s].got || 0,
   excluded:res.src[s].excluded || 0, error:res.src[s].error || "", queryUrl:res.src[s].url || "", note:res.src[s].note || ""}));
  const cap = capture(review, res.items || [], runId);
  const run = {id:runId, at:stamp, by:by || review.reviewer || "", strategyId:strategy.id, strategy:snapshot, q:strategy.terms, scope:strategy.scope || "any",
-  from:strategy.from || review.periodFrom, to:strategy.to || review.periodTo, sources:(strategy.sources || []).slice(), perSource,
+  from, to, sources:(strategy.sources || []).slice(), perSource,
   retrieved:(res.items || []).length, captured:cap.added, updated:cap.updated, unchanged:cap.unchanged, newKeys:cap.changedKeys,
   build:res.build || "", validation:res.validation || null, limitations:limitations(res)};
  review.runs.push(run);
@@ -272,7 +293,7 @@ function readiness(review){
  const out = [], recs = Object.values(review.records), ds = review.decisions;
  const add = (id, label, ok, detail, tab) => out.push({id, label, ok:!!ok, detail:detail || "", tab:tab || "overview"});
  const p = review.profile || {};
- add("scope", "Device and period identified", (review.name && p.name && review.periodFrom && review.periodTo && review.reviewer), review.reviewer ? "" : "Add a reviewer", "scope");
+ add("scope", "Device and period identified", (review.name && p.name && review.periodFrom && review.periodTo && review.reviewer), !review.reviewer ? "Add a reviewer" : !review.periodFrom || !review.periodTo ? "Set both reporting dates under Edit details. The original search dates are kept separately." : "", "scope");
  add("strategy", "Search strategy documented and run", review.strategies.length > 0 && review.runs.length > 0, review.runs.length ? "" : "Run at least one saved search", "scope");
  const latest = {};
  review.runs.forEach(run => { (run.perSource || []).forEach(ps => { latest[run.strategyId + "|" + ps.src] = ps; }); });
@@ -400,7 +421,7 @@ function validateSnapshot(obj){
  return issues;
 }
 window.PMSReviewCore = {MANUAL_PLAN, EXCL_CODES, STATUS_LABEL, blankProfile, blankDecision, listProfiles, saveProfile, deleteProfile, listReviews, getReview, saveReview, deleteReview,
- createReview, createNextReview, runStrategy, capture, setDecision, decideAndAdvance, bulkDecide, protectBulk, linkedDependents, undoLast, link, unlink, candidatePairs,
+ createReview, createNextReview, runStrategy, captureSearch, capture, setDecision, decideAndAdvance, bulkDecide, protectBulk, linkedDependents, undoLast, link, unlink, candidatePairs,
  addManualFile, getManualFile, manualOutcomeOk, readiness, deriveStatus, stats, compare, severities, freeze, revise, getSnapshot, exportSnapshot, importSnapshot, validateSnapshot,
  recKey, norm, sim, lines, uid, now, hash, clone, log, diffFields, includedRecords, periodDays};
 })();

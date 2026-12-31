@@ -442,6 +442,8 @@ async function search(){
  state.items = []; state.src = {}; state.hide = new Set(); state.searched = true; state.all = null;
  const gob = document.querySelector(".go"); gob.disabled = true; gob.textContent = "Searching…";
  const run = ++state.run;
+ state.startedAt = new Date().toISOString();
+ state.captureId = crypto.randomUUID();
  $("hero").classList.add("is-compact");
  $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("tabs").hidden = false; $("coverage").hidden = false;
  setTab(state.tab || "results");
@@ -470,6 +472,7 @@ async function load(s, page, run, quiet){
   st.excluded = (st.excluded||0) + before - res.items.length;
  }
  res.items.forEach(x => { x.dateFlag = !!x.date && !plausible(x.date); });
+ state.captureId = crypto.randomUUID();
  st.loading = false; st.error = res.error || ""; st.note = res.note || ""; st.url = res.query_url || "";
  st.page = page; st.got = (st.got||0) + (res.items||[]).length;
  // Sources that filter or rank server-side (GOV.UK relevance search) cannot report a true
@@ -505,6 +508,9 @@ async function stats(run){
 /* ---------------- coverage ---------------- */
 function loadedSources(){ return Object.keys(state.src); }
 function renderCoverage(){
+ const summary = window.PMSApp?.searchSummary();
+ $("addreview").disabled = !summary?.available || summary.busy;
+ document.dispatchEvent(new Event("pms:search-progress"));
  const el = $("coverage");
  if (!state.searched){ el.hidden = true; return; }
  el.hidden = false;
@@ -976,8 +982,11 @@ window.PMSApp = {
   await search();
   return PMSApp.current();
  },
+ searchSummary(){
+  return {q:state.q, count:state.items.length, available:state.searched && !!Object.keys(state.src).length, busy:Object.values(state.src).some(s => s.loading || s.loadingAll)};
+ },
  current(){
-  return {q:state.q, scope:state.scope, from:state.from, to:state.to, searched:state.searched,
+  return {q:state.q, scope:state.scope, from:state.from, to:state.to, searched:state.searched, captureId:state.captureId, startedAt:state.startedAt,
    items: JSON.parse(JSON.stringify(state.items || [])),
    src: JSON.parse(JSON.stringify(state.src || {})),
    all: state.all ? JSON.parse(JSON.stringify(state.all)) : null,

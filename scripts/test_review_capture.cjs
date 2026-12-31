@@ -1,0 +1,24 @@
+const assert = require('node:assert/strict');
+global.window = global;
+const saved = new Map();
+global.PMSReviewStore = {get: async (k,d) => saved.get(k) ?? d, set: async(k,v) => saved.set(k, structuredClone(v))};
+require('../review-core.js');
+(async () => {
+ const C = PMSReviewCore;
+ const review = await C.createReview({name:'Fixture',reviewer:'QA',periodFrom:'2025-01-01',periodTo:'2025-12-31'}, C.blankProfile());
+ global.PMSApp = {runSearch: () => assert.fail('Capture must not query the sources again')};
+ const ctx = {q:'Fixture',scope:'device',from:'',to:'',searched:true,captureId:'fixture-run',startedAt:'2026-01-02T13:00:00Z',items:[{src:'canada',id:'ID-1',title:'Fixture'}],src:{canada:{got:1,total:3},ansm:{error:'Unavailable',got:0,total:0},mhra:{got:0,total:0}}};
+ assert.equal(typeof C.captureSearch,'function','a completed search must be capturable directly');
+ await assert.rejects(C.captureSearch(review,{...ctx,src:{canada:{loading:true}}}), /progress/);
+ assert.equal(review.runs.length,0);
+ const run = await C.captureSearch(review,ctx);
+ assert.equal(run.from,'','all-time search must not acquire a review date filter');
+ assert.equal(run.captured,1);
+ assert.deepEqual(run.perSource.map(p=>[p.status,p.total]),[['partial',3],['failed',null],['complete',0]]);
+ assert.equal((await C.getReview(review.id)).records['canada|ID-1'].title,'Fixture');
+ assert.equal((await C.captureSearch(review,ctx)).captured,0);
+ assert.equal(review.runs.length,1,'same completed search saved twice should not duplicate runs');
+ assert.equal(review.strategies.length,1);
+ await assert.rejects(C.captureSearch({...review,frozen:{}},ctx),/frozen/i);
+ console.log('Review capture regression passed');
+})().catch(e => { console.error(e); process.exitCode=1; });

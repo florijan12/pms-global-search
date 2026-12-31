@@ -8,7 +8,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 const shiftDays = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
 const SRCNAME = {fda_event:"FDA MAUDE",fda_recall:"FDA recalls",fda_enf:"FDA enforcement",mhra:"MHRA alerts",mhra_fsn:"MHRA FSN notices",canada:"Health Canada",ansm:"ANSM (France)",swissmedic:"Swissmedic",eudamed:"EUDAMED",bfarm:"BfArM (Germany)"};
 const STATUS_CLASS = {draft:"copy", in_progress:"c2", ready:"ok", frozen:"live"};
-const TABS = [["overview","Overview"],["scope","Scope & sources"],["screening","Screening"],["compare","Compare"],["report","Report"]];
+const TABS = [["overview","Overview"],["scope","Scope & sources"],["screening","Screen records"],["compare","Compare periods"],["report","Finish & export"]];
 let cur = null, curId = "", tab = "overview", msg = "", msgErr = false, busy = false;
 let scr = {status:"pending", src:"", q:"", key:null};
 const bulSel = new Set();
@@ -85,19 +85,21 @@ async function renderLibrary(err){
   <td class="nowrap"><button class="btn btn-sm" data-act="new-review" data-profile="${p.id}">New review</button> <button class="btn btn-sm" data-act="edit-profile-lib" data-id="${p.id}">Edit</button> <button class="btn btn-sm" data-act="delete-profile" data-id="${p.id}" data-name="${esc(p.name)}">Delete</button></td></tr>`).join("");
  root().innerHTML = `
  <div class="page-head"><div><p class="eyebrow">Post-market surveillance</p><h1>Reviews</h1>
-  <p>Turn a search into a documented review: evidence, decisions, comparison and a frozen revision you can export. Reviews are stored in this browser (${esc(S.backend())}).</p></div>
+  <p>Save search results, screen records, then finish and export your review. Reviews are stored in this browser (${esc(S.backend())}).</p></div>
   <div class="push rowtools" style="margin:0"><button class="btn btn-primary" data-act="new-review">New review</button><button class="btn" data-act="new-profile">New profile</button><button class="btn" data-act="import-snapshot">Import snapshot…</button></div></div>
+ <div class="card card-pad rv-handoff" id="rv-search-handoff"></div>
  ${msgBar()}
  ${hasLegacy ? `<div class="callout info"><span class="ic">i</span><p>Saved report details from the previous version were found in this browser. <button class="btn btn-sm" data-act="new-review" data-legacy="1">Start a review with them</button></p></div>` : ""}
  <div class="card" style="margin-bottom:14px"><div class="tablewrap" style="border:0;box-shadow:none"><table>
   <caption style="padding:12px 14px"><b style="color:var(--ink);font-size:14px">Review library</b> · ${list.length} review${list.length === 1 ? "" : "s"}</caption>
   <thead><tr><th>Review</th><th>Status</th><th>Period</th><th>Reviewer</th><th>Screening</th><th>Updated</th><th></th></tr></thead>
-  <tbody>${rows || `<tr><td colspan="7"><div class="empty" style="padding:28px 10px"><h3>No reviews yet</h3><p>Start one from a saved search, or from a device profile to reuse the same scope every period.</p><p style="margin-top:10px"><button class="btn btn-primary" data-act="new-review">New review</button></p></div></td></tr>`}</tbody></table></div></div>
+  <tbody>${rows || `<tr><td colspan="7"><div class="empty" style="padding:28px 10px"><h3>No reviews yet</h3><p>Use the current search above to start with records, or create a blank review from a device profile.</p><p style="margin-top:10px"><button class="btn btn-primary" data-act="new-review">New review</button></p></div></td></tr>`}</tbody></table></div></div>
  <div class="card" style="margin-bottom:14px"><div class="tablewrap" style="border:0;box-shadow:none"><table>
   <caption style="padding:12px 14px"><b style="color:var(--ink);font-size:14px">Device profiles</b> · reusable across periods</caption>
   <thead><tr><th>Profile</th><th>Brands / models</th><th>Version</th><th></th></tr></thead>
   <tbody>${profRows || `<tr><td colspan="4" class="small muted" style="padding:16px">No profiles yet. A profile records the device names, models, manufacturer and intended purpose so a new period starts from the same scope.</td></tr>`}</tbody></table></div></div>
  <p class="small muted">Storage: ${esc(S.backend())}. Reviews stay on this computer; clearing browser data erases them unless you exported a snapshot.</p>`;
+ searchHandoff();
 }
 function profileFields(p){
  p = p || C.blankProfile();
@@ -162,10 +164,10 @@ function renderReview(){
 /* ---------------- overview ---------------- */
 function tabOverview(){
  const checks = C.readiness(cur), open = checks.filter(c => !c.ok), runs = cur.runs.slice(-5).reverse(), hist = cur.history.slice(-8).reverse();
- const next = open[0], lastRun = cur.runs[cur.runs.length - 1];
+ const next = open.find(c => c.id === "screening" && C.stats(cur).pending > 0) || open[0], lastRun = cur.runs[cur.runs.length - 1];
  return statTiles(cur) +
  `<div class="grid grid-2" style="margin-top:4px">
-   <div class="card card-pad"><div class="card-head"><h2>What needs attention</h2>${next ? `<button class="btn btn-sm btn-primary" data-act="goto-check" data-tab="${next.tab}">${esc(next.label)} →</button>` : '<span class="badge ok">All checks passed</span>'}</div>
+   <div class="card card-pad"><div class="card-head"><h2>What needs attention</h2>${next ? `<button class="btn btn-sm btn-primary" data-act="goto-check" data-tab="${next.tab}">${next.id === "screening" ? "Continue screening" : `Open ${esc(TABS.find(t => t[0] === next.tab)?.[1] || "review")}`} →</button>` : '<span class="badge ok">All checks passed</span>'}</div>
     ${open.length ? `<ul class="small" style="margin:0;color:var(--ink-2)">${open.map(c => `<li><b>${esc(c.label)}</b> — ${esc(c.detail || "")}</li>`).join("")}</ul>` : `<p class="small muted">Screening, coverage and conclusions are complete. Freeze the revision to lock it, then export the evidence package from Report.</p>`}
    </div>
    <div class="card card-pad"><div class="card-head"><h2>Last capture</h2>${lastRun ? `<span class="small muted">${esc(lastRun.at.replace("T", " ").slice(0, 16))} UTC</span>` : ""}</div>
@@ -181,13 +183,14 @@ function tabOverview(){
 }
 
 /* ---------------- scope & sources ---------------- */
+const strategyDate = (s, key, fallback) => s.exactWindow ? s[key] : s[key] || fallback;
 function strategyCard(s){
  const runs = cur.runs.filter(r => r.strategyId === s.id), last = runs[runs.length - 1];
  const chips = (s.sources || []).map(src => `<span class="badge copy">${esc(SRCNAME[src] || src)}</span>`).join(" ");
  return `<div class="card card-pad" style="margin-bottom:10px">
   <div class="card-head"><div><h2 style="font-size:15px">${esc(s.label || s.terms)}</h2>${s.purpose ? `<span class="small muted">${esc(s.purpose)}</span>` : ""}</div>
    <div class="nowrap">${cur.frozen ? "" : `<button class="btn btn-sm" data-act="run-strategy" data-id="${s.id}" ${busy ? "disabled" : ""}>${busy ? "Running…" : "Run"}</button> <button class="btn btn-sm" data-act="edit-strategy" data-id="${s.id}">Edit</button> <button class="btn btn-sm" data-act="delete-strategy" data-id="${s.id}">Remove</button>`}</div></div>
-  <p class="small" style="margin:4px 0">Search: <code>${esc(s.terms)}</code> · in <b>${esc(s.scope || "any")}</b> · ${esc(s.from || cur.periodFrom)} → ${esc(s.to || cur.periodTo)}</p>
+  <p class="small" style="margin:4px 0">Search: <code>${esc(s.terms)}</code> · in <b>${esc(s.scope || "any")}</b> · ${esc((s.exactWindow ? s.from : s.from || cur.periodFrom) || "Any start date")} → ${esc((s.exactWindow ? s.to : s.to || cur.periodTo) || "Any end date")}</p>
   <div class="flex" style="gap:6px">${chips || '<span class="small muted">No sources selected</span>'}</div>
   ${last ? `<p class="small muted" style="margin:8px 0 0">Last run ${esc(last.at.replace("T", " ").slice(0, 16))} UTC · ${fmt(last.retrieved)} retrieved · ${fmt(last.captured)} new · ${fmt(last.updated)} updated${last.perSource.some(p => p.status !== "complete") ? ` · <span class="warnc">${esc(last.perSource.filter(p => p.status !== "complete").map(p => (SRCNAME[p.src] || p.src) + " " + p.status).join(", "))}</span>` : ""}</p>` : `<p class="small muted" style="margin:8px 0 0">Not run yet.</p>`}
  </div>`;
@@ -401,7 +404,7 @@ async function submitDecision(advance){
   if (v.decision === "duplicate" && v.duplicateOf) C.link(cur, v.duplicateOf, v.key, "duplicate", cur.reviewer, v.reason);
   await save();
   scr.draft = null; msg = ""; msgErr = false;
-  if (advance){ scr.key = next && next !== v.key ? next : nextPendingAfter(v.key); if (!scr.key){ scr.status = "pending"; setMsg("All records screened. Check Compare, then Report."); } }
+  if (advance){ scr.key = next && next !== v.key ? next : nextPendingAfter(v.key); if (!scr.key){ scr.status = "pending"; setMsg("All records screened. Open Finish & export to see what is left before export."); } }
   renderReview();
  } catch(e){ fail(e); }
 }
@@ -505,7 +508,7 @@ function reportHtml(review){
 
  let strat = "<p>No strategy recorded.</p>";
  if ((review.strategies || []).length){
-  const rows = review.strategies.map(s => `<tr><td>${E(s.label || "")}</td><td>${E(s.purpose || "")}</td><td><code>${E(s.terms)}</code></td><td>${E(s.scope || "any")}</td><td>${E(s.from || review.periodFrom)} → ${E(s.to || review.periodTo)}</td><td>${E((s.sources || []).map(x => SRCNAME[x] || x).join(", "))}</td></tr>`).join("");
+  const rows = review.strategies.map(s => `<tr><td>${E(s.label || "")}</td><td>${E(s.purpose || "")}</td><td><code>${E(s.terms)}</code></td><td>${E(s.scope || "any")}</td><td>${E(strategyDate(s,"from",review.periodFrom))} → ${E(strategyDate(s,"to",review.periodTo))}</td><td>${E((s.sources || []).map(x => SRCNAME[x] || x).join(", "))}</td></tr>`).join("");
   strat = `<table><thead><tr><th>Strategy</th><th>Purpose</th><th>Terms</th><th>Field</th><th>Window</th><th>Sources</th></tr></thead><tbody>${rows}</tbody></table>`;
  }
  parts.push("<h4>2. Search strategy and methods</h4>" + strat);
@@ -588,7 +591,7 @@ function reportBlocks(review){
  b.push({type:"h2", text:"1. Device and scope"});
  b.push({type:"table", rows:[["Field", "Value"], ["Profile", p.name || "—"], ["Manufacturer", p.manufacturer || "—"], ["Family", p.family || "—"], ["Risk class", p.riskClass || "—"], ["Basic UDI-DI", p.basicUdi || "—"], ["Intended purpose", p.purpose || "—"], ["Brands", C.lines(p.brands).join(", ") || "—"], ["Models", p.models || "—"], ["Comparators", p.comparators || "—"], ["Inclusion", review.inclusion || "—"], ["Exclusion", review.exclusion || "—"], ["Date basis", review.dateBasis]]});
  b.push({type:"h2", text:"2. Search strategy"});
- if ((review.strategies || []).length) b.push({type:"table", rows:[["Strategy", "Terms", "Field", "Window", "Sources"]].concat(review.strategies.map(s => [s.label || "", s.terms, s.scope || "any", `${s.from || review.periodFrom} → ${s.to || review.periodTo}`, (s.sources || []).map(x => SRCNAME[x] || x).join(", ")]))});
+ if ((review.strategies || []).length) b.push({type:"table", rows:[["Strategy", "Terms", "Field", "Window", "Sources"]].concat(review.strategies.map(s => [s.label || "", s.terms, s.scope || "any", `${strategyDate(s,"from",review.periodFrom)} → ${strategyDate(s,"to",review.periodTo)}`, (s.sources || []).map(x => SRCNAME[x] || x).join(", ")]))});
  else b.push({type:"p", text:"No strategy recorded."});
  b.push({type:"h2", text:"3. Retrieval coverage"});
  if (runs.length) b.push({type:"table", rows:[["Run (UTC)", "Query", "Retrieved", "New", "Updated", "Source status"]].concat(runs.map(r => [(r.at || "").replace("T", " ").slice(0, 16), r.q, String(r.retrieved), String(r.captured), String(r.updated), (r.perSource || []).map(x => `${SRCNAME[x.src] || x.src}: ${x.status}${x.status === "partial" ? ` ${x.retrieved}/${x.total}` : ""}`).join("; ")]))});
@@ -621,7 +624,7 @@ function reportSheets(review){
  recs.forEach(x => { const d = ds[x.key] || {}; recRows.push([x.key, SRCNAME[x.src] || x.src, x.date, x.kind, x.severity, x.title, x.firm, x.product, x.code, x.id, x.url, d.decision || "pending", d.relevance || "", d.reasonCode || "", d.reason || "", d.flag ? "yes" : "", d.owner || "", d.due || "", d.flagDisposition || "", d.duplicateOf || "", d.riskRef || "", d.by || "", d.at || "", x.needsReassess ? "yes" : ""]); });
  const runRows = [["Run (UTC)", "Strategy", "Query", "Field", "From", "To", "By", "Retrieved", "New", "Updated", "Source status", "Limitations"]];
  (review.runs || []).forEach(r => runRows.push([r.at, (r.strategy && r.strategy.label) || "", r.q, r.scope, r.from, r.to, r.by, r.retrieved, r.captured, r.updated, (r.perSource || []).map(x => `${SRCNAME[x.src] || x.src}: ${x.status}${x.status !== "complete" ? ` ${x.retrieved}/${x.total}` : ""}`).join("; "), (r.limitations || []).join("; ")]));
- const stratRows = [["Strategy", "Purpose", "Terms", "Field", "From", "To", "Sources", "Active"]].concat((review.strategies || []).map(s => [s.label || "", s.purpose || "", s.terms, s.scope || "any", s.from || review.periodFrom, s.to || review.periodTo, (s.sources || []).join(", "), s.active === false ? "no" : "yes"]));
+ const stratRows = [["Strategy", "Purpose", "Terms", "Field", "From", "To", "Sources", "Active"]].concat((review.strategies || []).map(s => [s.label || "", s.purpose || "", s.terms, s.scope || "any", strategyDate(s,"from",review.periodFrom), strategyDate(s,"to",review.periodTo), (s.sources || []).join(", "), s.active === false ? "no" : "yes"]));
  const manRows = [["Source", "Searched on", "By", "Terms", "Period from", "Period to", "URL", "Hits", "Relevant", "Outcome", "Reason", "Note", "Attachment"]].concat((review.manual || []).map(m => [m.source, m.searchedAt, m.by || "", m.terms, m.from || "", m.to || "", m.url || "", m.hits || "", m.relevant || "", m.outcome, m.reason || "", m.note || "", m.file ? m.file.name : ""]));
  let cmpRows = [["Authority", "Event type", "Previous", "Current", "Change"]];
  if (review.baseline && review.baseline.reviewId && baseDoc){ const c = C.compare(baseDoc, review); if (c.aligned) c.rows.forEach(r => { const [src, kind] = r.key.split("|"); cmpRows.push([SRCNAME[src] || src, kind, r.prev, r.cur, r.cur - r.prev]); }); else cmpRows.push(["Not comparable", c.mismatch, "", "", ""]); }
@@ -749,6 +752,7 @@ document.addEventListener("click", async e => {
  if (act === "sel") return; // checkbox handled on change
  try {
   switch(act){
+   case "capture-search": await addCurrentSearch(); break;
    case "tab": goTab(el.dataset.tab); break;
    case "open-review": go(`#/reviews/${el.dataset.id}/overview`); break;
    case "delete-review": if (confirm(`Delete "${el.dataset.name}" from this browser? Frozen snapshots and attachments of this review are removed. Export a snapshot first if you need it.`)){ await C.deleteReview(el.dataset.id); await renderLibrary("Review deleted."); } break;
@@ -853,7 +857,7 @@ document.addEventListener("submit", async e => {
     const srcs = [...f.querySelectorAll('input[name="src"]:checked')].map(i => i.value);
     if (!srcs.length) throw new Error("Choose at least one source.");
     if (!fv("terms")) throw new Error("Enter the search terms.");
-    const s = {id, label:fv("label") || fv("terms"), purpose:fv("purpose"), terms:fv("terms"), scope:fv("scope"), from:fv("from"), to:fv("to"), sources:srcs, active:true};
+    const s = {id, exactWindow:true, label:fv("label") || fv("terms"), purpose:fv("purpose"), terms:fv("terms"), scope:fv("scope"), from:fv("from"), to:fv("to"), sources:srcs, active:true};
     const i = cur.strategies.findIndex(x => x.id === id); if (i >= 0) cur.strategies[i] = s; else cur.strategies.push(s);
     await save(); closeDialog(); renderReview(); setMsg("Strategy saved. Run it to capture evidence."); break;
    }
@@ -919,56 +923,67 @@ async function doFreeze(){
  if (!cur.reviewer || !cur.reviewer.trim()) return fail(new Error("Add a reviewer before freezing."));
  try { await C.freeze(cur, cur.reviewer); await save(); scr.key = null; renderReview(); setMsg("Revision frozen. Start a new revision to make changes; export the evidence package from Report."); } catch(e){ fail(e); }
 }
-/* ---------------- add current search ---------------- */
+/* ---------------- save current search ---------------- */
+function searchHandoff(){
+ const ctx = window.PMSApp?.searchSummary();
+ const el = q("rv-search-handoff"); if (!el) return;
+ el.innerHTML = ctx?.available
+  ? `<div><h2>Current search: ${esc(ctx.q)}</h2><p>${fmt(ctx.count)} loaded · ${ctx.busy ? "Still searching" : "Save these results to start or continue a review"}</p></div><button class="btn btn-primary" data-act="capture-search" ${ctx.busy ? "disabled" : ""}>Use this search</button>`
+  : `<div><h2>Start with a search</h2><p>Find safety records, then save the results to a review.</p></div><a class="btn btn-primary" href="#/search">Go to Search</a>`;
+}
 async function addCurrentSearch(){
- const ctx = window.PMSApp && window.PMSApp.current ? window.PMSApp.current() : null;
- if (!ctx || !ctx.searched || !ctx.q){ setMsg("Run a search first, then add it to a review.", true); return; }
- msg = ""; msgErr = false;
+ const ctx = window.PMSApp?.current();
+ if (!ctx?.searched || !ctx.q || !Object.keys(ctx.src).length) throw new Error("Run a search first.");
+ if (Object.values(ctx.src).some(s => s.loading || s.loadingAll)) throw new Error("Wait until retrieval finishes.");
  const list = (await C.listReviews()).filter(r => r.status !== "frozen");
- const sources = Object.keys(ctx.src);
- const qq = ctx.q, scope = ctx.scope, from = ctx.from || shiftDays(365), to = ctx.to || today();
- openDialog("add-search", "Add this search to a review", `
-  <p class="small">Search: <code>${esc(qq)}</code> · ${esc(scope)} · ${esc(from)} → ${esc(to)} · ${fmt(ctx.items.length)} loaded from ${sources.length} source${sources.length === 1 ? "" : "s"}.</p>
-  <label class="field"><span class="lbl">Target</span><select name="target" id="rv-add-target"><option value="">— New review —</option>${list.map(r => `<option value="${r.id}">${esc(r.name)} · ${esc(r.code)} · ${esc(r.periodFrom)} → ${esc(r.periodTo)}</option>`).join("")}</select></label>
-  <div class="formgrid" style="margin-top:10px">
-   <label>Review name<input name="name" value="${esc(qq)}" placeholder="Device / review name"></label>
-   <label>Reviewer<input name="reviewer" value="" placeholder="Name, role"></label>
-   <label>Period from<input type="date" name="from" value="${esc(from)}"></label>
-   <label>Period to<input type="date" name="to" value="${esc(to)}"></label>
+ const label = `${ctx.from || "Any start date"} → ${ctx.to || "Any end date"}`;
+ const partial = Object.values(ctx.src).some(s => s.error || s.got < s.total);
+ openDialog("add-search", "Save search to a review", `
+  <p><b>${esc(ctx.q)}</b> · ${fmt(ctx.items.length)} loaded records · ${esc(label)}</p>
+  <p class="small muted">Saves all loaded records, regardless of display filters. It does not run the search again.${partial ? " Incomplete source coverage is recorded with the search." : ""}</p>
+  ${list.length ? `<label class="field"><span class="lbl">Save to</span><select name="target" id="rv-add-target"><option value="">New review</option>${list.map(r => `<option value="${esc(r.id)}">${esc(r.name)} · ${esc(r.code)}</option>`).join("")}</select></label>` : ""}
+  <div class="formgrid" id="rv-new-search-fields">
+   <label>Review name<input name="name" required value="${esc(ctx.q)}"></label>
+   <label>Reviewer<input name="reviewer" required placeholder="Name or role"></label>
   </div>
-  <p class="small muted" style="margin:8px 0 0">The search is stored as a strategy and run again inside the review, so its terms, sources, coverage and failures are recorded. Records already captured are not duplicated.</p>`, "Add and capture", {ctx, qq, scope, from, to, sources});
+  <p class="small muted">Set or adjust the reporting period under Scope &amp; sources. The saved search keeps its original date filters.</p>
+  <p class="small bad" id="rv-capture-error" role="alert" hidden></p>`, "Save & start screening", {ctx});
+ const target = q("rv-add-target");
+ if (target) target.onchange = () => {
+  const fields = q("rv-new-search-fields"); fields.hidden = !!target.value;
+  fields.querySelectorAll("input").forEach(i => i.disabled = !!target.value);
+ };
 }
 async function submitAddSearch(){
- const d = dlgData, ctx = d.ctx;
- const target = fv("target"), name = fv("name").trim() || d.qq, reviewer = fv("reviewer").trim();
+ const {ctx} = dlgData;
+ const target = dlgData.created || fv("target", ""), name = fv("name"), reviewer = fv("reviewer");
  let r;
  if (target){ r = await C.getReview(target); if (!r) throw new Error("Review not found."); }
  else {
-  if (!reviewer) throw new Error("Enter the reviewer name.");
-  const profile = await C.saveProfile(Object.assign(C.blankProfile(), {name, manufacturer:"", models:""}));
-  r = await C.createReview({name, type:"Periodic review", reviewer, periodFrom:fv("from") || d.from, periodTo:fv("to") || d.to, dateBasis:"event",
-   inclusion:`Records naming ${d.qq}`, exclusion:""}, profile);
+  if (!name || !reviewer) throw new Error("Enter a review name and reviewer.");
+  r = await C.createReview({name,reviewer,periodFrom:ctx.from,periodTo:ctx.to,dateBasis:"Source date"}, {...C.blankProfile(),name});
+  // If saving the capture fails, let the reviewer retry into the draft just created.
+  dlgData.created = r.id;
  }
- const s = {id:C.uid("st"), label:d.qq, purpose:"Captured from search", terms:d.qq, scope:d.scope, from:fv("from") || d.from, to:fv("to") || d.to, sources:d.sources, active:true};
- r.strategies.push(s);
- await C.saveReview(r);
- cur = r; curId = r.id;
- await C.runStrategy(r, s, r.reviewer);
- await save();
+ const run = await C.captureSearch(r,ctx);
  closeDialog();
  go(`#/reviews/${r.id}/screening`);
- setMsg("Search captured. Screen the records, starting with the pending queue.");
+ await onRoute();
+ setMsg(run.alreadySaved ? "This search is already saved in the review." : `${fmt(run.captured)} new records saved to this review.${run.limitations.length ? " Check Scope & sources for coverage limits." : ""}`);
 }
-const _submit = document.addEventListener; // marker
-document.addEventListener("submit", async e => { if (e.target.id === "rv-dlg-form" && dlgKind === "add-search"){} }); // handled below via patch
-
-/* ---------------- init ---------------- */
-async function init(){
- const t = q("settingsBtn");
- const b = document.getElementById("addreview");
- if (b) b.addEventListener("click", () => addCurrentSearch().catch(fail));
- // dialog submit for add-search is handled in the main submit handler via dlgKind
- document.addEventListener("submit", async e => { if (e.target.id === "rv-dlg-form" && dlgKind === "add-search"){ e.stopImmediatePropagation(); e.preventDefault(); try { await submitAddSearch(); } catch(err){ fail(err); closeDialog(); } } }, true);
+function init(){
+ q("addreview")?.addEventListener("click", () => addCurrentSearch().catch(e => alert(e.message)));
+ document.addEventListener("pms:search-progress", searchHandoff);
+ document.addEventListener("submit", async e => {
+  if (e.target.id !== "rv-dlg-form" || dlgKind !== "add-search") return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  const submit = e.target.querySelector('[type="submit"]');
+  if (submit.disabled) return;
+  submit.disabled = true;
+  try { await submitAddSearch(); }
+  catch(err){ const note = q("rv-capture-error"); if (note){ note.hidden = false; note.textContent = err.message; } }
+  finally { submit.disabled = false; }
+ },true);
  if (location.hash.startsWith("#/reviews")) onRoute();
 }
 window.PMSReview = {onRoute};

@@ -42,7 +42,7 @@ The page is split into five views, one per task:
 
 | View | What it is for |
 |---|---|
-| **Search** | The search bar, then tabs for **Results**, **Trends** and **Source notes**. Results come first; totals and charts sit on the Trends tab. **Add to review…** captures a search into a review. |
+| **Search** | The search bar, then tabs for **Results**, **Trends** and **Source notes**. Results come first; totals and charts sit on the Trends tab. **Save to review…** captures a search into a review; on the Reviews tab the current search is offered with a one-click **Use this search**, without rerunning it. |
 | **Reviews** | The review workspace (v2.1): device profiles, the review library, and a review split into Overview, Scope & sources, Screening, Compare and Report. Reviews live in this browser (IndexedDB). |
 | **Watchlists** | The RSS feeds, watchlist feeds and the email digest, with copy-address buttons. |
 | **Data sources** | What is searched, how each authority is reached (live API, daily copy, manual link) and how fresh the copy is. |
