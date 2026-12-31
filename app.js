@@ -904,7 +904,7 @@ function setStatusChip(){
  chip.hidden = false;
  chip.className = "status-chip" + (fail ? " warn" : "");
  const d = new Date(String(VAL.run_at||"").replace(" UTC","Z"));
- const when = isNaN(d) ? "" : d.toLocaleDateString(undefined,{day:"numeric",month:"short"});
+ const when = isNaN(d) ? "" : d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
  txt.textContent = fail ? `${fail} validation issue${fail===1?"":"s"}` : `Data reconciled${when ? " · " + when : ""}`;
  chip.title = fail ? "Some reconciliation checks failed — open Validation" : "The daily data copies match their sources. This does not mean every result for a search is loaded.";
 }
