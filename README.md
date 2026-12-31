@@ -42,11 +42,22 @@ The page is split into five views, one per task:
 
 | View | What it is for |
 |---|---|
-| **Search** | The search bar, then tabs for **Results**, **Trends** and **Source notes**. Results come first; totals and charts sit on the Trends tab. |
+| **Search** | The search bar, then tabs for **Results**, **Trends** and **Source notes**. Results come first; totals and charts sit on the Trends tab. **Add to review…** captures a search into a review. |
+| **Reviews** | The review workspace (v2.1): device profiles, the review library, and a review split into Overview, Scope & sources, Screening, Compare and Report. Reviews live in this browser (IndexedDB). |
 | **Watchlists** | The RSS feeds, watchlist feeds and the email digest, with copy-address buttons. |
-| **Review report** | Fills in the report details, previews the printable report and exports the search record. |
 | **Data sources** | What is searched, how each authority is reached (live API, daily copy, manual link) and how fresh the copy is. |
 | **Validation** | The daily reconciliation, sampled record checks and the manual spot check. |
+
+### Reviews (v2.1)
+
+A review records a device scope, a period, the search strategies that were run, every captured record with its decision and reason, manual-source evidence, a comparison with a frozen baseline and the conclusions. Status runs Draft → In progress → Ready for QA → Frozen revision; freezing stores a numbered snapshot with a SHA-256 digest, and later changes start a new revision.
+
+- **Storage:** `review-store.js` (IndexedDB `pms_reviews`, localStorage fallback). One document per review plus an index; snapshots are kept per frozen revision.
+- **Rules:** `review-core.js` — capture and change detection, screening decisions, duplicate links, readiness checks, comparison, freeze/revise, snapshot import/export.
+- **Documents:** `review-export.js` builds a Word `.docx`, an Excel `.xlsx` and the evidence ZIP with no external libraries.
+- **UI:** `review-ui.js`. The public search page is unchanged (`app.js` exposes `window.PMSApp` for running a strategy and reading the current results).
+
+Records are never deduplicated across authorities automatically: a confirmed duplicate keeps its own row and is linked to a primary record, and publication counts and action counts stay separate. Public report counts are shown as counts; the tool does not compute incidence rates from visible rows and units sold. Partial retrievals (for example 100 of 623 MAUDE reports) are recorded as limitations and must be acknowledged before freezing.
 
 Two counts that look alike are kept apart on purpose. **All matching reports** are the totals the authority reports for the query. **Loaded for review** is only what the page has fetched: openFDA pages 100 records at a time, so a search can legitimately show 100 of 623 MAUDE reports. The coverage bar says so, and **Load all** fetches the rest before any death, injury or Class I conclusion is drawn.
 

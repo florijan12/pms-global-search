@@ -41,9 +41,9 @@ def main():
     # 1. page structure (markup + the app script that the page loads)
     with open(os.path.join(HERE, "index.html"), encoding="utf-8") as f:
         html = f.read()
-    for el in ('id="q"', 'id="tbl"', 'id="rows"', 'id="repform"', 'id="printbtn"',
-               'id="viewsel"', 'id="sev"', 'id="nav"', 'id="coverage"', 'id="statuschip"',
-               "styles.css", "app.js"):
+    for el in ('id="q"', 'id="tbl"', 'id="rows"', 'id="printbtn"', 'id="addreview"',
+               'id="viewsel"', 'id="sev"', 'id="nav"', 'id="coverage"', 'id="statuschip"', 'id="view-reviews"',
+               "styles.css", "app.js", "review-store.js", "review-export.js", "review-core.js", "review-ui.js"):
         check(el in html, f"index.html contains {el}", f"index.html missing {el}")
     app_path = os.path.join(HERE, "app.js")
     if not os.path.exists(app_path):
@@ -52,8 +52,19 @@ def main():
     else:
         with open(app_path, encoding="utf-8") as f:
             app = f.read()
-        for el in ("searchParams()", "printReportHTML()", "function loadAll", "renderSourceTable"):
+        for el in ("searchParams()", "function loadAll", "renderSourceTable", "window.PMSApp", "printResults"):
             check(el in app, f"app.js contains {el}", f"app.js missing {el}")
+    for fname, needles in (("review-core.js", ("function readiness", "function runStrategy", "function freeze", "function compare")),
+                           ("review-store.js", ("function makeZip", "indexedDB")),
+                           ("review-export.js", ("function xlsx", "function docx")),
+                           ("review-ui.js", ("window.PMSReview", "function tabScreening", "function exportPackage"))):
+        p = os.path.join(HERE, fname)
+        if not os.path.exists(p):
+            FAILS.append(f"{fname} missing"); print("FAIL:", fname, "missing"); continue
+        with open(p, encoding="utf-8") as f:
+            src = f.read()
+        for el in needles:
+            check(el in src, f"{fname} contains {el}", f"{fname} missing {el}")
 
     # 2. data copies and feeds exist and are fresh
     data_files = [

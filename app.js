@@ -349,15 +349,15 @@ function barList(rows, max, mono){
 }
 
 /* ---------------- chrome: nav, tabs, settings ---------------- */
-const ROUTES = new Set(["search","watchlists","reports","sources","validation"]);
-function currentRoute(){ const h = location.hash.replace(/^#\/?/, "").trim(); return ROUTES.has(h) ? h : "search"; }
+const ROUTES = new Set(["search","watchlists","reviews","sources","validation"]);
+function currentRoute(){ const h = location.hash.replace(/^#\/?/, "").split("/")[0].trim(); return ROUTES.has(h) ? h : (h === "reports" ? "reviews" : "search"); }
 function applyRoute(){
  const r = currentRoute();
  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + r));
  document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.dataset.route === r ? "page" : "false"));
  $("nav").classList.remove("open"); $("navToggle").setAttribute("aria-expanded","false");
- if (r === "reports") renderReport();
  if (r === "sources") renderSourceTable();
+ if (r === "reviews" && window.PMSReview) window.PMSReview.onRoute();
  window.scrollTo({top:0, behavior:"auto"});
 }
 $("navToggle").addEventListener("click", () => { const open = $("nav").classList.toggle("open"); $("navToggle").setAttribute("aria-expanded", open ? "true" : "false"); });
@@ -415,15 +415,12 @@ function renderRecent(){
  if (r.length){ const x = document.createElement("button"); x.type = "button"; x.className = "chipbtn"; x.title = "Clear recent searches"; x.textContent = "×"; x.addEventListener("click", () => { store.set("pms_recent", "[]"); renderRecent(); }); el.appendChild(x); }
 }
 renderRecent();
-["rp-who","rp-dev","rp-class","rp-udi","rp-type","rp-sales","rp-concl","rp-actions"].forEach(id => {
- const el = $(id); if (!el) return;
- el.value = store.get("pms_rp_" + id) || "";
- el.addEventListener("input", () => { store.set("pms_rp_" + id, el.value); renderReport(); });
-});
-document.querySelectorAll("#repform input[data-m]").forEach(c => {
- c.checked = store.get("pms_rp_m_" + c.dataset.m) === "1";
- c.addEventListener("change", () => { store.set("pms_rp_m_" + c.dataset.m, c.checked ? "1" : "0"); renderReport(); });
-});
+function legacyReport(){
+ const o = {};
+ ["rp-who","rp-dev","rp-class","rp-udi","rp-type","rp-sales","rp-concl","rp-actions"].forEach(id => { o[id] = store.get("pms_rp_" + id) || ""; });
+ o.markers = ["BfArM (DE)","EUDAMED","ANVISA (BR)","Literature search"].filter(m => store.get("pms_rp_m_" + m) === "1");
+ return o;
+}
 addEventListener("keydown", e => {
  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
 });
@@ -449,7 +446,7 @@ async function search(){
  $("empty").hidden = true; $("tbl").hidden = false; $("tools").hidden = false; $("tabs").hidden = false; $("coverage").hidden = false;
  setTab(state.tab || "results");
  [...sel].forEach(s => state.src[s] = {loading:true, page:0, got:0});
- renderCoverage(); renderResults(); renderTrends(); renderNotes(); renderReport();
+ renderCoverage(); renderResults(); renderTrends(); renderNotes();
  store.set("pms_last", JSON.stringify({q:state.q,scope:state.scope,from:state.from,to:state.to}));
  addRecent(state.q);
  history.replaceState(null, "", location.pathname + "?" + searchParams().toString() + location.hash);
@@ -480,7 +477,6 @@ async function load(s, page, run, quiet){
  st.total = res.hasMore === false ? st.got : Math.max(res.total || 0, st.got);
  state.items.push(...(res.items||[]));
  if (!quiet){ renderCoverage(); renderResults(); renderMore(); renderNotes(); renderTrends(); }
- if (currentRoute() === "reports") renderReport();
 }
 
 async function loadAll(s){
@@ -496,8 +492,7 @@ async function loadAll(s){
  } finally {
   st.loadingAll = false;
   renderCoverage(); renderResults(); renderMore(); renderNotes(); renderTrends();
-  if (currentRoute() === "reports") renderReport();
- }
+  }
 }
 
 async function stats(run){
@@ -757,11 +752,8 @@ async function copyLink(btn){
  catch(e) { btn.textContent = "Copy the address bar"; }
 }
 $("copylink").addEventListener("click", () => copyLink($("copylink")));
-$("copylink2").addEventListener("click", () => copyLink($("copylink2")));
-$("printbtn").addEventListener("click", () => window.print());
-$("reportprint").addEventListener("click", () => window.print());
+$("printbtn").addEventListener("click", printResults);
 $("csv").addEventListener("click", exportCSV);
-$("reportcsv").addEventListener("click", exportCSV);
 
 function exportCSV(){
  const it = visible(), cols = ["date","src","kind","severity","title","product","firm","code","id","summary","url"];
@@ -782,48 +774,6 @@ function exportCSV(){
  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
  a.download = `pms_${state.q.replace(/[^\w-]+/g,"_").slice(0,40)}_${today()}.csv`;
  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-}
-
-/* ---------------- report ---------------- */
-function printReportHTML(){
- const rows = Object.keys(state.src).map(s => { const st = state.src[s] || {};
-  const name = SRC[s].n + (SRC[s].n.includes("(") ? "" : ` (${SRC[s].r})`);
-  const state_ = st.error ? '<span class="badge c1">source error</span>' : (st.got||0) < (st.total||0) ? '<span class="badge c2">partial</span>' : '<span class="badge">complete</span>';
-  return `<tr><td>${esc(name)}</td><td class="n">${fmt(st.total||0)}</td><td class="n">${fmt(st.got||0)}</td><td class="n">${st.excluded||0}</td><td>${state_}</td></tr>`; }).join("");
- const filters = [$("flt").value.trim() ? `text "${$("flt").value.trim()}"` : "", $("sev").value ? `severity ${$("sev").selectedOptions[0].textContent}` : "", state.hide.size ? `hidden: ${[...state.hide].map(s => SRC[s].n).join(", ")}` : ""].filter(Boolean).join("; ");
- const val = VAL ? `<p>Daily data reconciliation: run ${esc(VAL.run_at)}${VAL.commit ? `, build ${esc(VAL.commit)}` : ""} — <b>${VAL.checks.filter(c => c.status === "pass").length} of ${VAL.checks.length} checks passed</b>, ${VAL.samples.filter(x => x.status === "pass").length} of ${VAL.samples.length} sampled records matched the source.</p>` : "<p>Daily data reconciliation: not available.</p>";
- const vis = visible();
- const salesN = Number(($("rp-sales").value||"").replace(/[^0-9.]/g, "")) || 0;
- const salesLine = salesN > 0 ? ` Reports per million units/population: ${(vis.length/salesN*1e6).toFixed(1)} (${vis.length} of ${fmt(salesN)}).` : "";
- const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
- const nDeath = vis.filter(x => (x.severity||"").toLowerCase() === "death").length;
- const nInj = vis.filter(x => (x.severity||"").toLowerCase() === "injury").length;
- const nC1 = vis.filter(x => /(class|type) i$/i.test(x.severity||"")).length;
- const sev = `Severity summary: ${plural(nDeath,"death","deaths")}, ${plural(nInj,"injury","injuries")} and ${plural(nC1,"Class I / Type I recall","Class I / Type I recalls")} among ${plural(vis.length,"row","rows")} shown.${salesLine}`;
- const det = [["Reviewer", $("rp-who").value], ["Device / model", $("rp-dev").value], ["Risk class", $("rp-class").value], ["Basic UDI-DI", $("rp-udi").value], ["Review type", $("rp-type").value], ["Units sold / population", $("rp-sales").value], ["Conclusions", $("rp-concl").value], ["Actions", $("rp-actions").value]].filter(p => String(p[1]||"").trim());
- const manual = [...document.querySelectorAll("#repform input[data-m]:checked")].map(c => c.dataset.m);
- const partial = Object.keys(state.src).filter(s => (state.src[s].got||0) < (state.src[s].total||0));
- return (det.length ? `<h4>Review report details</h4><table><tr><th>Field</th><th>Value</th></tr>${det.map(([a,b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>` : "") +
-  (rows ? `<h4>Source coverage</h4><table><tr><th>Source</th><th>Total matches</th><th>Loaded</th><th>Excluded by -terms</th><th>Status</th></tr>${rows}</table>` : "") +
-  `<p>${esc(sev)}</p>` +
-  (partial.length ? `<p><b>Partial data:</b> ${esc(partial.map(s => `${SRC[s].n} ${state.src[s].got||0}/${state.src[s].total}`).join("; "))}. Conclusions cover the loaded rows only.</p>` : "") +
-  `<p>Filters: ${esc(filters || "none")}. Link to this search: ${esc(location.origin + location.pathname + "?" + searchParams().toString())}</p>` +
-  (manual.length ? `<p>Other public sources checked manually: ${esc(manual.join(", "))}.</p>` : "") +
-  `<p>Data retrieved ${new Date().toISOString().replace("T"," ").slice(0,16)} UTC. FDA MAUDE, FDA recalls and MHRA alerts are queried live at the time of search; Health Canada, ANSM, Swissmedic and MHRA field safety notices are searched in daily data copies${VAL && VAL.run_at ? ` (last daily refresh ${esc(VAL.run_at)})` : ""}.</p>` + val +
-  "<p>Scope: this report documents the review of public vigilance data (regulator databases and registers, and publicly available information on similar devices) as an input to the manufacturer's post-market surveillance process (EU MDR Article 86 / Annex III 5.1); it is not itself a PSUR.</p>" +
-  "<p>Reports are unverified and do not establish causation; confirm each record on its source page. Not affiliated with any regulator.</p>";
-}
-function renderReport(){
- const has = state.searched && state.q;
- const it = has ? visible() : [];
- const partial = has ? Object.keys(state.src).filter(s => (state.src[s].got||0) < (state.src[s].total||0)) : [];
- $("reportcontext").innerHTML = has
-  ? `<span class="ic">i</span><div><p><b>${esc(state.q)}</b> · ${$("scope").selectedOptions[0].textContent} · ${state.from || state.to ? `${esc(state.from || "start")} → ${esc(state.to || "today")}` : "all dates"} · ${fmt(state.items.length)} records loaded · ${fmt(it.length)} shown in the report.</p>${partial.length ? `<p class="small">Partial load: ${esc(partial.map(s => `${SRC[s].n} ${state.src[s].got||0}/${state.src[s].total}`).join(", "))}. The report states this.</p>` : ""}</div>`
-  : '<span class="ic">i</span><p>No search yet. <a href="#/search">Run a search</a> first — the report prints the coverage and results of that search.</p>';
- const stamp = new Date().toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"});
- const out = `<h3>PMS Global Search — review report</h3><p class="small muted">${esc(state.q || "")} · ${stamp}</p>` + printReportHTML();
- $("reportpreview").innerHTML = out;
- $("printreport").innerHTML = out;
 }
 
 /* ---------------- feeds ---------------- */
@@ -929,7 +879,7 @@ fetch("data/validation.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : nu
  fetch("data/validation_history.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : []).catch(() => []).then(h => {
   $("valhist").innerHTML = h.slice().reverse().slice(0, 60).map(x => `<div class="r"><span class="d">${esc(x.run_at)}</span><span>${x.failed ? `<span class="bad">${x.failed} failed</span> (${esc((x.failures||[]).join("; "))})` : '<span class="ok">all passed</span>'}</span><span class="muted">${x.checks} checks · ${x.samples} records</span></div>`).join("") || '<div class="muted">No history yet.</div>';
  });
- setStatusChip(); renderSourceTable(); renderReport();
+ setStatusChip(); renderSourceTable();
 });
 
 /* ---------------- spot check ---------------- */
@@ -1005,6 +955,38 @@ $("viewdel").addEventListener("click", () => {
  vs.splice(i, 1); store.set("pms_views", JSON.stringify(vs)); renderViews();
 });
 renderViews();
+
+/* ---------------- print current results ---------------- */
+function printResults(){
+ const it = visible().slice(0, 1500);
+ $("printhdr").textContent = `PMS Global Search · search: ${state.q} · ${state.from || state.to ? (state.from || "start") + " to " + (state.to || "today") : "all dates"} · printed ${today()} · ${it.length} results`;
+ $("printreport").innerHTML = `<h3>Search results — ${esc(state.q)}</h3><p>${fmt(it.length)} shown of ${fmt(state.items.length)} loaded${it.length === 1500 ? " (first 1,500 rows)" : ""}. Reports are unverified and do not establish causation; confirm each record on its source page.</p>` +
+  `<table><tr><th>Date</th><th>Authority</th><th>Event</th><th>Device / notice</th><th>Reference</th></tr>${it.map(x => `<tr><td>${esc(x.date || "")}</td><td>${esc(SRC[x.src].n)}</td><td>${esc([x.kind, x.severity].filter(Boolean).join(" · "))}</td><td>${esc(x.title)}${x.firm ? " — " + esc(firmName(x)) : ""}</td><td>${esc(x.id)}</td></tr>`).join("")}</table>`;
+ window.print();
+}
+
+/* ---------------- bridge for the review workspace (review-*.js) ---------------- */
+window.PMSApp = {
+ async runSearch(o){
+  $("q").value = o.q || ""; $("scope").value = o.scope || "any"; $("from").value = o.from || ""; $("to").value = o.to || "";
+  if (Array.isArray(o.sources) && o.sources.length){
+   sel.clear(); o.sources.forEach(s => SRC[s] && sel.add(s));
+   document.querySelectorAll("#srcs input[data-s]").forEach(i => i.checked = sel.has(i.dataset.s)); updateSrcCount();
+  }
+  await search();
+  return PMSApp.current();
+ },
+ current(){
+  return {q:state.q, scope:state.scope, from:state.from, to:state.to, searched:state.searched,
+   items: JSON.parse(JSON.stringify(state.items || [])),
+   src: JSON.parse(JSON.stringify(state.src || {})),
+   all: state.all ? JSON.parse(JSON.stringify(state.all)) : null,
+   build: BUILD ? `${BUILD.commit} (${BUILD.built_at})` : "",
+   validation: VAL ? {run_at:VAL.run_at, checks:VAL.checks.length, failed:VAL.failed} : null};
+ },
+ sources(){ return Object.keys(SRC); },
+ legacyReport
+};
 
 /* ---------------- boot ---------------- */
 const UP = new URLSearchParams(location.search);

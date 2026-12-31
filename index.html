@@ -25,7 +25,7 @@
   <nav class="nav" id="nav" aria-label="Main">
    <a href="#/search" data-route="search">Search</a>
    <a href="#/watchlists" data-route="watchlists">Watchlists</a>
-   <a href="#/reports" data-route="reports">Review report</a>
+   <a href="#/reviews" data-route="reviews">Reviews</a>
    <a href="#/sources" data-route="sources">Data sources</a>
    <a href="#/validation" data-route="validation">Validation</a>
   </nav>
@@ -117,6 +117,7 @@
    <button class="btn btn-sm" id="csv" type="button">Export CSV</button>
    <button class="btn btn-sm" id="printbtn" type="button">Print</button>
    <button class="btn btn-sm" id="copylink" type="button">Copy link</button>
+   <button class="btn btn-sm" id="addreview" type="button">Add to review…</button>
    <span class="count" id="count" role="status" aria-live="polite"></span>
   </div>
   <div id="resnotice"></div>
@@ -210,52 +211,9 @@
  </div>
 </section>
 
-<!-- ---------------------------------------------------------------- reports -->
-<section class="view" id="view-reports" aria-labelledby="h-reports">
- <div class="page-head">
-  <div><p class="eyebrow">Post-market surveillance</p><h1 id="h-reports">Review report</h1>
-  <p>Turn the current search into a dated review record: the query, the sources and their coverage, the records, your conclusions, and the manual checks you ran. Details are saved in this browser.</p></div>
- </div>
- <div class="callout info" id="reportcontext"><span class="ic">i</span><p>No search yet. <a href="#/search">Run a search</a> first — the report prints the coverage and results of that search.</p></div>
- <div class="grid grid-2">
-  <div class="card card-pad">
-   <div class="card-head"><h2>Report details</h2><span class="small muted">Optional · saved locally</span></div>
-   <div class="formgrid" id="repform">
-    <label>Reviewer<input id="rp-who" placeholder="Name, role"></label>
-    <label>Device / model<input id="rp-dev" placeholder="Device, model, manufacturer"></label>
-    <label>Risk class<select id="rp-class"><option value="">(not stated)</option><option>Class I</option><option>Class IIa</option><option>Class IIb</option><option>Class III</option><option>IVD</option><option>Unknown</option></select></label>
-    <label>Basic UDI-DI<input id="rp-udi" placeholder="Basic UDI-DI or reference"></label>
-    <label>Review type<select id="rp-type"><option>Periodic review</option><option>Quarterly</option><option>Annual</option><option>PSUR input</option><option>Event-driven</option></select></label>
-    <label>Units sold / population<input id="rp-sales" placeholder="Manufacturer-internal data"></label>
-    <label class="wide">Conclusions<textarea id="rp-concl" rows="3" placeholder="Benefit-risk commentary, signals identified, comparison with the previous period"></textarea></label>
-    <label class="wide">Actions<textarea id="rp-actions" rows="3" placeholder="Actions taken (CAPA), or justification that none was required"></textarea></label>
-   </div>
-   <div style="margin-top:14px">
-    <div class="lbl small muted" style="font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11.5px;margin-bottom:6px">Other public sources checked manually</div>
-    <div class="checks">
-     <label class="check"><input type="checkbox" data-m="BfArM (DE)">BfArM (DE)</label>
-     <label class="check"><input type="checkbox" data-m="EUDAMED">EUDAMED</label>
-     <label class="check"><input type="checkbox" data-m="ANVISA (BR)">ANVISA</label>
-     <label class="check"><input type="checkbox" data-m="Literature search">Literature</label>
-    </div>
-   </div>
-  </div>
-  <div>
-   <div class="card card-pad noprint">
-    <div class="card-head"><h2>Export</h2></div>
-    <p class="small muted">The report includes the search scope, per-source totals and coverage, the loaded records, your assessment and the latest data reconciliation.</p>
-    <div class="rowtools" style="margin:0">
-     <button class="btn btn-primary" id="reportprint" type="button">Print / save PDF</button>
-     <button class="btn" id="reportcsv" type="button">Export search record (CSV)</button>
-     <button class="btn" id="copylink2" type="button">Copy link to this search</button>
-    </div>
-   </div>
-  </div>
- </div>
- <div class="card card-pad" style="margin-top:14px">
-  <div class="card-head"><h2>Preview</h2><span class="small muted">What Print / save PDF will contain</span></div>
-  <div class="report-preview" id="reportpreview" aria-live="polite" style="box-shadow:none;border:0;padding:0"></div>
- </div>
+<!-- ---------------------------------------------------------------- reviews -->
+<section class="view" id="view-reviews" aria-label="Reviews">
+ <div id="rv-root"></div>
 </section>
 
 <!-- ---------------------------------------------------------------- sources -->
@@ -360,6 +318,10 @@
 </dialog>
 
 <script>window.PMS_RELAY="__RELAY_URL__";</script>
+<script src="review-store.js" defer></script>
+<script src="review-export.js" defer></script>
+<script src="review-core.js" defer></script>
+<script src="review-ui.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
