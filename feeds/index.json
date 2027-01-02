@@ -1,19 +1,19 @@
 {
- "built": "2027-01-01 12:55 UTC",
+ "built": "2027-01-02 11:35 UTC",
  "errors": [],
  "feeds": [
   {
    "slug": "all",
    "title": "PMS Global Search: all new safety notices (30 days)",
    "url": "https://florijan12.github.io/pms-global-search/feeds/all.xml",
-   "items": 303,
+   "items": 267,
    "newest": "2026-12-31"
   },
   {
    "slug": "fda-recalls",
    "title": "PMS Global Search: FDA recalls and enforcement reports",
    "url": "https://florijan12.github.io/pms-global-search/feeds/fda-recalls.xml",
-   "items": 100,
+   "items": 93,
    "newest": "2026-12-16"
   },
   {

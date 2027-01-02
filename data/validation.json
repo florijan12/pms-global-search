@@ -1,6 +1,6 @@
 {
- "run_at": "2027-01-01 12:54 UTC",
- "commit": "8197ebce7e95",
+ "run_at": "2027-01-02 11:34 UTC",
+ "commit": "03c112fd467f",
  "sample_size": 5,
  "failed": 0,
  "checks": [
@@ -66,7 +66,7 @@
    "expected": "no future or implausible dates",
    "actual": "0 implausible",
    "status": "pass",
-   "detail": "records dated after 2027-01-01 or before 1990-01-01"
+   "detail": "records dated after 2027-01-02 or before 1990-01-01"
   },
   {
    "source": "MHRA FSN notices",
@@ -74,7 +74,7 @@
    "expected": "no future or implausible dates",
    "actual": "0 implausible",
    "status": "pass",
-   "detail": "records dated after 2027-01-01 or before 2000-01-01"
+   "detail": "records dated after 2027-01-02 or before 2000-01-01"
   },
   {
    "source": "ANSM (France)",
@@ -82,7 +82,7 @@
    "expected": "no future or implausible dates",
    "actual": "0 implausible",
    "status": "pass",
-   "detail": "records dated after 2027-01-01 or before 2000-01-01"
+   "detail": "records dated after 2027-01-02 or before 2000-01-01"
   },
   {
    "source": "Swissmedic",
@@ -90,7 +90,7 @@
    "expected": "no future or implausible dates",
    "actual": "0 implausible",
    "status": "pass",
-   "detail": "records dated after 2027-01-01 or before 2000-01-01"
+   "detail": "records dated after 2027-01-02 or before 2000-01-01"
   },
   {
    "source": "FDA openFDA",
@@ -112,240 +112,240 @@
  "samples": [
   {
    "source": "Health Canada",
-   "ref": "56251",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/xcela-and-bioflo-picc-2016-11-28",
+   "ref": "56307",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-zimmer-biomet-polyethylene-implants-2017-02-22",
    "copy": {
-    "title": "  Xcela and BioFlo PICC (2016-11-28) ",
-    "recall class": "Type II",
-    "last updated": "2016-12-13"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "75366",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/ultrasound-system-5500-and-5500cv",
-   "copy": {
-    "title": "Ultrasound System 5500 and 5500CV",
-    "recall class": "Type II",
-    "last updated": "2024-04-09"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "58880",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/sonimage-hs1-ultrasound-system-customer-2017-12-02",
-   "copy": {
-    "title": "  SONIMAGE HS1 Ultrasound System Customer (2017-12-02) ",
-    "recall class": "Type III",
-    "last updated": "2018-11-30"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "56444",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/id-diacell-2017-02-06",
-   "copy": {
-    "title": "  ID-Diacell (2017-02-06) ",
-    "recall class": "Type II",
-    "last updated": "2017-03-24"
-   },
-   "status": "pass",
-   "detail": "title, recall class, last-updated date and link match"
-  },
-  {
-   "source": "Health Canada",
-   "ref": "61288",
-   "url": "https://recalls-rappels.canada.ca/en/alert-recall/ventstar-heated-neonate-helix-dual-heated-helix-heated-dual-h-n-plus-infinity-id",
-   "copy": {
-    "title": "  VentStar Heated (Neonate), Helix Dual Heated, Helix Heated, Dual H N Plus & Infinity ID Beathing Circuit Heated (Neonate) (2020-05-12) ",
+    "title": "  Various Zimmer Biomet Polyethylene Implants (2017-02-22) ",
     "recall class": "Type I",
-    "last updated": "2020-05-22"
+    "last updated": "2017-02-23"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "64545",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/respironics-masks",
+   "copy": {
+    "title": "Respironics Masks",
+    "recall class": "Type II",
+    "last updated": "2022-09-23"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "55300",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/ivoclar-vivadent-ag-products-2016-07-01",
+   "copy": {
+    "title": "  IVOCLAR VIVADENT AG products (2016-07-01) ",
+    "recall class": "Type III",
+    "last updated": "2016-07-19"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "51719",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/sysmex-blood-coagulation-analyzer-cs-2000i-cs-2100i-and-cs-5100-2014-07-08",
+   "copy": {
+    "title": "  Sysmex Blood Coagulation Analyzer CS-2000i, CS-2100i and CS-5100 (2014-07-08) ",
+    "recall class": "Type III",
+    "last updated": "2014-08-08"
+   },
+   "status": "pass",
+   "detail": "title, recall class, last-updated date and link match"
+  },
+  {
+   "source": "Health Canada",
+   "ref": "44570",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/abbott-realtime-cmv-2019-03-26",
+   "copy": {
+    "title": "  Abbott RealTime CMV (2019-03-26) ",
+    "recall class": "Type III",
+    "last updated": "2019-04-29"
    },
    "status": "pass",
    "detail": "title, recall class, last-updated date and link match"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "41190900 2026/009/003/601/057",
-   "url": "https://mhra-gov.filecamp.com/s/d/sLEKoV0h12EaQSGA",
+   "ref": "2015/012/015/291/008",
+   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-14-to-18-december-2015",
    "copy": {
-    "manufacturer": "SHIMADZU",
-    "device": "X-ray high voltage generator UD type and ZUD type",
-    "MHRA reference": "41190900 2026/009/003/601/057"
+    "manufacturer": "Ohmeda Medical",
+    "device": "Giraffe Omnibed Carestation",
+    "MHRA reference": "2015/012/015/291/008"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2016/004/001/601/011",
-   "url": "https://www.gov.uk/drug-device-alerts/field-safety-notices-4-april-to-8-april-2016",
+   "ref": "2019/010/031/291/005",
+   "url": "https://mhra-gov.filecamp.com/s/B8uPbE3kpuTbgvso/d",
    "copy": {
-    "manufacturer": "Siemens",
-    "device": "Dimension / Dimension Vista / ADVIA Chemistry Systems",
-    "MHRA reference": "2016/004/001/601/011"
+    "manufacturer": "Fluoron",
+    "device": "F-Octane (syringe), F-Decalin (syringe)",
+    "MHRA reference": "2019/010/031/291/005"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2020/008/031/601/001",
-   "url": "https://mhra-gov.filecamp.com/s/p1Um3yXRy7MQTLvd/d",
+   "ref": "2022/005/026/611/005",
+   "url": "https://mhra-gov.filecamp.com/s/uPbNBHKj3SjC4k1H/d",
    "copy": {
-    "manufacturer": "Across",
-    "device": "Revolax, Dermalax, dermaren",
-    "MHRA reference": "2020/008/031/601/001"
+    "manufacturer": "Groupe Lepin",
+    "device": "POWERED CANNULATED REAMER Ø4",
+    "MHRA reference": "2022/005/026/611/005"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "2021/002/017/487/009",
-   "url": "https://mhra-gov.filecamp.com/s/tMXo6EYI2vWE9eiv/d",
+   "ref": "38482792 2026/002/011/601/033",
+   "url": "https://mhra-gov.filecamp.com/s/d/YxzzrigYCZrIMnRi",
    "copy": {
-    "manufacturer": "IMACTIS",
-    "device": "NaviKit",
-    "MHRA reference": "2021/002/017/487/009"
+    "manufacturer": "BURGEON",
+    "device": "NOVUMA",
+    "MHRA reference": "38482792 2026/002/011/601/033"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "MHRA FSN notices",
-   "ref": "41298418 2026/010/027/601/073",
-   "url": "https://mhra-gov.filecamp.com/s/d/BgmcG8xwdlYKbSVw",
+   "ref": "2017/002/014/299/001",
+   "url": "https://mhra-gov.filecamp.com/s/faequor8DPPcMwKG/d",
    "copy": {
-    "manufacturer": "Beckman Coulter",
-    "device": "Access HIV Ag/Ab Combo Calibrator",
-    "MHRA reference": "41298418 2026/010/027/601/073"
+    "manufacturer": "Menicon",
+    "device": "Menicon soft 72",
+    "MHRA reference": "2017/002/014/299/001"
    },
    "status": "pass",
    "detail": "manufacturer, device and reference found in the GOV.UK list"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2114839",
-   "url": "https://ansm.sante.fr/informations-de-securite/stent-intracranien-flow-diverter-pipeline-flex-y-compris-pipeline-flex-avec-shield-technology-medtronic-2",
+   "ref": "R2229166",
+   "url": "https://ansm.sante.fr/informations-de-securite/prothese-totale-de-genou-a-glissement-orthopedie-embase-tibiale-a-quille-non-poreuse-evolution-mp-tailles-2-et-7-cote-gauche-microport-orthopedics-inc",
    "copy": {
-    "title": "Stent intracrânien (flow diverter) - Pipeline Flex (y compris Pipeline Flex avec Shield Technology) - Medtronic",
-    "date": "2021-07-29",
-    "reference": "R2114839"
+    "title": "Prothèse totale de genou à glissement (orthopédie) – Embase tibiale à quille non poreuse Evolution MP, tailles 2+ et 7, côté gauche – MicroPort Orthopedics Inc",
+    "date": "2022-11-15",
+    "reference": "R2229166"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2228322",
-   "url": "https://ansm.sante.fr/informations-de-securite/lap-logiciel-daide-a-la-presciption-diane-rea-bow-medical",
+   "ref": "/informations-de-securite/laser-de-therapie-revolix-jr-lisa-laser-products",
+   "url": "https://ansm.sante.fr/informations-de-securite/laser-de-therapie-revolix-jr-lisa-laser-products",
    "copy": {
-    "title": "LAP : Logiciel d'aide à la presciption – Diane Réa – Bow Medical",
-    "date": "2022-11-04",
-    "reference": "R2228322"
+    "title": "Laser de thérapie - Revolix jr, Lisa Laser products",
+    "date": "2018-08-09",
+    "reference": "/informations-de-securite/laser-de-therapie-revolix-jr-lisa-laser-products"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "/informations-de-securite/reactif-cortisol-saliva-luminescence-immunoassay-ibl-international-rappel-1",
-   "url": "https://ansm.sante.fr/informations-de-securite/reactif-cortisol-saliva-luminescence-immunoassay-ibl-international-rappel-1",
+   "ref": "/informations-de-securite/gore-tips-set-set-dabord-transjugulaire-au-foie-creganna-medical",
+   "url": "https://ansm.sante.fr/informations-de-securite/gore-tips-set-set-dabord-transjugulaire-au-foie-creganna-medical",
    "copy": {
-    "title": "Réactif- Cortisol Saliva Luminescence Immunoassay - IBL International - Rappel",
-    "date": "2018-02-14",
-    "reference": "/informations-de-securite/reactif-cortisol-saliva-luminescence-immunoassay-ibl-international-rappel-1"
+    "title": "Gore Tips Set, Set d’abord transjugulaire au foie, Creganna Medical",
+    "date": "2023-07-24",
+    "reference": "/informations-de-securite/gore-tips-set-set-dabord-transjugulaire-au-foie-creganna-medical"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2216876",
-   "url": "https://ansm.sante.fr/informations-de-securite/traitement-de-leau-pour-hemodialyse-aquac-uno-h-fresenius-medical-care-ag-co-kgaa",
+   "ref": "/informations-de-securite/plusieurs-dispositifs-canules-yankauer-catheters-thoraciques-sondes-foley-et-tubulures-a-oxygene-cardinal-health",
+   "url": "https://ansm.sante.fr/informations-de-securite/plusieurs-dispositifs-canules-yankauer-catheters-thoraciques-sondes-foley-et-tubulures-a-oxygene-cardinal-health",
    "copy": {
-    "title": "Traitement de l'eau pour hémodialyse - AquaC Uno H - Fresenius Medical Care AG & Co. KGaA",
-    "date": "2022-07-04",
-    "reference": "R2216876"
+    "title": "Plusieurs dispositifs - Canules Yankauer, Cathéters thoraciques, Sondes Foley et Tubulures à oxygène - Cardinal Health",
+    "date": "2019-04-24",
+    "reference": "/informations-de-securite/plusieurs-dispositifs-canules-yankauer-catheters-thoraciques-sondes-foley-et-tubulures-a-oxygene-cardinal-health"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "ANSM (France)",
-   "ref": "R2308105",
-   "url": "https://ansm.sante.fr/informations-de-securite/circuits-patients-drager-coax-drager-neo-circuits-patients-a-usage-unique-pediatrie-seattle-pap-plus-set2go-and-pack2go-dragerwerk-ag",
+   "ref": "R2607970",
+   "url": "https://ansm.sante.fr/informations-de-securite/genetique-reactif-eonis-scid-sma-kit-wallac-revvity",
    "copy": {
-    "title": "Circuits patients Dräger Coax, Dräger Neo, Circuits patients à usage unique pédiatrie, Seattle PAP plus, Set2Go and Pack2Go – Drägerwerk AG",
-    "date": "2023-04-11",
-    "reference": "R2308105"
+    "title": "Génétique – Réactif Eonis SCID-SMA kit – Wallac / Revvity",
+    "date": "2026-03-20",
+    "reference": "R2607970"
    },
    "status": "pass",
    "detail": "title and reference found on the ANSM page"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20140325_28",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20140325_28/documents/1",
+   "ref": "Vk_20160407_04",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20160407_04/documents/0",
    "copy": {
-    "manufacturer": "Karl Storz GmbH & Co. KG",
-    "device": "Bone resection orthopedic reamer",
-    "date": "2014-04-14"
+    "manufacturer": "FH ORTHOPEDICS SAS",
+    "device": "Cervical Elastic Spine Pad",
+    "date": "2016-04-18"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20210913_09",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20210913_09/documents/0",
+   "ref": "Vk_20250929_41",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250929_41/documents/3",
    "copy": {
-    "manufacturer": "Inpeco S.A.",
-    "device": "Aptio Automation",
-    "date": "2021-09-13"
+    "manufacturer": "Philips Healthcare (Suzhou) Co., Ltd.",
+    "device": "Incisive CT; CT 5300",
+    "date": "2025-10-01"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20090505_04",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20090505_04/documents/0",
+   "ref": "Vk_20160216_08",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20160216_08/documents/1",
    "copy": {
-    "manufacturer": "Abbott Point of Care Inc.",
-    "device": "i-STAT System",
-    "date": "2009-05-11"
+    "manufacturer": "Intuitive Surgical, Inc.",
+    "device": "da Vinci Xi Surgical System; da Vinci Si Surgical System",
+    "date": "2016-03-08"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20161115_05",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20161115_05/documents/0",
+   "ref": "Vk_20250716_22",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250716_22/documents/3",
    "copy": {
-    "manufacturer": "Siemens Medical Solution Diagnostic Ltd",
-    "device": "IMMULITE 2000 PSA; IMMULITE 2000 Xpi PSA",
-    "date": "2016-11-28"
+    "manufacturer": "GE Medical Systems LLC and GE Healthcare (Tianjin) Company Limited",
+    "device": "GE Healthcare (Tianjin) Company Limited: SIGNA Artist, SIGNA Artist Evo, SIGNA Voyager; GE Medical Systems LLC: SIGNA Artist, Discovery MR450 1.5T, Optima MR450w 1.5T, SIGNA Architect, SIGNA Premier, Discovery MR750 3.0T, Discovery MR750w 3.0T, SIGNA Hero, SIGNA PET/MR",
+    "date": "2025-07-22"
    },
    "status": "pass",
    "detail": "FSN document link answers"
   },
   {
    "source": "Swissmedic",
-   "ref": "Vk_20140902_08",
-   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20140902_08/documents/0",
+   "ref": "Vk_20211210_19",
+   "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20211210_19/documents/3",
    "copy": {
-    "manufacturer": "Covidien LLC",
-    "device": "840 Ventilator System",
-    "date": "2014-09-08"
+    "manufacturer": "Amplitude S.A.S.",
+    "device": "UNI SCORE tibial tray for fixed bearing insert",
+    "date": "2021-12-15"
    },
    "status": "pass",
    "detail": "FSN document link answers"
